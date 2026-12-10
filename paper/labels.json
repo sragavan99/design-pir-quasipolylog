@@ -1,8 +1,8 @@
 {
  "paper": "Doubly-Efficient 2-Server PIR with Quasi-Polylogarithmic Communication",
  "built": "2026-12-10",
- "pdf_sha256": "63ba2af5cb71548ba96c0f1375c07fcdecfab56d564d104ccc5a009a005d3740",
- "lean_commit": "ef69ab761191ca6a28ec4439e2357c3e62c84927",
+ "pdf_sha256": "ddd51d4625f35f5c964a131de0ca00951298cba05d482368a61ded5c42ba4684",
+ "lean_commit": "65ccddabeb3a6efe7f067ef86c80d7f2310e0b11",
  "note": "Numbers and pages are those printed in the PDF with this SHA-256. 'lean' is the Lean name of a statement (the label with ':' and '-' replaced by '_'); 'tag' is full, partial or def when the PDF shows a Lean tag for it, linking to lean_commit, and null otherwise.",
  "labels": {
   "sec:intro": {
