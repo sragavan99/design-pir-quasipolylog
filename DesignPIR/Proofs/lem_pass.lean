@@ -4,7 +4,7 @@ import DesignPIR.Proofs.lem_boolean_cube
 import DesignPIR.Proofs.lem_diff_basic
 import DesignPIR.Proofs.prop_lowering
 
-/-! Proof of a single design pass (paper §5.3). -/
+/-! Proof of a single design pass (paper, “Stage designs”). -/
 
 namespace DesignPIR
 

@@ -1,6 +1,6 @@
 import DesignPIR.Lib.PassCount.Loops
 
-/-! The contraction of excess over `M` during intermediate and final passes in §5.4. -/
+/-! The contraction of excess over `M` during intermediate and final passes in “A schedule for any slope”. -/
 
 namespace DesignPIR.Lib.PassCount
 
@@ -78,7 +78,7 @@ private theorem final_excess_le (hsteps : Statements.lem_cap_steps) (hS : SchedS
   simpa only [SchedParams.ψ, max_eq_left hφ.le] using (hsteps S hS b hMb).2.2.1
 
 /-- The final passes use only `φ` until the last step, so their number is controlled by the
-contraction of the excess over `M` (§5.4, `lem:pass-count`(3)). -/
+contraction of the excess over `M` (“A schedule for any slope”, `lem:pass-count`(3)). -/
 theorem final_count_lt (hsteps : Statements.lem_cap_steps) (hS : SchedSetup S) :
     (S.νStar : ℝ) < 2 * gamma S.A * Real.logb 2 S.J + 1 := by
   rcases Nat.eq_zero_or_pos S.νStar with hzero | hpos

@@ -1,6 +1,6 @@
 import DesignPIR.Statements.Main
 
-/-! Proof of `lem:cap-steps` in §5.4. -/
+/-! Proof of `lem:cap-steps` (paper, “A schedule for any slope”). -/
 
 namespace DesignPIR
 

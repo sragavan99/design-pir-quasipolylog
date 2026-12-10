@@ -5,7 +5,7 @@ import DesignPIR.Lib.RowPoly.Interpolation
 import DesignPIR.Lib.RowPoly.LetterWeights
 import DesignPIR.Lib.RowPoly.WordPolynomials
 
-/-! Proof of `thm:row-poly`, following the code, word and interpolation constructions in §5b. -/
+/-! Proof of `thm:row-poly`, following the code, word and interpolation constructions of the section “Row polynomials”. -/
 
 namespace DesignPIR.Lib.RowPoly
 

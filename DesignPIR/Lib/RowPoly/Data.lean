@@ -1,7 +1,7 @@
 import DesignPIR.Defs.RowPoly
 import DesignPIR.Defs.Designs
 
-/-! The words, evaluation identities and flags of §5b of the paper. -/
+/-! The words, evaluation identities and flags of the section “Row polynomials” of the paper. -/
 
 namespace DesignPIR.Lib.RowPoly
 

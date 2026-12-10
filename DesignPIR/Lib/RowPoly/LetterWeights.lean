@@ -2,7 +2,7 @@ import DesignPIR.Lib.RowPoly.Data
 import DesignPIR.Lib.RowPoly.BinaryWeight
 import DesignPIR.Proofs.lem_boolean_cube
 
-/-! Trace-dual letter weights and the word family of an interpolation identity (§5b). -/
+/-! Trace-dual letter weights and the word family of an interpolation identity (“Word families from interpolation identities”). -/
 
 namespace DesignPIR.Lib.RowPoly
 

@@ -1,6 +1,6 @@
 import DesignPIR.Defs.Schedule
 
-/-! Counting and communication estimates for the schedule of §5.4. -/
+/-! Counting and communication estimates for the schedule of “A schedule for any slope”. -/
 
 namespace DesignPIR.Lib.GeneralSchedule
 

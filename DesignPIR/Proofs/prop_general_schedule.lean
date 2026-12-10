@@ -4,7 +4,7 @@ import DesignPIR.Proofs.lem_cost_cap
 import DesignPIR.Proofs.lem_pass_count
 import DesignPIR.Proofs.lem_schedule_designs
 
-/-! Proof of `prop:general-schedule` in §5.4. -/
+/-! Proof of `prop:general-schedule` (paper, “A schedule for any slope”). -/
 
 namespace DesignPIR
 

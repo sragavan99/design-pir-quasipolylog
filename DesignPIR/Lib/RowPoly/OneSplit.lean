@@ -2,7 +2,7 @@ import DesignPIR.Lib.RowPoly.LayerInterpolation
 import DesignPIR.Lib.RowPoly.SplitArithmetic
 import DesignPIR.Lib.RowPoly.SplitCounts
 
-/-! One split of an evaluation difference, as in §5b. -/
+/-! One split of an evaluation difference, as in “Interpolation identities from flags”. -/
 
 namespace DesignPIR.Lib.RowPoly
 

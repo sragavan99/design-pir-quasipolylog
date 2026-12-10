@@ -1,7 +1,7 @@
 import DesignPIR.Proofs.prop_general_schedule
 import DesignPIR.Proofs.thm_row_poly
 
-/-! Proof of `thm:main-design` in §5.4. -/
+/-! Proof of `thm:main-design` (paper, “A schedule for any slope”). -/
 
 namespace DesignPIR
 

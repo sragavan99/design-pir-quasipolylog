@@ -1,6 +1,6 @@
 import DesignPIR.Statements.Main
 
-/-! Termination and the stage endpoints of the loops in §5.4. -/
+/-! Termination and the stage endpoints of the loops in “A schedule for any slope”. -/
 
 namespace DesignPIR.Lib.PassCount
 

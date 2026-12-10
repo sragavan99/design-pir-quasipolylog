@@ -1,7 +1,7 @@
 import DesignPIR.Lib.RowPoly.OneSplit
 import DesignPIR.Lib.RowPoly.SplitArithmetic
 
-/-! The chain invariant, profile estimate, and termination of the split tree in §5b. -/
+/-! The chain invariant, profile estimate, and termination of the split tree in “Interpolation identities from flags”. -/
 
 namespace DesignPIR.Lib.RowPoly
 
@@ -189,7 +189,7 @@ private theorem splitTree_exists_leaves_aux (flag : DualFlag V) (ρ : I → Dual
         exact List.map_congr_left fun d hd => (hbelow d hd).2 X g
 
 /-- Repeated splits terminate in count-at-most-one differences. The original profile controls
-each split, and the reserve bounds the profile of every leaf as in §5b. -/
+each split, and the reserve bounds the profile of every leaf as in “Interpolation identities from flags”. -/
 theorem exists_bounded_split_tree_leaves (flag : DualFlag V) (ρ : I → Dual V) (x : V) (L : ℝ)
     (hρ : has_profile_bound flag ρ L)
     (hL : 256 * L ≤ (Real.sqrt 2) ^ Module.finrank F2 V) :

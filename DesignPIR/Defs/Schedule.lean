@@ -2,9 +2,9 @@ import DesignPIR.Defs.Designs
 import DesignPIR.Defs.RowPoly
 
 /-!
-# The schedule of §5.4 (`def:schedule`) and counting up to rotation
+# The schedule of “A schedule for any slope” (`def:schedule`) and counting up to rotation
 
-## The setup of §5.4
+## The setup of “A schedule for any slope”
 
 `A ≥ 10` and `c₀ ≥ 0` are reals, `ρ = 1 - 1/A`, `γ = γ_A`, the top stage `J` is an integer with
 `J ≥ J₀ = ⌈A + c₀⌉ + 17`, and
@@ -27,7 +27,7 @@ namespace DesignPIR
 
 open Finset
 
-/-- The parameters of §5.4: the slope `A`, the constant `c₀` and the top stage `J`. -/
+/-- The parameters of “A schedule for any slope”: the slope `A`, the constant `c₀` and the top stage `J`. -/
 structure SchedParams where
   A : ℝ
   c₀ : ℝ
@@ -37,7 +37,7 @@ structure SchedParams where
 noncomputable def schedJ₀ (A c₀ : ℝ) : ℕ :=
   ⌈A + c₀⌉₊ + 17
 
-/-- The setup of §5.4: `A ≥ 10`, `c₀ ≥ 0`, and `J ≥ J₀`. -/
+/-- The setup of “A schedule for any slope”: `A ≥ 10`, `c₀ ≥ 0`, and `J ≥ J₀`. -/
 def SchedSetup (S : SchedParams) : Prop :=
   10 ≤ S.A ∧ 0 ≤ S.c₀ ∧ schedJ₀ S.A S.c₀ ≤ S.J
 
@@ -120,7 +120,7 @@ noncomputable def dbar (j k : ℕ) : ℕ :=
 
 end SchedParams
 
-/-! ### Rotation classes (§5.4, before `lem:rotation`) -/
+/-! ### Rotation classes (“A schedule for any slope”, before `lem:rotation`) -/
 
 /-- The rotation `s + c = {x + c : x ∈ s}` of a set of positions of `[w]`, read modulo `w`. Only
 positive `w` occurs, written `w = m + 1`. -/

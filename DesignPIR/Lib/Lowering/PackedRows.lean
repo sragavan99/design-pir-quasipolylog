@@ -1,7 +1,7 @@
 import DesignPIR.Lib.Lowering.BinaryWeight
 import DesignPIR.Lib.Lowering.MonomialSpan
 
-/-! The packed answer and row forms from §5.2, with their Boolean degree bounds. -/
+/-! The packed answer and row forms from “Lowering an answer set”, with their Boolean degree bounds. -/
 
 namespace DesignPIR.Lib.Lowering
 

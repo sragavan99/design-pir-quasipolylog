@@ -3,8 +3,8 @@ import DesignPIR.Defs.Designs
 /-!
 # Collecting a design's coefficients by answer set
 
-The reconstruction calculation in §4.2 groups the multilinear expansion by position monomial.
-The expansion here uses the coefficient formula of §3 and is independent of the labelled proofs.
+The reconstruction calculation in “The scheme of a design” groups the multilinear expansion by position monomial.
+The expansion here uses the coefficient formula of “Preliminaries” and is independent of the labelled proofs.
 -/
 
 namespace DesignPIR.Lib.DesignToPir
@@ -48,7 +48,7 @@ private theorem sum_cubeMono_mul_cubeCoeff {α : Type} [Fintype α] [DecidableEq
 
 variable {X : Type} [Fintype X] [DecidableEq X]
 
-/-- The table polynomial multiplying the position monomial for answer set `a` in §4.2. -/
+/-- The table polynomial multiplying the position monomial for answer set `a` in “The scheme of a design”. -/
 def answerCoeff (F : MLPoly X) (a : Finset X) (y : Finset X → F2) : F2 :=
   ∑ S : Finset (Finset X), cubeMono S y * F.coeff a S
 

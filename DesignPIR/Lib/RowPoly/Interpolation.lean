@@ -3,7 +3,7 @@ import DesignPIR.Lib.RowPoly.QuotientFlag
 import DesignPIR.Lib.RowPoly.QuotientStep
 import DesignPIR.Lib.RowPoly.SplitTree
 
-/-! Interpolation identities from dual flags, following §5b. -/
+/-! Interpolation identities from dual flags, following “Interpolation identities from flags”. -/
 
 namespace DesignPIR.Lib.RowPoly
 
@@ -96,7 +96,7 @@ lemma exists_general_interpolation (k : ℕ) :
           rfl
 
 /-- The flag starts with the chosen form taking value one at the field's unit
-(`cor:hd-exists` in §5b, “Interpolation identities from flags”). -/
+(`cor:hd-exists` in “Interpolation identities from flags”). -/
 lemma exists_field_interpolation_identity {h D m : ℕ} (hm : 1 ≤ m)
     (hprofile : (256 : ℝ) ^ (h - 1) * D ≤ (Real.sqrt 2) ^ m) :
     ∃ (φ : Dual (GaloisField 2 m)) (L : List (Evaluation (GaloisField 2 m) (Fin D))),

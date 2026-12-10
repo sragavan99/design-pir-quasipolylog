@@ -2,7 +2,7 @@ import DesignPIR.Lib.Main.CommunicationBound
 import DesignPIR.Proofs.thm_main_design
 import DesignPIR.Proofs.thm_design_to_pir
 
-/-! Proof of the headline two-server PIR theorem (paper §5.4). -/
+/-! Proof of `thm:main`, two-server PIR (stated in “Two-server PIR”, proved at the end of “A schedule for any slope”). -/
 
 namespace DesignPIR
 

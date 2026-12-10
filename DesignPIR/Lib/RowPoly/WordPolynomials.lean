@@ -1,7 +1,7 @@
 import DesignPIR.Lib.RowPoly.Data
 import DesignPIR.Lib.RowPoly.BinaryWeight
 
-/-! Word parity and the placement of code polynomials on blank rows in §5b. -/
+/-! Word parity and the placement of code polynomials on blank rows in “Many rows: word families”. -/
 
 namespace DesignPIR.Lib.RowPoly
 
@@ -440,7 +440,7 @@ private theorem entryDeg_mul_wordMonomial_le {D m h ℓ : ℕ} (θ : Word D m)
     _ = D + ℓ := add_comm _ _
 
 /-- A word family gives a row polynomial by placing a code polynomial on the blank rows of
-each word, as in `prop:table-to-row` of §5b. -/
+each word, as in `prop:table-to-row` in “Many rows: word families”. -/
 theorem exists_rowPoly_of_wordFamily {h D m ℓ : ℕ} (hh : 1 ≤ h) (_hD : 1 ≤ D) (hm : 1 ≤ m)
     (words : Finset (Word D m)) (hw : is_word_family h words)
     (codePoly : ∀ d : ℕ, 1 ≤ d → d < h → d ≤ D →

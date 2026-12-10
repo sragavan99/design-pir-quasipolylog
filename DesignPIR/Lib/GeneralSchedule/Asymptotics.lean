@@ -1,6 +1,6 @@
 import DesignPIR.Defs.RowPoly
 
-/-! The uniform asymptotic error in the schedule estimate of §5.4. -/
+/-! The uniform asymptotic error in the schedule estimate of “A schedule for any slope”. -/
 
 namespace DesignPIR.Lib.GeneralSchedule
 

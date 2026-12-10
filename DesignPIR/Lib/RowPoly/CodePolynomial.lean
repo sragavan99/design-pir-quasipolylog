@@ -2,7 +2,7 @@ import DesignPIR.Lib.RowPoly.Data
 import DesignPIR.Lib.RowPoly.BinaryWeight
 import DesignPIR.Proofs.lem_boolean_cube
 
-/-! Row polynomials from binary codes with minimum distance (§5b, `lem:code-poly`). -/
+/-! Row polynomials from binary codes with minimum distance (“Few rows: code polynomials”, `lem:code-poly`). -/
 
 namespace DesignPIR.Lib.RowPoly
 

@@ -1,7 +1,7 @@
 import DesignPIR.Lib.DesignToPir.Scheme
 import DesignPIR.Statements.Designs
 
-/-! Proof of the binary PIR case of `thm:design-to-pir` from §4.2. -/
+/-! Proof of the binary PIR case of `thm:design-to-pir` (paper, “The scheme of a design”). -/
 
 namespace DesignPIR
 

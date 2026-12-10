@@ -1,6 +1,6 @@
 import DesignPIR.Defs.Designs
 
-/-! Consecutive-layer interpolation on the Boolean cube (§5b). -/
+/-! Consecutive-layer interpolation on the Boolean cube (“Interpolation identities from flags”). -/
 
 namespace DesignPIR.Lib.RowPoly
 
@@ -118,7 +118,7 @@ private theorem lowEval_eq_full_add_high {X : Type} [AddCommGroup X] [Module F2 
 
 end
 
-/-- §5b, `lem:layer-interp`. Interpolate the constant coefficient using evaluations
+/-- `lem:layer-interp` (“Interpolation identities from flags”). Interpolate the constant coefficient using evaluations
 on consecutive Hamming layers and corrections supported on high-degree coefficients.
 The lists may retain repeated summands, which cancel in pairs over `F2`. -/
 theorem layer_interpolation {I : Type} [Fintype I] [DecidableEq I] (d u : ℕ) (hd : 1 ≤ d)

@@ -1,7 +1,7 @@
 import DesignPIR.Lib.DesignToPir.Coefficients
 
 /-!
-# The point-selector shift identity (§4.2)
+# The point-selector shift identity (“The scheme of a design”)
 
 A table or answer coordinate consists of a dictionary set and a binary word on that set.
 The summation runs over embedded database records, which implements zero padding to the cube.
@@ -110,7 +110,7 @@ theorem selectAnswer_answer (F : MLPoly X) (hA : F.answerSets ⊆ A)
   rw [← hselect, Finset.mul_sum]
   exact Finset.sum_congr rfl fun c _ => by ac_rfl
 
-/-- The shift identity of §4.2 with point selectors and `σ = 1`. -/
+/-- The shift identity of “The scheme of a design” with point selectors and `σ = 1`. -/
 theorem shift_identity (F : MLPoly X) (hF : IsDesign F) (hU : F.querySets ⊆ U)
     (hA : F.answerSets ⊆ A) (e : Fin n ↪ (X → F2)) (db : Bits n) (i : Fin n)
     (Y : Tables U) :

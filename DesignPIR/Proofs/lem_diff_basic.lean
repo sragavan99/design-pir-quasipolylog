@@ -2,7 +2,7 @@ import DesignPIR.Statements.Designs
 import DesignPIR.Lib.DiffBasic.Monomials
 import DesignPIR.Lib.DiffBasic.Renaming
 
-/-! Proof of `lem:diff-basic` in §4.1. -/
+/-! Proof of `lem:diff-basic` (paper, “Designs and the difference operator”). -/
 
 namespace DesignPIR
 

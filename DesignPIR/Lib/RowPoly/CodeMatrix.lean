@@ -1,6 +1,6 @@
 import DesignPIR.Lib.RowPoly.Data
 
-/-! The binary code matrix of §5b, obtained by counting matrices and their images. -/
+/-! The binary code matrix of “Few rows: code polynomials”, obtained by counting matrices and their images. -/
 
 namespace DesignPIR.Lib.RowPoly
 
@@ -102,7 +102,7 @@ private theorem card_preimage_mul_eq_of_surjective {G H : Type*} [AddGroup G] [A
 private theorem card_binary_vectors (n : ℕ) : Fintype.card (Fin n → F2) = 2 ^ n := by
   simp only [Fintype.card_fun, Fintype.card_fin, F2, ZMod.card]
 
-/-- `lem:code-matrix` in §5b. A union bound over the nonzero input vectors gives a binary
+/-- `lem:code-matrix` in “Few rows: code polynomials”. A union bound over the nonzero input vectors gives a binary
 matrix whose outputs at those inputs have Hamming weight at least `2 * h - 1`. -/
 theorem exists_code_matrix_min_distance (h D : ℕ) (hD : 1 ≤ D) (hDh : D < h) :
     ∃ A : Matrix (Fin (8 * h)) (Fin D) F2,

@@ -1,7 +1,7 @@
 import DesignPIR.Lib.RowPoly.Flags
 import DesignPIR.Lib.RowPoly.Evaluation
 
-/-! The three count estimates at the end of §5b's one-split lemma. -/
+/-! The three count estimates at the end of the one-split lemma in “Interpolation identities from flags”. -/
 
 namespace DesignPIR.Lib.RowPoly
 

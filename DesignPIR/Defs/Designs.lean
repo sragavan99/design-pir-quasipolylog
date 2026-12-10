@@ -1,7 +1,7 @@
 import DesignPIR.Defs.Schemes
 
 /-!
-# Designs (`def:design`) and the cycle lift (§4)
+# Designs (`def:design`) and the cycle lift (“Designs”)
 
 ## Representation
 
@@ -97,7 +97,7 @@ def HasTableDegree (F : MLPoly X) (d : ℕ) : Prop :=
 
 end MLPoly
 
-/-- `cost_q(𝒮) = ∑_{s ∈ 𝒮} q^{|s|}` (§4.2). -/
+/-- `cost_q(𝒮) = ∑_{s ∈ 𝒮} q^{|s|}` (“The scheme of a design”). -/
 def cost (q : ℕ) (S : Finset (Finset X)) : ℕ :=
   ∑ s ∈ S, q ^ s.card
 
@@ -138,7 +138,7 @@ def blockMap (w : ℕ) (p : CyclePos w) (r : Fin w) : CyclePos w :=
 def blockCopy {w : ℕ} (p : CyclePos w) (F : MLPoly (Fin w)) : MLPoly (CyclePos w) :=
   rename (blockMap w p) F
 
-/-- The cycle lift `F↑ = ∑_{p ∈ [2w+1]} λ_p F_p F_{p+w}` (§4.3). -/
+/-- The cycle lift `F↑ = ∑_{p ∈ [2w+1]} λ_p F_p F_{p+w}` (“The seed design and the cycle lift”). -/
 def lift {w : ℕ} (F : MLPoly (Fin w)) : MLPoly (CyclePos w) :=
   fun l y => ∑ p : CyclePos w,
     l p * blockCopy p F l y * blockCopy (cycAdd p w) F l y

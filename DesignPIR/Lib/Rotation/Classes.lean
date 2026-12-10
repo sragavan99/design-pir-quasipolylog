@@ -1,6 +1,6 @@
 import DesignPIR.Defs.Schedule
 
-/-! Finite rotation classes and their size bounds from §5.4. -/
+/-! Finite rotation classes and their size bounds from “A schedule for any slope”. -/
 
 namespace DesignPIR.Lib.Rotation
 

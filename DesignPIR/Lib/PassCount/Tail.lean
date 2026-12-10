@@ -1,6 +1,6 @@
 import DesignPIR.Lib.PassCount.Contraction
 
-/-! Counting the intermediate passes in a tail of the schedule in §5.4. -/
+/-! Counting the intermediate passes in a tail of the schedule in “A schedule for any slope”. -/
 
 namespace DesignPIR.Lib.PassCount
 
@@ -173,7 +173,7 @@ private theorem intermediate_count_lt_from (hsteps : Statements.lem_cap_steps) (
     (show m + j ≤ S.J + 1 by dsimp [m]; omega)
   exact hcount.trans_le (mul_le_mul_of_nonneg_left hlog (gamma_pos hS).le)
 
-/-- The intermediate-pass tail obeys the lift and contraction bound of §5.4,
+/-- The intermediate-pass tail obeys the lift and contraction bound of “A schedule for any slope”,
 `lem:pass-count`(2). -/
 theorem intermediate_count_lt (hsteps : Statements.lem_cap_steps) (hS : SchedSetup S)
     {j : ℕ} (hj : j ∈ Icc 1 S.J) :

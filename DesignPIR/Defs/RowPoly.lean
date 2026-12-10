@@ -1,7 +1,7 @@
 import DesignPIR.Defs.Schemes
 
 /-!
-# Row polynomials (`def:row-poly`, `def:slope`) and the constants of §5
+# Row polynomials (`def:row-poly`, `def:slope`) and the constants of “Two-server PIR”
 
 Row polynomials are polynomials in the ordinary sense: exponents are not reduced (`Z^2 ≠ Z`),
 so they are `MvPolynomial (Fin D) F2`, not functions on the cube.
@@ -47,7 +47,7 @@ def RowPolySlope (A c₀ : ℝ) : Prop :=
 noncomputable def loglog (n : ℕ) : ℝ :=
   Real.logb 2 (Real.logb 2 n)
 
-/-- `γ_A = 1 / log(A / (A - 1))`, logarithm to base `2` (§5.4; `ρ^γ = 1/2` for `ρ = 1 - 1/A`). -/
+/-- `γ_A = 1 / log(A / (A - 1))`, logarithm to base `2` (defined at the start of “Two-server PIR”; `ρ^γ = 1/2` for `ρ = 1 - 1/A`). -/
 noncomputable def gamma (A : ℝ) : ℝ :=
   1 / Real.logb 2 (A / (A - 1))
 

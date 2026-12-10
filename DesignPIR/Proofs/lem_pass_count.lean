@@ -1,7 +1,7 @@
 import DesignPIR.Lib.PassCount.Tail
 import DesignPIR.Proofs.lem_cap_steps
 
-/-! Proof of `lem:pass-count` in §5.4. -/
+/-! Proof of `lem:pass-count` (paper, “A schedule for any slope”). -/
 
 namespace DesignPIR
 

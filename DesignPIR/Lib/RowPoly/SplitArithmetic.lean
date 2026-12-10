@@ -1,6 +1,6 @@
 import DesignPIR.Defs.RowPoly
 
-/-! The split parameters, levels and profile bounds of §5b. -/
+/-! The split parameters, levels and profile bounds of “Interpolation identities from flags”. -/
 
 namespace DesignPIR.Lib.RowPoly
 

@@ -1,7 +1,7 @@
 import DesignPIR.Defs.Designs
 
 /-!
-# Statements of §3 and §4 used by the headline chain
+# Statements of “Preliminaries” and “Designs” used in the proof of `thm:main`
 
 Each statement is a `Prop` named after its label (`lem:boolean-cube` → `lem_boolean_cube`). The
 proof of a label `L` is `DesignPIR.L : DesignPIR.Statements.L`, in `DesignPIR/Proofs/`.
@@ -57,7 +57,7 @@ def lem_diff_basic : Prop :=
 dictionaries `𝒰* ⊇ 𝒰(F)` and `𝒜* ⊇ 𝒜(F)` and every `n ≤ 2^w`, there is a correct, private and
 linear two-server PIR scheme for `n` records with `F_2`-linear reconstruction, in which each server
 receives `cost_2(𝒰*)` bits and sends `cost_2(𝒜*)` bits. Parts (1) and (2), about general product
-tasks and the explicit form of the scheme, are not used by the headline chain. -/
+tasks and the explicit form of the scheme, are not used in the proof of `thm:main`. -/
 def thm_design_to_pir : Prop :=
   ∀ (w : ℕ) (F : MLPoly (Fin w)), IsDesign F →
     ∀ U A : Finset (Finset (Fin w)), F.querySets ⊆ U → F.answerSets ⊆ A →

@@ -1,6 +1,6 @@
 import DesignPIR.Defs.Schedule
 
-/-! The telescoping degree calculation in §5.4. -/
+/-! The telescoping degree calculation in “A schedule for any slope”. -/
 
 namespace DesignPIR.Lib.SchedDegree
 

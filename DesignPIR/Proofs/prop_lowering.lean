@@ -2,7 +2,7 @@ import DesignPIR.Statements.Main
 import DesignPIR.Proofs.lem_boolean_cube
 import DesignPIR.Lib.Lowering.Construction
 
-/-! Proof of the answer-set lowering proposition in §5.2. -/
+/-! Proof of the answer-set lowering proposition (paper, “Lowering an answer set”). -/
 
 namespace DesignPIR
 

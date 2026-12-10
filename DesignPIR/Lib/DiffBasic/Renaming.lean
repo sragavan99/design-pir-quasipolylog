@@ -1,6 +1,6 @@
 import DesignPIR.Defs.Designs
 
-/-! Injective renaming of the difference operator and its monomial terms (§4.1). -/
+/-! Injective renaming of the difference operator and its monomial terms (paper, “Designs and the difference operator”). -/
 
 namespace DesignPIR.Lib.DiffBasic
 

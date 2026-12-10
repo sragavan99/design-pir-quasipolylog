@@ -109,7 +109,7 @@ example : entryDeg (X 0 ^ 3 : MvPolynomial (Fin 1) F2) = 2 := by
 
 /-! ### The schedule -/
 
-/-- The setup of §5.4 is satisfiable: `A = 24`, `c₀ = 0`, `J = J₀ = 41`. -/
+/-- The setup of “A schedule for any slope” is satisfiable: `A = 24`, `c₀ = 0`, `J = J₀ = 41`. -/
 example : SchedSetup ⟨24, 0, 41⟩ := by
   refine ⟨by norm_num, le_refl _, ?_⟩
   simp only [schedJ₀]

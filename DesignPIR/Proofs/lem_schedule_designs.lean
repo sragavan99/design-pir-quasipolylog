@@ -1,6 +1,6 @@
 import DesignPIR.Lib.ScheduleDesigns.Construction
 
-/-! Proof of `lem:schedule-designs` from §5.4. -/
+/-! Proof of `lem:schedule-designs` (paper, “A schedule for any slope”). -/
 
 namespace DesignPIR
 

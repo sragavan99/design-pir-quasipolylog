@@ -1,7 +1,7 @@
 import DesignPIR.Defs.Schedule
 
 /-!
-# Statements of §5 (two-server PIR) on the headline chain
+# Statements of “Two-server PIR” used in the proof of `thm:main`
 
 `thm:main ← thm:main-design + thm:design-to-pir`;
 `thm:main-design ← prop:general-schedule + thm:row-poly`;
@@ -78,14 +78,14 @@ def lem_cost_cap : Prop :=
   ∀ (w T : ℕ) (S : Finset (Finset (Fin w))), (∀ s ∈ S, s.card ≤ T) →
     cost 2 S ≤ (1 + 2 * w) ^ T
 
-/-- `lem:cap-steps` (setup of §5.4): for every integer `b > M`, `ρb < φ(b) < b` and
+/-- `lem:cap-steps` (setup of “A schedule for any slope”): for every integer `b > M`, `ρb < φ(b) < b` and
 `φ(b) - M ≤ ρ(b - M)`; moreover every integer `b' ≥ φ(b)` satisfies `A(b - b') + M - A < b`. -/
 def lem_cap_steps : Prop :=
   ∀ S : SchedParams, SchedSetup S → ∀ b : ℕ, S.M < b →
     S.ρ * b < S.φ b ∧ S.φ b < b ∧ (S.φ b : ℝ) - S.M ≤ S.ρ * ((b : ℝ) - S.M) ∧
     ∀ b' : ℕ, S.φ b ≤ b' → S.A * ((b : ℝ) - b') + S.M - S.A < b
 
-/-- `lem:pass-count` (setup of §5.4). (1) Every pass goes from an answer cap `b > M` to an answer
+/-- `lem:pass-count` (setup of “A schedule for any slope”). (1) Every pass goes from an answer cap `b > M` to an answer
 cap `b'` with `0 ≤ b' < b` and `A(b - b') + M - A < b`; the schedule is well defined (every loop
 ends because its condition fails); `b_j ≤ B` for `j < J`, and `b_J ≤ T`. (2)
 `N_{≥ j} < γ (J - j + 14)` for every `j ∈ [J]`. (3) `ν_* < 2γ log J + 1`. -/
@@ -106,7 +106,7 @@ def lem_pass_count : Prop :=
     -- (3)
     (S.νStar : ℝ) < 2 * gamma S.A * Real.logb 2 S.J + 1
 
-/-- `lem:sched-degree` (setup of §5.4): `d̄ < 33 · 2^j` throughout stage `j`, for every `j ∈ [J]`;
+/-- `lem:sched-degree` (setup of “A schedule for any slope”): `d̄ < 33 · 2^j` throughout stage `j`, for every `j ∈ [J]`;
 in particular `3 log d̄ + c₀ < M - A` throughout. "Throughout stage `j`" is after its lift and
 after each of its passes. -/
 def lem_sched_degree : Prop :=
@@ -124,7 +124,7 @@ def lem_rotation : Prop :=
       (∀ v ∈ F'.querySets, ∃ u ∈ F.querySets, v = u ∨ ∃ p, v = insert p u) →
       rot F' ≤ (m + 1 + 1) * rot F
 
-/-- `lem:schedule-designs` (setup of §5.4): there is a design `G` on `w_J = 2^{J+1} - 1` positions
+/-- `lem:schedule-designs` (setup of “A schedule for any slope”): there is a design `G` on `w_J = 2^{J+1} - 1` positions
 with answer cap `T` and query cap at most `k := 1 + N_{≥1} + ν_*` such that
 `log rot(G) ≤ J log k + ∑_{j=1}^J (j + 1) ν_j + (J + 1) ν_*`. Here `2^{J+1} - 1 = m + 1` with
 `m = 2^{J+1} - 2`. -/

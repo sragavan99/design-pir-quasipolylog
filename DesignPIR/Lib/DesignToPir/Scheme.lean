@@ -1,7 +1,7 @@
 import DesignPIR.Lib.DesignToPir.Shift
 
 /-!
-# The two-server scheme of a design (§4.2)
+# The two-server scheme of a design (“The scheme of a design”)
 
 Both messages are bit strings with one bit per table coordinate. The random query is translated
 by the target's point selector for the second server. Both servers use the same answer map.

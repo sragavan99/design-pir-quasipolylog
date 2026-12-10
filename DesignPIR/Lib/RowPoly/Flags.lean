@@ -1,6 +1,6 @@
 import DesignPIR.Lib.RowPoly.Data
 
-/-! Complete flags and the direction of a split in §5b. -/
+/-! Complete flags and the direction of a split in “Interpolation identities from flags”. -/
 
 namespace DesignPIR.Lib.RowPoly
 

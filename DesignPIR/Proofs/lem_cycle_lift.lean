@@ -2,7 +2,7 @@ import DesignPIR.Statements.Designs
 import DesignPIR.Lib.CycleLift.Difference
 import DesignPIR.Lib.CycleLift.Terms
 
-/-! Proof of `lem:cycle-lift` (§4.3). -/
+/-! Proof of `lem:cycle-lift` (paper, “The seed design and the cycle lift”). -/
 
 namespace DesignPIR
 

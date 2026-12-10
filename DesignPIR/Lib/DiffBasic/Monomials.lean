@@ -1,6 +1,6 @@
 import DesignPIR.Defs.Designs
 
-/-! The difference operator on monomials (§4.1). -/
+/-! The difference operator on monomials (paper, “Designs and the difference operator”). -/
 
 namespace DesignPIR.Lib.DiffBasic
 

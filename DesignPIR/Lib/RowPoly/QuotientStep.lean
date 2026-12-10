@@ -1,6 +1,6 @@
 import DesignPIR.Lib.RowPoly.Evaluation
 
-/-! Passing a difference with at most one detecting form to the quotient (§5b). -/
+/-! Passing a difference with at most one detecting form to the quotient (“Interpolation identities from flags”). -/
 
 namespace DesignPIR.Lib.RowPoly
 
@@ -179,7 +179,7 @@ private theorem evaluationSum_liftEvaluation (s : δ.PointQuotient →ₗ[F2] V)
 end Difference
 
 /-- A quotient evaluation expansion lifts to the original difference with one additional
-detecting slot allowed (§5b, `lem:quotient-step`). -/
+detecting slot allowed (“Interpolation identities from flags”, `lem:quotient-step`). -/
 theorem quotient_step [FiniteDimensional F2 V] [Fintype I] {k : ℕ} {δ : Difference V I}
     (_hdir : δ.direction ≠ 0) (hcount : δ.count ≤ 1)
     (Lq : List (Evaluation δ.PointQuotient δ.QuotientIndex))
