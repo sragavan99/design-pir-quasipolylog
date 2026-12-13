@@ -2,10 +2,12 @@
 
 Written by `scripts/audit.py`; do not edit by hand.
 
-109 of 109 labels proved.
+144 of 144 labels proved.
 
 | Paper | Lean name | Statements file | Status | Open labels its proof uses |
 |---|---|---|---|---|
+| Lemma 9.12 (p. 85) | `lem_block_summary` | BlockSummary | proved | — |
+| Lemma 9.13 (p. 86) | `lem_tabulated_answer` | BlockSummary | proved | — |
 | Corollary 10.20 (p. 111) | `cor_cds_graph` | Cds | proved | — |
 | Corollary 10.17 (p. 111) | `cor_cds_index` | Cds | proved | — |
 | Corollary 10.19 (p. 111) | `cor_cds_pparty` | Cds | proved | — |
@@ -15,6 +17,8 @@ Written by `scripts/audit.py`; do not edit by hand.
 | Lemma 10.13 (p. 109) | `lem_private_product` | Cds | proved | — |
 | Theorem 10.11 (p. 108) | `thm_cds_2party` | Cds | proved | — |
 | Theorem 10.15 (p. 110) | `thm_cds_split` | Cds | proved | — |
+| Lemma 9.31 (p. 98) | `lem_client_time_1` | ClientTime | proved | — |
+| Lemma 9.31 (p. 98) | `lem_client_time_2` | ClientTime | proved | — |
 | Corollary 10.8 (p. 107) | `cor_3dpf` | Codes | proved | — |
 | Corollary 10.7 (p. 106) | `cor_3ldc` | Codes | proved | — |
 | Corollary 10.5 (p. 105) | `cor_4dpf` | Codes | proved | — |
@@ -25,6 +29,21 @@ Written by `scripts/audit.py`; do not edit by hand.
 | Lemma 10.2 (p. 104) | `lem_cyclic_compile` | Codes | proved | — |
 | Lemma 10.1 (p. 103) | `lem_doubling_compile` | Codes | proved | — |
 | Lemma 10.3 (p. 104) | `lem_smooth_code_compile` | Codes | proved | — |
+| Corollary 9.23 (p. 92) | `cor_probe_only` | Depir | proved | — |
+| Theorem 9.16 (p. 87) | `thm_depir_t_probes` | Depir | proved | — |
+| Theorem 9.1 (p. 78) | `thm_depir_two_probes` | Depir | proved | — |
+| Theorem 1.2 (p. 2) | `thm_intro_depir_probes` | Depir | proved | — |
+| Corollary 9.37 (p. 102) | `cor_depir_no_prep` | DepirTime | proved | — |
+| Theorem 9.16 (p. 87) | `thm_depir_t` | DepirTime | proved | — |
+| Theorem 9.1 (p. 78) | `thm_depir_two` | DepirTime | proved | — |
+| Theorem 1.2 (p. 2) | `thm_intro_depir` | DepirTime | proved | — |
+| Lemma 9.19 (p. 89) | `lem_child_task` | DepirTree | proved | — |
+| Lemma 9.22 (p. 91) | `lem_depir_counts` | DepirTree | proved | — |
+| Lemma 9.21 (p. 91) | `lem_depir_tree` | DepirTree | proved | — |
+| Lemma 9.18 (p. 89) | `lem_joint_mask` | DepirTree | proved | — |
+| Lemma 9.20 (p. 90) | `lem_leaf_table` | DepirTree | proved | — |
+| Lemma 8.3 (p. 74) | `lem_rep_ordering` | DepirTree | proved | — |
+| Lemma 8.4 (p. 75) | `lem_subtree_scheme` | DepirTree | proved | — |
 | Lemma 3.1 (p. 17) | `lem_boolean_cube` | Designs | proved | — |
 | Lemma 4.7 (p. 26) | `lem_cycle_lift` | Designs | proved | — |
 | Lemma 4.2 (p. 22) | `lem_diff_basic` | Designs | proved | — |
@@ -107,6 +126,11 @@ Written by `scripts/audit.py`; do not edit by hand.
 | Lemma 6.8 (p. 48) | `lem_word_weights` | RowPolyMore | proved | — |
 | Lemma 6.4 (p. 46) | `lem_words_parity` | RowPolyMore | proved | — |
 | Proposition 6.5 (p. 46) | `prop_table_to_row` | RowPolyMore | proved | — |
+| Lemma 9.36 (p. 101) | `lem_depir_no_prep_t_time` | ServerTime | proved | — |
+| Lemma 9.34 (p. 100) | `lem_depir_no_prep_time` | ServerTime | proved | — |
+| Lemma 9.30 (p. 98) | `lem_depir_t_time` | ServerTime | proved | — |
+| Lemma 9.29 (p. 98) | `lem_depir_two_time` | ServerTime | proved | — |
+| Lemma 9.33 (p. 99) | `lem_preprocess_time` | ServerTime | proved | — |
 | Definition 8.2 (p. 73) | `def_tree_data_claim` | TPrivate | proved | — |
 | Lemma 8.7 (p. 76) | `lem_stage_level_data` | TPrivate | proved | — |
 | Proposition 8.1 (p. 73) | `prop_fork` | TPrivate | proved | — |
@@ -115,3 +139,14 @@ Written by `scripts/audit.py`; do not edit by hand.
 | Definition 3.5 (p. 19) | `def_product_task_claim` | Tasks | proved | — |
 | Theorem 4.5 (p. 25) | `thm_design_to_pir_1` | Tasks | proved | — |
 | Theorem 4.5 (p. 25) | `thm_design_to_pir_2` | Tasks | proved | — |
+| Lemma 9.32 (p. 99) | `lem_tabulate` | TimeTables | proved | — |
+| Lemma 9.35 (p. 101) | `lem_tree_arrays` | TimeTables | proved | — |
+| Corollary 9.5 (p. 79) | `cor_lagrange_tower` | Tower | proved | — |
+| Lemma 9.2 (p. 78) | `lem_gap_one` | Tower | proved | — |
+| Lemma 5.5 (p. 34) | `lem_row_forms` | Tower | proved | — |
+| Lemma 9.4 (p. 79) | `lem_tower` | Tower | proved | — |
+| Lemma 9.7 (p. 80) | `lem_interp_functional` | Truncation | proved | — |
+| Lemma 9.8 (p. 81) | `lem_lowering_interp` | Truncation | proved | — |
+| Lemma 9.9 (p. 82) | `lem_stage_expansion` | Truncation | proved | — |
+| Lemma 9.10 (p. 83) | `lem_two_children` | Truncation | proved | — |
+| Proposition 9.11 (p. 83) | `prop_truncation` | Truncation | proved | — |

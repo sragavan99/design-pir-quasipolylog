@@ -2,15 +2,22 @@
 """Label and axiom audit. Run after `lake build`; exit 0 means it passed.
 
     python3 scripts/audit.py                # run Lean, check, write STATUS.md
-    python3 scripts/audit.py --log FILE     # check a saved transcript of scripts/Audit.lean
+    python3 scripts/audit.py --log FILE     # check a saved transcript of scripts/Audit.lean; this
+                                            # does not run Lean, so it is only as good as FILE
 
 It runs `lake env lean scripts/Audit.lean` and fails if
 * Lean reports an error, or the transcript is incomplete;
-* a label's proof is missing, or is not a theorem of type exactly `DesignPIR.Statements.<label>`;
-* any constant depends on an axiom other than propext, Classical.choice, Quot.sound (and sorryAx
-  in the proofs of open labels);
-* a constant other than the proof of a label contains sorry, or a constant declares an axiom;
+* for a label `L` (a `def L : Prop` in `DesignPIR.Statements`), `DesignPIR.L` is missing, is not a
+  theorem of type exactly `DesignPIR.Statements.L`, or depends on an axiom other than propext,
+  Classical.choice, Quot.sound and sorryAx (a label that depends on sorryAx is open, which passes
+  unless the label is listed in proved.txt);
+* any other constant of the project (one declared in a module `DesignPIR.*`, whatever its name,
+  private helpers included) declares an axiom, depends on an axiom other than those four, or
+  contains `sorry` itself, except in a module `DesignPIR.Proofs.*` where the proof of an open label
+  uses it (an unfinished proof keeps its named gap lemmas there);
 * a label listed in proved.txt is not proved (proved.txt only grows: a filled label stays filled).
+Constants of Mathlib and cslib-frontier are checked only through the axioms of the project's
+constants that use them.
 
 It writes STATUS.md: every label with its paper label, its status, and the open labels it uses.
 """

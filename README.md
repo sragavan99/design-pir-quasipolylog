@@ -12,7 +12,7 @@ schemes with more servers and with privacy against `t` servers, the codes, distr
 functions and CDS protocols obtained from them, and the lower bound for linear reconstruction.
 
 Not formalised yet: the doubly-efficient scheme of Theorem 1.2 and the rest of the section
-“Doubly-efficient PIR”, and the section “Designs and group algebras”. Nine lemmas that the paper
+“Doubly-efficient PIR”, and the section “Designs and group algebras”. Six lemmas that the paper
 states inside proofs have no Lean statement of their own: the Lean proofs that use them prove what
 they need, and [`CORRESPONDENCE.md`](CORRESPONDENCE.md) lists them.
 
@@ -34,11 +34,13 @@ PDF prints, and its Lean name.
 
 ## What is proved
 
-109 results of the paper are stated and proved:
+144 results of the paper are stated and proved:
 
 | Paper | Title | Page | Lean name |
 |---|---|---|---|
 | Theorem 1.1 | Two-server PIR; Theorem 5.23 | 1 | `thm_intro_main` |
+| Theorem 1.2 | Two-server doubly-efficient PIR; Theorem 9.1 | 2 | `thm_intro_depir` |
+| Theorem 1.2 | Two-server doubly-efficient PIR; Theorem 9.1 | 2 | `thm_intro_depir_probes` |
 | Lemma 3.1 | Polynomials on the Boolean cube [Juk12, Section 2.1] | 17 | `lem_boolean_cube` |
 | Lemma 3.2 | Fields of characteristic two [LN97] | 17 | `lem_char2_fields` |
 | Lemma 3.4 | Too few servers | 18 | `lem_min_servers` |
@@ -56,6 +58,7 @@ PDF prints, and its Lean name.
 | Proposition 4.9 | Lifting alone | 27 | `prop_lifted_sqrt` |
 | Theorem 5.1 | Two-server PIR | 33 | `thm_main` |
 | Theorem 5.3 | Row polynomials of every gap | 33 | `thm_row_poly` |
+| Lemma 5.5 | — | 34 | `lem_row_forms` |
 | Lemma 5.6 | — | 34 | `lem_homogeneous` |
 | Proposition 5.7 | Lowering an answer set | 35 | `prop_lowering` |
 | Lemma 5.8 | — | 36 | `lem_one_per_row` |
@@ -116,9 +119,41 @@ PDF prints, and its Lean name.
 | Theorem 7.17 | O(log log n) servers | 72 | `thm_loglog_servers` |
 | Proposition 8.1 | Fork composition; cf. [BIW10] | 73 | `prop_fork` |
 | Definition 8.2 | Server trees and level data | 73 | `def_tree_data_claim` |
+| Lemma 8.3 | Padding by repetition | 74 | `lem_rep_ordering` |
+| Lemma 8.4 | — | 75 | `lem_subtree_scheme` |
 | Proposition 8.5 | Server tree | 75 | `prop_tree_scheme` |
 | Lemma 8.7 | — | 76 | `lem_stage_level_data` |
 | Theorem 8.8 | Privacy against t servers | 77 | `thm_t_private` |
+| Theorem 9.1 | Two-server doubly-efficient PIR | 78 | `thm_depir_two` |
+| Theorem 9.1 | Two-server doubly-efficient PIR | 78 | `thm_depir_two_probes` |
+| Lemma 9.2 | — | 78 | `lem_gap_one` |
+| Lemma 9.4 | — | 79 | `lem_tower` |
+| Corollary 9.5 | Communication of the Lagrange tower | 79 | `cor_lagrange_tower` |
+| Lemma 9.7 | — | 80 | `lem_interp_functional` |
+| Lemma 9.8 | — | 81 | `lem_lowering_interp` |
+| Lemma 9.9 | — | 82 | `lem_stage_expansion` |
+| Lemma 9.10 | — | 83 | `lem_two_children` |
+| Proposition 9.11 | — | 83 | `prop_truncation` |
+| Lemma 9.12 | — | 85 | `lem_block_summary` |
+| Lemma 9.13 | — | 86 | `lem_tabulated_answer` |
+| Theorem 9.16 | t-private doubly-efficient PIR | 87 | `thm_depir_t` |
+| Theorem 9.16 | t-private doubly-efficient PIR | 87 | `thm_depir_t_probes` |
+| Lemma 9.18 | — | 89 | `lem_joint_mask` |
+| Lemma 9.19 | — | 89 | `lem_child_task` |
+| Lemma 9.20 | — | 90 | `lem_leaf_table` |
+| Lemma 9.21 | — | 91 | `lem_depir_tree` |
+| Lemma 9.22 | — | 91 | `lem_depir_counts` |
+| Corollary 9.23 | Servers that only read | 92 | `cor_probe_only` |
+| Lemma 9.29 | — | 98 | `lem_depir_two_time` |
+| Lemma 9.30 | — | 98 | `lem_depir_t_time` |
+| Lemma 9.31 | — | 98 | `lem_client_time_1` |
+| Lemma 9.31 | — | 98 | `lem_client_time_2` |
+| Lemma 9.32 | — | 99 | `lem_tabulate` |
+| Lemma 9.33 | — | 99 | `lem_preprocess_time` |
+| Lemma 9.34 | — | 100 | `lem_depir_no_prep_time` |
+| Lemma 9.35 | — | 101 | `lem_tree_arrays` |
+| Lemma 9.36 | — | 101 | `lem_depir_no_prep_t_time` |
+| Corollary 9.37 | Schemes without preprocessing | 102 | `cor_depir_no_prep` |
 | Lemma 10.1 | — | 103 | `lem_doubling_compile` |
 | Lemma 10.2 | Cyclic compiler | 104 | `lem_cyclic_compile` |
 | Lemma 10.3 | Codes from one-bit answers; cf. [KT00, Section 4] and [GKST06, Lemma 7.1] | 104 | `lem_smooth_code_compile` |
@@ -181,11 +216,13 @@ examples, and negative controls that a definition rejects what it should). `Desi
 ## Building and checking
 
 You need [elan](https://github.com/leanprover/elan); it installs the Lean version named in
-`lean-toolchain` (`v4.36.0-rc2`). Mathlib is the only dependency.
+`lean-toolchain` (`v4.36.0-rc2`). The dependencies are Mathlib and, for the running times on a
+word RAM, [cslib-frontier](https://github.com/cslib-community/cslib-frontier), both pinned in
+`lake-manifest.json`.
 
 ```sh
 lake exe cache get        # download Mathlib's compiled files
-lake build                # build and check everything
+lake build                # build and check everything (cslib-frontier is built from source once)
 python3 scripts/audit.py  # every result proved, with exactly its stated type and only standard axioms
 ```
 
@@ -195,7 +232,7 @@ repository names them by their numbers in the PDF.
 To have the kernel re-check every declaration independently of the elaborator:
 
 ```sh
-for m in $(find DesignPIR -name '*.lean' | sed 's/\.lean$//; s#/#.#g' | sort); do lake env leanchecker "$m"; done
+python3 scripts/replay.py --jobs 4   # one leanchecker per module, four at a time
 ```
 
 CI runs all three on every push.

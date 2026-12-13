@@ -36,9 +36,9 @@ def lem_boolean_cube : Prop :=
 
 /-- `lem:diff-basic`. (1) `Δ(λ^a y^S) = ∑_{∅ ≠ S' ⊆ S} λ^{a ∪ ⋃_{u ∈ S'} u} y^{S ∖ S'}`; in
 particular `Δ(λ^a) = 0`. (2) Renaming along an injective map `φ` commutes with `Δ`; it moves every
-term `λ^a y^S` to `λ^{φ(a)} ∏_{u ∈ S} y_{φ(u)}` and creates no others, so it preserves the caps,
-the number of entries of each term and covering terms; and it maps designs on `X` to designs on
-`X'` when it is a bijection. The paper states (2) for bijections; the injective case also covers
+term `λ^a y^S` to `λ^{φ(a)} ∏_{u ∈ S} y_{φ(u)}` and creates no others, so it preserves the caps
+and the number of entries of each term (and, when `φ` is a bijection, covering terms); and it maps
+designs on `X` to designs on `X'` when it is a bijection. The paper states (2) for bijections; the injective case also covers
 its last sentence (the difference does not depend on the set of positions in which it is computed),
 which is built into `rename`, and the blocks of the cycle lift. -/
 def lem_diff_basic : Prop :=
