@@ -4,8 +4,8 @@ name: CI
 #   1. build   lake build, from the Mathlib cache
 #   2. audit   every label is proved, with exactly its stated type, using only the standard
 #              axioms (propext, Classical.choice, Quot.sound); writes STATUS.md
-#   3. replay  the kernel re-checks every declaration of the project (leanchecker, four modules
-#              at a time, by scripts/replay.py)
+#   3. replay  the kernel re-checks every declaration of the project (leanchecker, one module
+#              per core, by scripts/replay.py)
 on:
   push:
     branches: [main]
@@ -72,6 +72,6 @@ jobs:
           cat STATUS.md >> "$GITHUB_STEP_SUMMARY"
 
       # One module per leanchecker process (several modules in one process crashed in testing),
-      # four at a time.
+      # one per core.
       - name: Kernel replay
-        run: python3 scripts/replay.py --jobs 4
+        run: python3 scripts/replay.py --jobs "$(nproc)"

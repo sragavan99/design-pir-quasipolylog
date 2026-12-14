@@ -7,14 +7,21 @@ The formalisation covers the paper's main theorem, Theorem 1.1: a two-server pri
 information retrieval scheme for `n`-bit databases with communication
 `2^((c* + o(1)) (log log n)²)`, where `c* < 3.777`, with answers and reconstruction linear over
 `𝔽₂`. It is stated in Lean as `DesignPIR.Statements.thm_intro_main` and proved as
-`DesignPIR.thm_intro_main`. It also covers the paper's other results on communication: the
-schemes with more servers and with privacy against `t` servers, the codes, distributed point
-functions and CDS protocols obtained from them, and the lower bound for linear reconstruction.
+`DesignPIR.thm_intro_main`. It covers every numbered theorem, lemma, proposition, corollary and
+definition of the paper outside the section “Designs and group algebras”, which is not
+formalised. This includes the schemes with more servers and with privacy against `t` servers;
+the codes, distributed point functions and CDS protocols obtained from them; the lower bound for
+linear reconstruction; and the doubly-efficient schemes of Theorem 1.2 and the section
+“Doubly-efficient PIR”, with their running times on a word RAM.
 
-Not formalised yet: the doubly-efficient scheme of Theorem 1.2 and the rest of the section
-“Doubly-efficient PIR”, and the section “Designs and group algebras”. Six lemmas that the paper
-states inside proofs have no Lean statement of their own: the Lean proofs that use them prove what
-they need, and [`CORRESPONDENCE.md`](CORRESPONDENCE.md) lists them.
+Three qualifications:
+
+- Eleven lemmas that the paper states inside proofs have no Lean statement of their own. The
+  Lean proofs that use them prove what they need, and [`CORRESPONDENCE.md`](CORRESPONDENCE.md)
+  lists them.
+- Lean states only part of Lemma 4.2; [`CORRESPONDENCE.md`](CORRESPONDENCE.md) says
+  which part.
+- The remarks are not formalised.
 
 ## The paper and this repository
 
@@ -184,8 +191,7 @@ PDF prints, and its Lean name.
 | Theorem 11.9 | A lower bound for linear reconstruction | 116 | `thm_linear_lb_4` |
 
 Each proof uses only Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`), and
-this repository contains no `sorry`. The doubly-efficient results are being formalised and will
-be added here when they are completed.
+this repository contains no `sorry`.
 
 ## Names
 
@@ -203,7 +209,9 @@ what the paper says, read:
 
 1. `DesignPIR/Defs/`: the definitions the statements use (PIR schemes, correctness, privacy,
    communication and linearity; designs over `𝔽₂`; row polynomials; the communication schedule;
-   codes, distributed point functions, secret sharing and CDS; the model of the lower bound).
+   codes, distributed point functions, secret sharing and CDS; the model of the lower bound;
+   servers that only read or apply a fixed XOR circuit; the Lagrange tower; and the word RAM
+   with its running times).
 2. `DesignPIR/Statements/`: one `def <label> : Prop` per result. The proof of a result is
    `theorem <label> : Statements.<label>`, so a proof cannot change what it proves.
 3. [`CORRESPONDENCE.md`](CORRESPONDENCE.md): result by result, every place where the Lean
