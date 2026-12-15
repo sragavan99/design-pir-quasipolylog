@@ -1,8 +1,8 @@
 {
  "paper": "Doubly-Efficient 2-Server PIR with Quasi-Polylogarithmic Communication",
- "built": "2026-12-10",
- "pdf_sha256": "aac44676825d048d84d8a22e418d1a7d1af6214f3394c7171180fcf6880f891a",
- "lean_commit": "65ccddabeb3a6efe7f067ef86c80d7f2310e0b11",
+ "built": "2026-12-15",
+ "pdf_sha256": "557918e4720f9526bd41ae844e093ea816e64dc6f95cf47c8825f0f8b81df6cc",
+ "lean_commit": "6203cfaf4395ca8766fccf9d39d126dfcd861de9",
  "note": "Numbers and pages are those printed in the PDF with this SHA-256. 'lean' is the Lean name of a statement (the label with ':' and '-' replaced by '_'); 'tag' is full, partial or def when the PDF shows a Lean tag for it, linking to lean_commit, and null otherwise.",
  "labels": {
   "sec:intro": {
@@ -19,7 +19,7 @@
    "section": "1",
    "section_title": "Introduction",
    "lean": "thm_intro_main",
-   "tag": null
+   "tag": "full"
   },
   "sec:intro-depir": {
    "kind": "Section",
@@ -35,7 +35,7 @@
    "section": "1.1",
    "section_title": "Doubly-efficient PIR",
    "lean": "thm_intro_depir",
-   "tag": null
+   "tag": "full"
   },
   "sec:results": {
    "kind": "Section",
@@ -56,41 +56,47 @@
    "section": "1.3",
    "section_title": "Our approach"
   },
-  "sec:related": {
+  "sec:concurrent": {
    "kind": "Section",
    "number": "1.4",
    "page": "6",
+   "title": "Concurrent and subsequent work"
+  },
+  "sec:related": {
+   "kind": "Section",
+   "number": "1.5",
+   "page": "7",
    "title": "Related work"
   },
   "sec:organization": {
    "kind": "Section",
-   "number": "1.5",
-   "page": "8",
+   "number": "1.6",
+   "page": "9",
    "title": "Organization"
   },
   "sec:overview": {
    "kind": "Section",
    "number": "2",
-   "page": "9",
+   "page": "10",
    "title": "Technical overview"
   },
   "sec:ov-designs": {
    "kind": "Section",
    "number": "2.1",
-   "page": "9",
+   "page": "10",
    "title": "Designs and their schemes"
   },
   "eq:ov-triangle": {
    "kind": "Equation",
    "number": "2",
-   "page": "9",
+   "page": "10",
    "section": "2.1",
    "section_title": "Designs and their schemes"
   },
   "rem:ov-ugc": {
    "kind": "Remark",
    "number": "2.1",
-   "page": "9",
+   "page": "10",
    "title": "",
    "section": "2.1",
    "section_title": "Designs and their schemes"
@@ -98,61 +104,61 @@
   "sec:ov-polyloglog": {
    "kind": "Section",
    "number": "2.2",
-   "page": "10",
+   "page": "11",
    "title": "The cycle lift, and why it is not enough"
   },
   "sec:ov-lowering": {
    "kind": "Section",
    "number": "2.3",
-   "page": "11",
+   "page": "12",
    "title": "Lowering an answer set"
   },
   "sec:ov-main-idea": {
    "kind": "Section",
    "number": "2.4",
-   "page": "13",
+   "page": "14",
    "title": "Row polynomials and exponent two"
   },
   "sec:ov-multi": {
    "kind": "Section",
    "number": "2.5",
-   "page": "14",
+   "page": "15",
    "title": "More servers and privacy against t servers"
   },
   "sec:ov-fast": {
    "kind": "Section",
    "number": "2.6",
-   "page": "14",
+   "page": "15",
    "title": "Doubly-efficient PIR"
   },
   "sec:ov-compilers-lb": {
    "kind": "Section",
    "number": "2.7",
-   "page": "15",
+   "page": "16",
    "title": "Codes, distributed point functions, and secret sharing"
   },
   "sec:ov-lb": {
    "kind": "Section",
    "number": "2.8",
-   "page": "15",
+   "page": "16",
    "title": "The lower bound"
   },
   "sec:prelims": {
    "kind": "Section",
    "number": "3",
-   "page": "16",
+   "page": "17",
    "title": "Preliminaries"
   },
   "sec:notation": {
    "kind": "Section",
    "number": "3.1",
-   "page": "16",
+   "page": "17",
    "title": "Notation and algebraic facts"
   },
   "lem:boolean-cube": {
    "kind": "Lemma",
    "number": "3.1",
-   "page": "17",
+   "page": "18",
    "title": "Polynomials on the Boolean cube [Juk12, Section 2.1]",
    "section": "3.1",
    "section_title": "Notation and algebraic facts",
@@ -162,23 +168,23 @@
   "lem:char2-fields": {
    "kind": "Lemma",
    "number": "3.2",
-   "page": "17",
+   "page": "18",
    "title": "Fields of characteristic two [LN97]",
    "section": "3.1",
    "section_title": "Notation and algebraic facts",
    "lean": "lem_char2_fields",
-   "tag": null
+   "tag": "full"
   },
   "sec:schemes": {
    "kind": "Section",
    "number": "3.2",
-   "page": "18",
+   "page": "19",
    "title": "Multi-server schemes"
   },
   "def:pir": {
    "kind": "Definition",
    "number": "3.3",
-   "page": "18",
+   "page": "19",
    "title": "Multi-server schemes",
    "section": "3.2",
    "section_title": "Multi-server schemes",
@@ -188,115 +194,115 @@
   "lem:min-servers": {
    "kind": "Lemma",
    "number": "3.4",
-   "page": "18",
+   "page": "20",
    "title": "Too few servers",
    "section": "3.2",
    "section_title": "Multi-server schemes",
    "lean": "lem_min_servers",
-   "tag": null
+   "tag": "full"
   },
   "def:product-task": {
    "kind": "Definition",
    "number": "3.5",
-   "page": "19",
+   "page": "20",
    "title": "Product task",
    "section": "3.2",
    "section_title": "Multi-server schemes",
    "lean": "def_product_task",
-   "tag": null
+   "tag": "full"
   },
   "def:raw-probe": {
    "kind": "Definition",
    "number": "3.6",
-   "page": "19",
+   "page": "20",
    "title": "Servers that only read",
    "section": "3.2",
    "section_title": "Multi-server schemes",
    "lean": "def_raw_probe",
-   "tag": null
+   "tag": "def"
   },
   "def:xor-probe": {
    "kind": "Definition",
    "number": "3.7",
-   "page": "19",
+   "page": "20",
    "title": "Reads and a fixed XOR circuit",
    "section": "3.2",
    "section_title": "Multi-server schemes",
    "lean": "def_xor_probe",
-   "tag": null
+   "tag": "def"
   },
   "def:word-ram": {
    "kind": "Definition",
    "number": "3.8",
-   "page": "20",
+   "page": "21",
    "title": "Word RAM and running time",
    "section": "3.2",
    "section_title": "Multi-server schemes",
    "lean": "def_word_ram",
-   "tag": null
+   "tag": "def"
   },
   "sec:ldc-dpf-cds": {
    "kind": "Section",
    "number": "3.3",
-   "page": "20",
+   "page": "22",
    "title": "Codes, distributed point functions and secret sharing"
   },
   "def:ldc": {
    "kind": "Definition",
    "number": "3.9",
-   "page": "21",
+   "page": "22",
    "title": "Locally decodable codes",
    "section": "3.3",
    "section_title": "Codes, distributed point functions and secret sharing",
    "lean": "def_ldc",
-   "tag": null
+   "tag": "def"
   },
   "def:dpf": {
    "kind": "Definition",
    "number": "3.10",
-   "page": "21",
+   "page": "22",
    "title": "Distributed point functions [BGIK22]",
    "section": "3.3",
    "section_title": "Codes, distributed point functions and secret sharing",
    "lean": "def_dpf",
-   "tag": null
+   "tag": "def"
   },
   "def:cds": {
    "kind": "Definition",
    "number": "3.11",
-   "page": "21",
+   "page": "22",
    "title": "Conditional disclosure of secrets [GIKM00, LVW17, LVW18]",
    "section": "3.3",
    "section_title": "Codes, distributed point functions and secret sharing",
    "lean": "def_cds",
-   "tag": null
+   "tag": "full"
   },
   "def:ss": {
    "kind": "Definition",
    "number": "3.12",
-   "page": "21",
+   "page": "23",
    "title": "Forbidden-graph secret sharing [BIKK14, LVW17]",
    "section": "3.3",
    "section_title": "Codes, distributed point functions and secret sharing",
    "lean": "def_ss",
-   "tag": null
+   "tag": "def"
   },
   "sec:designs": {
    "kind": "Section",
    "number": "4",
-   "page": "22",
+   "page": "23",
    "title": "Designs"
   },
   "sec:design-basics": {
    "kind": "Section",
    "number": "4.1",
-   "page": "22",
+   "page": "23",
    "title": "Designs and the difference operator"
   },
   "def:design": {
    "kind": "Definition",
    "number": "4.1",
-   "page": "22",
+   "page": "23",
    "title": "Designs",
    "section": "4.1",
    "section_title": "Designs and the difference operator",
@@ -306,14 +312,14 @@
   "eq:design": {
    "kind": "Equation",
    "number": "3",
-   "page": "22",
+   "page": "23",
    "section": "4.1",
    "section_title": "Designs and the difference operator"
   },
   "lem:diff-basic": {
    "kind": "Lemma",
    "number": "4.2",
-   "page": "22",
+   "page": "23",
    "title": "Monomials and renaming",
    "section": "4.1",
    "section_title": "Designs and the difference operator",
@@ -323,56 +329,56 @@
   "lem:normalise": {
    "kind": "Lemma",
    "number": "4.3",
-   "page": "23",
+   "page": "24",
    "title": "",
    "section": "4.1",
    "section_title": "Designs and the difference operator",
    "lean": "lem_normalise",
-   "tag": null
+   "tag": "full"
   },
   "sec:design-to-pir": {
    "kind": "Section",
    "number": "4.2",
-   "page": "24",
+   "page": "25",
    "title": "The scheme of a design"
   },
   "lem:shift-identity": {
    "kind": "Lemma",
    "number": "4.4",
-   "page": "24",
+   "page": "25",
    "title": "Shift identity",
    "section": "4.2",
    "section_title": "The scheme of a design",
    "lean": "lem_shift_identity",
-   "tag": null
+   "tag": "full"
   },
   "eq:shift-identity": {
    "kind": "Equation",
    "number": "4",
-   "page": "24",
+   "page": "25",
    "section": "4.2",
    "section_title": "The scheme of a design"
   },
   "thm:design-to-pir": {
    "kind": "Theorem",
    "number": "4.5",
-   "page": "25",
+   "page": "26",
    "title": "The scheme of a design",
    "section": "4.2",
    "section_title": "The scheme of a design",
    "lean": "thm_design_to_pir",
-   "tag": "partial"
+   "tag": "full"
   },
   "sec:cycle-lift": {
    "kind": "Section",
    "number": "4.3",
-   "page": "26",
+   "page": "27",
    "title": "The seed design and the cycle lift"
   },
   "lem:seed-design": {
    "kind": "Lemma",
    "number": "4.6",
-   "page": "26",
+   "page": "27",
    "title": "Seed design",
    "section": "4.3",
    "section_title": "The seed design and the cycle lift",
@@ -382,7 +388,7 @@
   "lem:cycle-lift": {
    "kind": "Lemma",
    "number": "4.7",
-   "page": "26",
+   "page": "27",
    "title": "Cycle lift",
    "section": "4.3",
    "section_title": "The seed design and the cycle lift",
@@ -392,33 +398,33 @@
   "cor:lifted-seed": {
    "kind": "Corollary",
    "number": "4.8",
-   "page": "27",
+   "page": "28",
    "title": "Lifted seed designs",
    "section": "4.3",
    "section_title": "The seed design and the cycle lift",
    "lean": "cor_lifted_seed",
-   "tag": null
+   "tag": "full"
   },
   "prop:lifted-sqrt": {
    "kind": "Proposition",
    "number": "4.9",
-   "page": "27",
+   "page": "28",
    "title": "Lifting alone",
    "section": "4.3",
    "section_title": "The seed design and the cycle lift",
    "lean": "prop_lifted_sqrt",
-   "tag": null
+   "tag": "full"
   },
   "sec:group-algebra": {
    "kind": "Section",
    "number": "4.4",
-   "page": "28",
+   "page": "29",
    "title": "Designs and group algebras"
   },
   "prop:proj-orbit": {
    "kind": "Proposition",
    "number": "4.10",
-   "page": "29",
+   "page": "30",
    "title": "",
    "section": "4.4",
    "section_title": "Designs and group algebras",
@@ -428,14 +434,14 @@
   "eq:orbit-sep": {
    "kind": "Equation",
    "number": "5",
-   "page": "29",
+   "page": "30",
    "section": "4.4",
    "section_title": "Designs and group algebras"
   },
   "def:four-design": {
    "kind": "Definition",
    "number": "4.11",
-   "page": "30",
+   "page": "31",
    "title": "Four-server polynomial",
    "section": "4.4",
    "section_title": "Designs and group algebras",
@@ -445,21 +451,21 @@
   "eq:four-design": {
    "kind": "Equation",
    "number": "6",
-   "page": "30",
+   "page": "31",
    "section": "4.4",
    "section_title": "Designs and group algebras"
   },
   "eq:orbit-read": {
    "kind": "Equation",
    "number": "7",
-   "page": "30",
+   "page": "32",
    "section": "4.4",
    "section_title": "Designs and group algebras"
   },
   "thm:four-orbit": {
    "kind": "Theorem",
    "number": "4.12",
-   "page": "30",
+   "page": "32",
    "title": "",
    "section": "4.4",
    "section_title": "Designs and group algebras",
@@ -469,7 +475,7 @@
   "thm:wy-reduce": {
    "kind": "Theorem",
    "number": "4.13",
-   "page": "31",
+   "page": "32",
    "title": "Designs from four-server polynomials",
    "section": "4.4",
    "section_title": "Designs and group algebras",
@@ -479,7 +485,7 @@
   "rem:monomial-2group": {
    "kind": "Remark",
    "number": "4.14",
-   "page": "32",
+   "page": "33",
    "title": "",
    "section": "4.4",
    "section_title": "Designs and group algebras"
@@ -487,13 +493,13 @@
   "sec:main": {
    "kind": "Section",
    "number": "5",
-   "page": "32",
+   "page": "34",
    "title": "Two-server PIR"
   },
   "thm:main": {
    "kind": "Theorem",
    "number": "5.1",
-   "page": "33",
+   "page": "34",
    "title": "Two-server PIR",
    "section": "5",
    "section_title": "Two-server PIR",
@@ -503,13 +509,13 @@
   "sec:row-poly-def": {
    "kind": "Section",
    "number": "5.1",
-   "page": "33",
+   "page": "34",
    "title": "Row polynomials"
   },
   "def:row-poly": {
    "kind": "Definition",
    "number": "5.2",
-   "page": "33",
+   "page": "34",
    "title": "Row polynomials",
    "section": "5.1",
    "section_title": "Row polynomials",
@@ -519,7 +525,7 @@
   "thm:row-poly": {
    "kind": "Theorem",
    "number": "5.3",
-   "page": "33",
+   "page": "35",
    "title": "Row polynomials of every gap",
    "section": "5.1",
    "section_title": "Row polynomials",
@@ -529,7 +535,7 @@
   "def:slope": {
    "kind": "Definition",
    "number": "5.4",
-   "page": "33",
+   "page": "35",
    "title": "Slope",
    "section": "5.1",
    "section_title": "Row polynomials",
@@ -539,40 +545,40 @@
   "sec:lowering": {
    "kind": "Section",
    "number": "5.2",
-   "page": "34",
+   "page": "35",
    "title": "Lowering an answer set"
   },
   "lem:row-forms": {
    "kind": "Lemma",
    "number": "5.5",
-   "page": "34",
+   "page": "35",
    "title": "",
    "section": "5.2",
    "section_title": "Lowering an answer set",
    "lean": "lem_row_forms",
-   "tag": null
+   "tag": "full"
   },
   "lem:homogeneous": {
    "kind": "Lemma",
    "number": "5.6",
-   "page": "34",
+   "page": "36",
    "title": "",
    "section": "5.2",
    "section_title": "Lowering an answer set",
    "lean": "lem_homogeneous",
-   "tag": null
+   "tag": "full"
   },
   "eq:homogeneous": {
    "kind": "Equation",
    "number": "8",
-   "page": "34",
+   "page": "36",
    "section": "5.2",
    "section_title": "Lowering an answer set"
   },
   "prop:lowering": {
    "kind": "Proposition",
    "number": "5.7",
-   "page": "35",
+   "page": "36",
    "title": "Lowering an answer set",
    "section": "5.2",
    "section_title": "Lowering an answer set",
@@ -582,39 +588,39 @@
   "sec:row-barrier": {
    "kind": "Section",
    "number": "5.3",
-   "page": "36",
+   "page": "37",
    "title": "One entry per row"
   },
   "lem:one-per-row": {
    "kind": "Lemma",
    "number": "5.8",
-   "page": "36",
+   "page": "37",
    "title": "",
    "section": "5.3",
    "section_title": "One entry per row",
    "lean": "lem_one_per_row",
-   "tag": null
+   "tag": "full"
   },
   "thm:row-barrier": {
    "kind": "Theorem",
    "number": "5.9",
-   "page": "36",
+   "page": "38",
    "title": "The row-splitting barrier",
    "section": "5.3",
    "section_title": "One entry per row",
    "lean": "thm_row_barrier",
-   "tag": null
+   "tag": "full"
   },
   "sec:stages": {
    "kind": "Section",
    "number": "5.4",
-   "page": "37",
+   "page": "38",
    "title": "Stage designs"
   },
   "lem:pass": {
    "kind": "Lemma",
    "number": "5.10",
-   "page": "37",
+   "page": "38",
    "title": "One pass",
    "section": "5.4",
    "section_title": "Stage designs",
@@ -624,24 +630,24 @@
   "eq:pass-allowed": {
    "kind": "Equation",
    "number": "9",
-   "page": "37",
+   "page": "38",
    "section": "5.4",
    "section_title": "Stage designs"
   },
   "thm:stages": {
    "kind": "Theorem",
    "number": "5.11",
-   "page": "38",
+   "page": "39",
    "title": "Stage designs",
    "section": "5.4",
    "section_title": "Stage designs",
    "lean": "thm_stages",
-   "tag": null
+   "tag": "full"
   },
   "lem:cost-cap": {
    "kind": "Lemma",
    "number": "5.12",
-   "page": "38",
+   "page": "39",
    "title": "",
    "section": "5.4",
    "section_title": "Stage designs",
@@ -651,7 +657,7 @@
   "rem:explicit-64": {
    "kind": "Remark",
    "number": "5.13",
-   "page": "38",
+   "page": "39",
    "title": "The constant of the stage designs",
    "section": "5.4",
    "section_title": "Stage designs"
@@ -659,7 +665,7 @@
   "rem:stage-hypotheses": {
    "kind": "Remark",
    "number": "5.14",
-   "page": "38",
+   "page": "40",
    "title": "What the stage induction uses",
    "section": "5.4",
    "section_title": "Stage designs"
@@ -667,13 +673,13 @@
   "sec:schedule": {
    "kind": "Section",
    "number": "5.5",
-   "page": "38",
+   "page": "40",
    "title": "A schedule for any slope"
   },
   "def:schedule": {
    "kind": "Definition",
    "number": "5.15",
-   "page": "39",
+   "page": "40",
    "title": "The schedule",
    "section": "5.5",
    "section_title": "A schedule for any slope",
@@ -683,7 +689,7 @@
   "lem:cap-steps": {
    "kind": "Lemma",
    "number": "5.16",
-   "page": "39",
+   "page": "40",
    "title": "",
    "section": "5.5",
    "section_title": "A schedule for any slope",
@@ -693,7 +699,7 @@
   "lem:pass-count": {
    "kind": "Lemma",
    "number": "5.17",
-   "page": "39",
+   "page": "41",
    "title": "",
    "section": "5.5",
    "section_title": "A schedule for any slope",
@@ -703,7 +709,7 @@
   "lem:sched-degree": {
    "kind": "Lemma",
    "number": "5.18",
-   "page": "40",
+   "page": "41",
    "title": "",
    "section": "5.5",
    "section_title": "A schedule for any slope",
@@ -713,7 +719,7 @@
   "lem:rotation": {
    "kind": "Lemma",
    "number": "5.19",
-   "page": "41",
+   "page": "42",
    "title": "",
    "section": "5.5",
    "section_title": "A schedule for any slope",
@@ -723,7 +729,7 @@
   "lem:schedule-designs": {
    "kind": "Lemma",
    "number": "5.20",
-   "page": "41",
+   "page": "42",
    "title": "",
    "section": "5.5",
    "section_title": "A schedule for any slope",
@@ -733,7 +739,7 @@
   "prop:general-schedule": {
    "kind": "Proposition",
    "number": "5.21",
-   "page": "41",
+   "page": "43",
    "title": "A schedule for any slope",
    "section": "5.5",
    "section_title": "A schedule for any slope",
@@ -743,14 +749,14 @@
   "eq:schedule-explicit": {
    "kind": "Equation",
    "number": "10",
-   "page": "42",
+   "page": "43",
    "section": "5.5",
    "section_title": "A schedule for any slope"
   },
   "thm:main-design": {
    "kind": "Theorem",
    "number": "5.22",
-   "page": "42",
+   "page": "44",
    "title": "Designs for two-server PIR",
    "section": "5.5",
    "section_title": "A schedule for any slope",
@@ -760,501 +766,501 @@
   "thm:main-sharp": {
    "kind": "Theorem",
    "number": "5.23",
-   "page": "43",
+   "page": "44",
    "title": "A smaller constant",
    "section": "5.5",
    "section_title": "A schedule for any slope",
    "lean": "thm_main_sharp",
-   "tag": null
+   "tag": "full"
   },
   "sec:rowpoly": {
    "kind": "Section",
    "number": "6",
-   "page": "43",
+   "page": "44",
    "title": "Row polynomials"
   },
   "eq:pow2-shift": {
    "kind": "Equation",
    "number": "11",
-   "page": "44",
+   "page": "45",
    "section": "6",
    "section_title": "Row polynomials"
   },
   "sec:rowpoly-code": {
    "kind": "Section",
    "number": "6.1",
-   "page": "44",
+   "page": "46",
    "title": "Few rows: code polynomials"
   },
   "lem:code-poly": {
    "kind": "Lemma",
    "number": "6.1",
-   "page": "44",
+   "page": "46",
    "title": "Row polynomials from codes",
    "section": "6.1",
    "section_title": "Few rows: code polynomials",
    "lean": "lem_code_poly",
-   "tag": null
+   "tag": "full"
   },
   "eq:code-shift": {
    "kind": "Equation",
    "number": "12",
-   "page": "45",
+   "page": "46",
    "section": "6.1",
    "section_title": "Few rows: code polynomials"
   },
   "lem:code-matrix": {
    "kind": "Lemma",
    "number": "6.2",
-   "page": "45",
+   "page": "46",
    "title": "",
    "section": "6.1",
    "section_title": "Few rows: code polynomials",
    "lean": "lem_code_matrix",
-   "tag": null
+   "tag": "full"
   },
   "sec:rowpoly-words": {
    "kind": "Section",
    "number": "6.2",
-   "page": "45",
+   "page": "47",
    "title": "Many rows: word families"
   },
   "def:hdm-table": {
    "kind": "Definition",
    "number": "6.3",
-   "page": "46",
+   "page": "47",
    "title": "Words and word families",
    "section": "6.2",
    "section_title": "Many rows: word families",
    "lean": "def_hdm_table",
-   "tag": null
+   "tag": "def"
   },
   "lem:words-parity": {
    "kind": "Lemma",
    "number": "6.4",
-   "page": "46",
+   "page": "47",
    "title": "",
    "section": "6.2",
    "section_title": "Many rows: word families",
    "lean": "lem_words_parity",
-   "tag": null
+   "tag": "full"
   },
   "prop:table-to-row": {
    "kind": "Proposition",
    "number": "6.5",
-   "page": "46",
+   "page": "48",
    "title": "Row polynomials from word families",
    "section": "6.2",
    "section_title": "Many rows: word families",
    "lean": "prop_table_to_row",
-   "tag": null
+   "tag": "full"
   },
   "sec:rowpoly-identity": {
    "kind": "Section",
    "number": "6.3",
-   "page": "47",
+   "page": "48",
    "title": "Word families from interpolation identities"
   },
   "def:function-class": {
    "kind": "Definition",
    "number": "6.6",
-   "page": "47",
+   "page": "48",
    "title": "Functions of a point and forms",
    "section": "6.3",
    "section_title": "Word families from interpolation identities",
    "lean": "def_function_class",
-   "tag": null
+   "tag": "def"
   },
   "def:hd-identity": {
    "kind": "Definition",
    "number": "6.7",
-   "page": "47",
+   "page": "49",
    "title": "Interpolation identities",
    "section": "6.3",
    "section_title": "Word families from interpolation identities",
    "lean": "def_hd_identity",
-   "tag": null
+   "tag": "def"
   },
   "lem:word-weights": {
    "kind": "Lemma",
    "number": "6.8",
-   "page": "48",
+   "page": "49",
    "title": "",
    "section": "6.3",
    "section_title": "Word families from interpolation identities",
    "lean": "lem_word_weights",
-   "tag": null
+   "tag": "full"
   },
   "lem:id-to-table": {
    "kind": "Lemma",
    "number": "6.9",
-   "page": "48",
+   "page": "50",
    "title": "Word families from interpolation identities",
    "section": "6.3",
    "section_title": "Word families from interpolation identities",
    "lean": "lem_id_to_table",
-   "tag": null
+   "tag": "full"
   },
   "sec:rowpoly-flags": {
    "kind": "Section",
    "number": "6.4",
-   "page": "49",
+   "page": "50",
    "title": "Interpolation identities from flags"
   },
   "lem:layer-interp": {
    "kind": "Lemma",
    "number": "6.10",
-   "page": "50",
+   "page": "51",
    "title": "",
    "section": "6.4",
    "section_title": "Interpolation identities from flags",
    "lean": "lem_layer_interp",
-   "tag": null
+   "tag": "full"
   },
   "def:dual-flag": {
    "kind": "Definition",
    "number": "6.11",
-   "page": "50",
+   "page": "51",
    "title": "Flags, differences and split parameters",
    "section": "6.4",
    "section_title": "Interpolation identities from flags",
    "lean": "def_dual_flag",
-   "tag": null
+   "tag": "def"
   },
   "eq:split-params": {
    "kind": "Equation",
    "number": "13",
-   "page": "50",
+   "page": "52",
    "section": "6.4",
    "section_title": "Interpolation identities from flags"
   },
   "lem:split-arith": {
    "kind": "Lemma",
    "number": "6.12",
-   "page": "50",
+   "page": "52",
    "title": "",
    "section": "6.4",
    "section_title": "Interpolation identities from flags",
    "lean": "lem_split_arith",
-   "tag": null
+   "tag": "full"
   },
   "lem:split-direction": {
    "kind": "Lemma",
    "number": "6.13",
-   "page": "51",
+   "page": "52",
    "title": "",
    "section": "6.4",
    "section_title": "Interpolation identities from flags",
    "lean": "lem_split_direction",
-   "tag": null
+   "tag": "full"
   },
   "lem:one-split": {
    "kind": "Lemma",
    "number": "6.14",
-   "page": "51",
+   "page": "52",
    "title": "",
    "section": "6.4",
    "section_title": "Interpolation identities from flags",
    "lean": "lem_one_split",
-   "tag": null
+   "tag": "full"
   },
   "eq:one-split": {
    "kind": "Equation",
    "number": "14",
-   "page": "51",
+   "page": "53",
    "section": "6.4",
    "section_title": "Interpolation identities from flags"
   },
   "lem:chain-inv": {
    "kind": "Lemma",
    "number": "6.15",
-   "page": "52",
+   "page": "53",
    "title": "",
    "section": "6.4",
    "section_title": "Interpolation identities from flags",
    "lean": "lem_chain_inv",
-   "tag": null
+   "tag": "full"
   },
   "lem:leaf-bound": {
    "kind": "Lemma",
    "number": "6.16",
-   "page": "52",
+   "page": "54",
    "title": "",
    "section": "6.4",
    "section_title": "Interpolation identities from flags",
    "lean": "lem_leaf_bound",
-   "tag": null
+   "tag": "full"
   },
   "lem:split-tree": {
    "kind": "Lemma",
    "number": "6.17",
-   "page": "53",
+   "page": "54",
    "title": "",
    "section": "6.4",
    "section_title": "Interpolation identities from flags",
    "lean": "lem_split_tree",
-   "tag": null
+   "tag": "full"
   },
   "lem:flag-restrict": {
    "kind": "Lemma",
    "number": "6.18",
-   "page": "53",
+   "page": "55",
    "title": "",
    "section": "6.4",
    "section_title": "Interpolation identities from flags",
    "lean": "lem_flag_restrict",
-   "tag": null
+   "tag": "full"
   },
   "lem:quotient-step": {
    "kind": "Lemma",
    "number": "6.19",
-   "page": "54",
+   "page": "55",
    "title": "",
    "section": "6.4",
    "section_title": "Interpolation identities from flags",
    "lean": "lem_quotient_step",
-   "tag": null
+   "tag": "full"
   },
   "lem:general-interp": {
    "kind": "Lemma",
    "number": "6.20",
-   "page": "54",
+   "page": "55",
    "title": "Interpolation identities from flags",
    "section": "6.4",
    "section_title": "Interpolation identities from flags",
    "lean": "lem_general_interp",
-   "tag": null
+   "tag": "full"
   },
   "cor:hd-exists": {
    "kind": "Corollary",
    "number": "6.21",
-   "page": "55",
+   "page": "56",
    "title": "",
    "section": "6.4",
    "section_title": "Interpolation identities from flags",
    "lean": "cor_hd_exists",
-   "tag": null
+   "tag": "full"
   },
   "sec:rowpoly-proof": {
    "kind": "Section",
    "number": "6.5",
-   "page": "55",
+   "page": "56",
    "title": "Assembling the row polynomial"
   },
   "sec:finer": {
    "kind": "Section",
    "number": "6.6",
-   "page": "55",
+   "page": "57",
    "title": "A finer row polynomial"
   },
   "eq:finer-c": {
    "kind": "Equation",
    "number": "15",
-   "page": "55",
+   "page": "57",
    "section": "6.6",
    "section_title": "A finer row polynomial"
   },
   "thm:row-poly-finer": {
    "kind": "Theorem",
    "number": "6.22",
-   "page": "55",
+   "page": "57",
    "title": "",
    "section": "6.6",
    "section_title": "A finer row polynomial",
    "lean": "thm_row_poly_finer",
-   "tag": null
+   "tag": "full"
   },
   "sec:finer-small": {
    "kind": "Section",
    "number": "6.6.1",
-   "page": "56",
+   "page": "57",
    "title": "Small rows from an adaptive procedure"
   },
   "lem:copies-to-row": {
    "kind": "Lemma",
    "number": "6.23",
-   "page": "56",
+   "page": "57",
    "title": "",
    "section": "6.6.1",
    "section_title": "Small rows from an adaptive procedure",
    "lean": "lem_copies_to_row",
-   "tag": null
+   "tag": "full"
   },
   "eq:finer-robust": {
    "kind": "Equation",
    "number": "16",
-   "page": "56",
+   "page": "57",
    "section": "6.6.1",
    "section_title": "Small rows from an adaptive procedure"
   },
   "lem:adaptive-tree": {
    "kind": "Lemma",
    "number": "6.24",
-   "page": "57",
+   "page": "58",
    "title": "",
    "section": "6.6.1",
    "section_title": "Small rows from an adaptive procedure",
    "lean": "lem_adaptive_tree",
-   "tag": null
+   "tag": "full"
   },
   "lem:distance-matrix": {
    "kind": "Lemma",
    "number": "6.25",
-   "page": "57",
+   "page": "59",
    "title": "",
    "section": "6.6.1",
    "section_title": "Small rows from an adaptive procedure",
    "lean": "lem_distance_matrix",
-   "tag": null
+   "tag": "full"
   },
   "lem:small-rows": {
    "kind": "Lemma",
    "number": "6.26",
-   "page": "58",
+   "page": "59",
    "title": "",
    "section": "6.6.1",
    "section_title": "Small rows from an adaptive procedure",
    "lean": "lem_small_rows",
-   "tag": null
+   "tag": "full"
   },
   "sec:finer-split": {
    "kind": "Section",
    "number": "6.6.2",
-   "page": "58",
+   "page": "59",
    "title": "A finer split tree"
   },
   "def:admissible": {
    "kind": "Definition",
    "number": "6.27",
-   "page": "59",
+   "page": "60",
    "title": "Admissible tuples",
    "section": "6.6.2",
    "section_title": "A finer split tree",
    "lean": "def_admissible",
-   "tag": null
+   "tag": "def"
   },
   "lem:admissible-counts": {
    "kind": "Lemma",
    "number": "6.28",
-   "page": "59",
-   "title": "",
-   "section": "6.6.2",
-   "section_title": "A finer split tree",
-   "lean": "lem_admissible_counts",
-   "tag": null
-  },
-  "lem:shell": {
-   "kind": "Lemma",
-   "number": "6.29",
-   "page": "59",
-   "title": "",
-   "section": "6.6.2",
-   "section_title": "A finer split tree",
-   "lean": "lem_shell",
-   "tag": null
-  },
-  "lem:finer-direction": {
-   "kind": "Lemma",
-   "number": "6.30",
-   "page": "59",
-   "title": "",
-   "section": "6.6.2",
-   "section_title": "A finer split tree",
-   "lean": "lem_finer_direction",
-   "tag": null
-  },
-  "lem:finer-split": {
-   "kind": "Lemma",
-   "number": "6.31",
    "page": "60",
    "title": "",
    "section": "6.6.2",
    "section_title": "A finer split tree",
+   "lean": "lem_admissible_counts",
+   "tag": "full"
+  },
+  "lem:shell": {
+   "kind": "Lemma",
+   "number": "6.29",
+   "page": "60",
+   "title": "",
+   "section": "6.6.2",
+   "section_title": "A finer split tree",
+   "lean": "lem_shell",
+   "tag": "full"
+  },
+  "lem:finer-direction": {
+   "kind": "Lemma",
+   "number": "6.30",
+   "page": "61",
+   "title": "",
+   "section": "6.6.2",
+   "section_title": "A finer split tree",
+   "lean": "lem_finer_direction",
+   "tag": "full"
+  },
+  "lem:finer-split": {
+   "kind": "Lemma",
+   "number": "6.31",
+   "page": "61",
+   "title": "",
+   "section": "6.6.2",
+   "section_title": "A finer split tree",
    "lean": "lem_finer_split",
-   "tag": null
+   "tag": "full"
   },
   "lem:finer-leaf": {
    "kind": "Lemma",
    "number": "6.32",
-   "page": "61",
+   "page": "62",
    "title": "",
    "section": "6.6.2",
    "section_title": "A finer split tree",
    "lean": "lem_finer_leaf",
-   "tag": null
+   "tag": "full"
   },
   "lem:finer-chain": {
    "kind": "Lemma",
    "number": "6.33",
-   "page": "61",
+   "page": "63",
    "title": "",
    "section": "6.6.2",
    "section_title": "A finer split tree",
    "lean": "lem_finer_chain",
-   "tag": null
+   "tag": "full"
   },
   "lem:finer-tree": {
    "kind": "Lemma",
    "number": "6.34",
-   "page": "62",
+   "page": "64",
    "title": "",
    "section": "6.6.2",
    "section_title": "A finer split tree",
    "lean": "lem_finer_tree",
-   "tag": null
+   "tag": "full"
   },
   "lem:finer-quotient": {
    "kind": "Lemma",
    "number": "6.35",
-   "page": "62",
+   "page": "64",
    "title": "",
    "section": "6.6.2",
    "section_title": "A finer split tree",
    "lean": "lem_finer_quotient",
-   "tag": null
+   "tag": "full"
   },
   "lem:finer-interp": {
    "kind": "Lemma",
    "number": "6.36",
-   "page": "63",
+   "page": "64",
    "title": "",
    "section": "6.6.2",
    "section_title": "A finer split tree",
    "lean": "lem_finer_interp",
-   "tag": null
+   "tag": "full"
   },
   "cor:finer-identity": {
    "kind": "Corollary",
    "number": "6.37",
-   "page": "63",
+   "page": "65",
    "title": "",
    "section": "6.6.2",
    "section_title": "A finer split tree",
    "lean": "cor_finer_identity",
-   "tag": null
+   "tag": "full"
   },
   "sec:finer-proof": {
    "kind": "Section",
    "number": "6.6.3",
-   "page": "63",
+   "page": "65",
    "title": "Assembling the parts"
   },
   "sec:multiserver": {
    "kind": "Section",
    "number": "7",
-   "page": "64",
+   "page": "65",
    "title": "More servers"
   },
   "sec:ms-setup": {
    "kind": "Section",
    "number": "7.1",
-   "page": "64",
+   "page": "66",
    "title": "Setup"
   },
   "lem:placing": {
    "kind": "Lemma",
    "number": "7.1",
-   "page": "65",
+   "page": "66",
    "title": "",
    "section": "7.1",
    "section_title": "Setup",
@@ -1264,113 +1270,113 @@
   "sec:answer-recursion": {
    "kind": "Section",
    "number": "7.2",
-   "page": "65",
+   "page": "67",
    "title": "Answer recursion"
   },
   "lem:one-step-deg": {
    "kind": "Lemma",
    "number": "7.2",
-   "page": "65",
+   "page": "67",
    "title": "One level of answer recursion",
    "section": "7.2",
    "section_title": "Answer recursion",
    "lean": "lem_one_step_deg",
-   "tag": null
+   "tag": "full"
   },
   "eq:one-step-deg": {
    "kind": "Equation",
    "number": "17",
-   "page": "65",
+   "page": "67",
    "section": "7.2",
    "section_title": "Answer recursion"
   },
   "prop:binary-recursion": {
    "kind": "Proposition",
    "number": "7.3",
-   "page": "66",
+   "page": "67",
    "title": "Answer recursion",
    "section": "7.2",
    "section_title": "Answer recursion",
    "lean": "prop_binary_recursion",
-   "tag": null
+   "tag": "full"
   },
   "lem:Eh-designs": {
    "kind": "Lemma",
    "number": "7.4",
-   "page": "67",
+   "page": "68",
    "title": "",
    "section": "7.2",
    "section_title": "Answer recursion",
    "lean": "lem_Eh_designs",
-   "tag": null
+   "tag": "full"
   },
   "eq:Eh-bound": {
    "kind": "Equation",
    "number": "18",
-   "page": "67",
+   "page": "68",
    "section": "7.2",
    "section_title": "Answer recursion"
   },
   "lem:chain-x0": {
    "kind": "Lemma",
    "number": "7.5",
-   "page": "67",
+   "page": "69",
    "title": "",
    "section": "7.2",
    "section_title": "Answer recursion",
    "lean": "lem_chain_x0",
-   "tag": null
+   "tag": "full"
   },
   "thm:s-servers": {
    "kind": "Theorem",
    "number": "7.6",
-   "page": "68",
+   "page": "69",
    "title": "More servers, less communication",
    "section": "7.2",
    "section_title": "Answer recursion",
    "lean": "thm_s_servers",
-   "tag": null
+   "tag": "full"
   },
   "cor:s-servers-tradeoff": {
    "kind": "Corollary",
    "number": "7.7",
-   "page": "68",
+   "page": "69",
    "title": "Communication for a given number of servers",
    "section": "7.2",
    "section_title": "Answer recursion",
    "lean": "cor_s_servers_tradeoff",
-   "tag": null
+   "tag": "full"
   },
   "cor:s-servers-all": {
    "kind": "Corollary",
    "number": "7.8",
-   "page": "68",
+   "page": "70",
    "title": "Any number of servers",
    "section": "7.2",
    "section_title": "Answer recursion",
    "lean": "cor_s_servers_all",
-   "tag": null
+   "tag": "full"
   },
   "sec:one-sided": {
    "kind": "Section",
    "number": "7.3",
-   "page": "69",
+   "page": "70",
    "title": "One-sided steps"
   },
   "def:onesided": {
    "kind": "Definition",
    "number": "7.9",
-   "page": "69",
+   "page": "70",
    "title": "One-sided step",
    "section": "7.3",
    "section_title": "One-sided steps",
    "lean": "def_onesided",
-   "tag": null
+   "tag": "def"
   },
   "rem:onesided-pair": {
    "kind": "Remark",
    "number": "7.10",
-   "page": "69",
+   "page": "71",
    "title": "One-sided steps and designs",
    "section": "7.3",
    "section_title": "One-sided steps"
@@ -1378,17 +1384,17 @@
   "lem:elementary-onesided": {
    "kind": "Lemma",
    "number": "7.11",
-   "page": "69",
+   "page": "71",
    "title": "Elementary one-sided steps",
    "section": "7.3",
    "section_title": "One-sided steps",
    "lean": "lem_elementary_onesided",
-   "tag": null
+   "tag": "full"
   },
   "lem:even-centre-code": {
    "kind": "Lemma",
    "number": "7.12",
-   "page": "70",
+   "page": "71",
    "title": "",
    "section": "7.3",
    "section_title": "One-sided steps",
@@ -1398,14 +1404,14 @@
   "eq:fC-def": {
    "kind": "Equation",
    "number": "19",
-   "page": "70",
+   "page": "72",
    "section": "7.3",
    "section_title": "One-sided steps"
   },
   "lem:centre-shift": {
    "kind": "Lemma",
    "number": "7.13",
-   "page": "70",
+   "page": "72",
    "title": "",
    "section": "7.3",
    "section_title": "One-sided steps",
@@ -1415,24 +1421,24 @@
   "eq:centre-shift": {
    "kind": "Equation",
    "number": "20",
-   "page": "70",
+   "page": "72",
    "section": "7.3",
    "section_title": "One-sided steps"
   },
   "prop:onesided-78": {
    "kind": "Proposition",
    "number": "7.14",
-   "page": "71",
+   "page": "72",
    "title": "One-sided step removing one eighth of the degree",
    "section": "7.3",
    "section_title": "One-sided steps",
    "lean": "prop_onesided_78",
-   "tag": null
+   "tag": "full"
   },
   "lem:onesided-level": {
    "kind": "Lemma",
    "number": "7.15",
-   "page": "71",
+   "page": "73",
    "title": "One level of a one-sided recursion",
    "section": "7.3",
    "section_title": "One-sided steps",
@@ -1442,103 +1448,103 @@
   "eq:onesided-level": {
    "kind": "Equation",
    "number": "21",
-   "page": "72",
+   "page": "73",
    "section": "7.3",
    "section_title": "One-sided steps"
   },
   "lem:onesided-chain": {
    "kind": "Lemma",
    "number": "7.16",
-   "page": "72",
+   "page": "73",
    "title": "",
    "section": "7.3",
    "section_title": "One-sided steps",
    "lean": "lem_onesided_chain",
-   "tag": null
+   "tag": "full"
   },
   "thm:loglog-servers": {
    "kind": "Theorem",
    "number": "7.17",
-   "page": "72",
+   "page": "73",
    "title": "O(log log n) servers",
    "section": "7.3",
    "section_title": "One-sided steps",
    "lean": "thm_loglog_servers",
-   "tag": null
+   "tag": "full"
   },
   "sec:t-private": {
    "kind": "Section",
    "number": "8",
-   "page": "73",
+   "page": "74",
    "title": "Privacy against t servers"
   },
   "sec:server-tree": {
    "kind": "Section",
    "number": "8.1",
-   "page": "73",
+   "page": "74",
    "title": "The server tree"
   },
   "prop:fork": {
    "kind": "Proposition",
    "number": "8.1",
-   "page": "73",
+   "page": "74",
    "title": "Fork composition; cf. [BIW10]",
    "section": "8.1",
    "section_title": "The server tree",
    "lean": "prop_fork",
-   "tag": null
+   "tag": "full"
   },
   "def:tree-data": {
    "kind": "Definition",
    "number": "8.2",
-   "page": "73",
+   "page": "75",
    "title": "Server trees and level data",
    "section": "8.1",
    "section_title": "The server tree",
    "lean": "def_tree_data",
-   "tag": null
+   "tag": "full"
   },
   "eq:tree-counts": {
    "kind": "Equation",
    "number": "22",
-   "page": "74",
+   "page": "75",
    "section": "8.1",
    "section_title": "The server tree"
   },
   "lem:rep-ordering": {
    "kind": "Lemma",
    "number": "8.3",
-   "page": "74",
+   "page": "75",
    "title": "Padding by repetition",
    "section": "8.1",
    "section_title": "The server tree",
    "lean": "lem_rep_ordering",
-   "tag": null
+   "tag": "full"
   },
   "lem:subtree-scheme": {
    "kind": "Lemma",
    "number": "8.4",
-   "page": "75",
+   "page": "76",
    "title": "",
    "section": "8.1",
    "section_title": "The server tree",
    "lean": "lem_subtree_scheme",
-   "tag": null
+   "tag": "full"
   },
   "prop:tree-scheme": {
    "kind": "Proposition",
    "number": "8.5",
-   "page": "75",
+   "page": "77",
    "title": "Server tree",
    "section": "8.1",
    "section_title": "The server tree",
    "lean": "prop_tree_scheme",
-   "tag": null
+   "tag": "full"
   },
   "rem:three-leaf": {
    "kind": "Remark",
    "number": "8.6",
-   "page": "76",
+   "page": "77",
    "title": "",
    "section": "8.1",
    "section_title": "The server tree"
@@ -1546,101 +1552,101 @@
   "sec:t-private-stages": {
    "kind": "Section",
    "number": "8.2",
-   "page": "76",
+   "page": "77",
    "title": "Privacy against t servers with stage designs"
   },
   "lem:stage-level-data": {
    "kind": "Lemma",
    "number": "8.7",
-   "page": "76",
+   "page": "78",
    "title": "",
    "section": "8.2",
    "section_title": "Privacy against t servers with stage designs",
    "lean": "lem_stage_level_data",
-   "tag": null
+   "tag": "full"
   },
   "thm:t-private": {
    "kind": "Theorem",
    "number": "8.8",
-   "page": "77",
+   "page": "78",
    "title": "Privacy against t servers",
    "section": "8.2",
    "section_title": "Privacy against t servers with stage designs",
    "lean": "thm_t_private",
-   "tag": null
+   "tag": "full"
   },
   "sec:depir": {
    "kind": "Section",
    "number": "9",
-   "page": "77",
+   "page": "79",
    "title": "Doubly-efficient PIR"
   },
   "sec:depir-two": {
    "kind": "Section",
    "number": "9.1",
-   "page": "77",
+   "page": "79",
    "title": "Two servers"
   },
   "thm:depir-two": {
    "kind": "Theorem",
    "number": "9.1",
-   "page": "78",
+   "page": "79",
    "title": "Two-server doubly-efficient PIR",
    "section": "9.1",
    "section_title": "Two servers",
    "lean": "thm_depir_two",
-   "tag": null
+   "tag": "full"
   },
   "sec:lagrange-tower": {
    "kind": "Section",
    "number": "9.1.1",
-   "page": "78",
+   "page": "80",
    "title": "The Lagrange tower"
   },
   "lem:gap-one": {
    "kind": "Lemma",
    "number": "9.2",
-   "page": "78",
+   "page": "80",
    "title": "",
    "section": "9.1.1",
    "section_title": "The Lagrange tower",
    "lean": "lem_gap_one",
-   "tag": null
+   "tag": "full"
   },
   "def:lagrange-tower": {
    "kind": "Definition",
    "number": "9.3",
-   "page": "79",
+   "page": "80",
    "title": "Lagrange tower",
    "section": "9.1.1",
    "section_title": "The Lagrange tower",
    "lean": "def_lagrange_tower",
-   "tag": null
+   "tag": "def"
   },
   "lem:tower": {
    "kind": "Lemma",
    "number": "9.4",
-   "page": "79",
+   "page": "81",
    "title": "",
    "section": "9.1.1",
    "section_title": "The Lagrange tower",
    "lean": "lem_tower",
-   "tag": null
+   "tag": "full"
   },
   "cor:lagrange-tower": {
    "kind": "Corollary",
    "number": "9.5",
-   "page": "79",
+   "page": "81",
    "title": "Communication of the Lagrange tower",
    "section": "9.1.1",
    "section_title": "The Lagrange tower",
    "lean": "cor_lagrange_tower",
-   "tag": null
+   "tag": "full"
   },
   "rem:depir-two-constant": {
    "kind": "Remark",
    "number": "9.6",
-   "page": "80",
+   "page": "81",
    "title": "The leading constant",
    "section": "9.1.1",
    "section_title": "The Lagrange tower"
@@ -1648,109 +1654,109 @@
   "sec:lowering-interp": {
    "kind": "Section",
    "number": "9.1.2",
-   "page": "80",
+   "page": "82",
    "title": "Evaluating a lowering by interpolation"
   },
   "lem:interp-functional": {
    "kind": "Lemma",
    "number": "9.7",
-   "page": "80",
+   "page": "82",
    "title": "",
    "section": "9.1.2",
    "section_title": "Evaluating a lowering by interpolation",
    "lean": "lem_interp_functional",
-   "tag": null
+   "tag": "full"
   },
   "lem:lowering-interp": {
    "kind": "Lemma",
    "number": "9.8",
-   "page": "81",
+   "page": "82",
    "title": "",
    "section": "9.1.2",
    "section_title": "Evaluating a lowering by interpolation",
    "lean": "lem_lowering_interp",
-   "tag": null
+   "tag": "full"
   },
   "sec:truncation": {
    "kind": "Section",
    "number": "9.1.3",
-   "page": "82",
+   "page": "83",
    "title": "Truncating the tower"
   },
   "lem:stage-expansion": {
    "kind": "Lemma",
    "number": "9.9",
-   "page": "82",
+   "page": "84",
    "title": "",
    "section": "9.1.3",
    "section_title": "Truncating the tower",
    "lean": "lem_stage_expansion",
-   "tag": null
+   "tag": "full"
   },
   "lem:two-children": {
    "kind": "Lemma",
    "number": "9.10",
-   "page": "83",
+   "page": "84",
    "title": "",
    "section": "9.1.3",
    "section_title": "Truncating the tower",
    "lean": "lem_two_children",
-   "tag": null
+   "tag": "full"
   },
   "prop:truncation": {
    "kind": "Proposition",
    "number": "9.11",
-   "page": "83",
+   "page": "85",
    "title": "",
    "section": "9.1.3",
    "section_title": "Truncating the tower",
    "lean": "prop_truncation",
-   "tag": null
+   "tag": "full"
   },
   "eq:truncation": {
    "kind": "Equation",
    "number": "23",
-   "page": "84",
+   "page": "85",
    "section": "9.1.3",
    "section_title": "Truncating the tower"
   },
   "sec:depir-two-proof": {
    "kind": "Section",
    "number": "9.1.4",
-   "page": "85",
+   "page": "86",
    "title": "Block summaries and the two-server scheme"
   },
   "lem:block-summary": {
    "kind": "Lemma",
    "number": "9.12",
-   "page": "85",
+   "page": "86",
    "title": "",
    "section": "9.1.4",
    "section_title": "Block summaries and the two-server scheme",
    "lean": "lem_block_summary",
-   "tag": null
+   "tag": "full"
   },
   "lem:tabulated-answer": {
    "kind": "Lemma",
    "number": "9.13",
-   "page": "86",
+   "page": "87",
    "title": "",
    "section": "9.1.4",
    "section_title": "Block summaries and the two-server scheme",
    "lean": "lem_tabulated_answer",
-   "tag": null
+   "tag": "full"
   },
   "eq:depir-two-stage": {
    "kind": "Equation",
    "number": "24",
-   "page": "86",
+   "page": "88",
    "section": "9.1.4",
    "section_title": "Block summaries and the two-server scheme"
   },
   "rem:alpha-one": {
    "kind": "Remark",
    "number": "9.14",
-   "page": "87",
+   "page": "89",
    "title": "The exponent for ε = 1",
    "section": "9.1.4",
    "section_title": "Block summaries and the two-server scheme"
@@ -1758,7 +1764,7 @@
   "rem:concrete-costs": {
    "kind": "Remark",
    "number": "9.15",
-   "page": "87",
+   "page": "89",
    "title": "Concrete costs",
    "section": "9.1.4",
    "section_title": "Block summaries and the two-server scheme"
@@ -1766,23 +1772,23 @@
   "sec:depir-t": {
    "kind": "Section",
    "number": "9.2",
-   "page": "87",
+   "page": "89",
    "title": "Privacy against t servers"
   },
   "thm:depir-t": {
    "kind": "Theorem",
    "number": "9.16",
-   "page": "87",
+   "page": "89",
    "title": "t-private doubly-efficient PIR",
    "section": "9.2",
    "section_title": "Privacy against t servers",
    "lean": "thm_depir_t",
-   "tag": null
+   "tag": "full"
   },
   "rem:depir-t-uniform": {
    "kind": "Remark",
    "number": "9.17",
-   "page": "88",
+   "page": "89",
    "title": "A bound uniform in ε",
    "section": "9.2",
    "section_title": "Privacy against t servers"
@@ -1790,80 +1796,80 @@
   "lem:joint-mask": {
    "kind": "Lemma",
    "number": "9.18",
-   "page": "89",
+   "page": "90",
    "title": "",
    "section": "9.2",
    "section_title": "Privacy against t servers",
    "lean": "lem_joint_mask",
-   "tag": null
+   "tag": "full"
   },
   "lem:child-task": {
    "kind": "Lemma",
    "number": "9.19",
-   "page": "89",
+   "page": "91",
    "title": "",
    "section": "9.2",
    "section_title": "Privacy against t servers",
    "lean": "lem_child_task",
-   "tag": null
+   "tag": "full"
   },
   "lem:leaf-table": {
    "kind": "Lemma",
    "number": "9.20",
-   "page": "90",
+   "page": "92",
    "title": "",
    "section": "9.2",
    "section_title": "Privacy against t servers",
    "lean": "lem_leaf_table",
-   "tag": null
+   "tag": "full"
   },
   "eq:depir-t-stage": {
    "kind": "Equation",
    "number": "25",
-   "page": "90",
+   "page": "92",
    "section": "9.2",
    "section_title": "Privacy against t servers"
   },
   "lem:depir-tree": {
    "kind": "Lemma",
    "number": "9.21",
-   "page": "91",
+   "page": "92",
    "title": "",
    "section": "9.2",
    "section_title": "Privacy against t servers",
    "lean": "lem_depir_tree",
-   "tag": null
+   "tag": "full"
   },
   "lem:depir-counts": {
    "kind": "Lemma",
    "number": "9.22",
-   "page": "91",
+   "page": "93",
    "title": "",
    "section": "9.2",
    "section_title": "Privacy against t servers",
    "lean": "lem_depir_counts",
-   "tag": null
+   "tag": "full"
   },
   "cor:probe-only": {
    "kind": "Corollary",
    "number": "9.23",
-   "page": "92",
+   "page": "94",
    "title": "Servers that only read",
    "section": "9.2",
    "section_title": "Privacy against t servers",
    "lean": "cor_probe_only",
-   "tag": null
+   "tag": "full"
   },
   "sec:depir-time": {
    "kind": "Section",
    "number": "9.3",
-   "page": "92",
+   "page": "94",
    "title": "Running times"
   },
   "lem:labels-time": {
    "kind": "Lemma",
    "number": "9.24",
-   "page": "94",
+   "page": "96",
    "title": "",
    "section": "9.3",
    "section_title": "Running times",
@@ -1873,7 +1879,7 @@
   "lem:maps-time": {
    "kind": "Lemma",
    "number": "9.25",
-   "page": "95",
+   "page": "96",
    "title": "",
    "section": "9.3",
    "section_title": "Running times",
@@ -1883,7 +1889,7 @@
   "lem:functionals-time": {
    "kind": "Lemma",
    "number": "9.26",
-   "page": "95",
+   "page": "97",
    "title": "",
    "section": "9.3",
    "section_title": "Running times",
@@ -1893,7 +1899,7 @@
   "lem:summary-time": {
    "kind": "Lemma",
    "number": "9.27",
-   "page": "96",
+   "page": "98",
    "title": "",
    "section": "9.3",
    "section_title": "Running times",
@@ -1903,7 +1909,7 @@
   "lem:selector-data": {
    "kind": "Lemma",
    "number": "9.28",
-   "page": "97",
+   "page": "98",
    "title": "",
    "section": "9.3",
    "section_title": "Running times",
@@ -1913,270 +1919,270 @@
   "lem:depir-two-time": {
    "kind": "Lemma",
    "number": "9.29",
-   "page": "98",
+   "page": "99",
    "title": "",
    "section": "9.3",
    "section_title": "Running times",
    "lean": "lem_depir_two_time",
-   "tag": null
+   "tag": "full"
   },
   "lem:depir-t-time": {
    "kind": "Lemma",
    "number": "9.30",
-   "page": "98",
-   "title": "",
-   "section": "9.3",
-   "section_title": "Running times",
-   "lean": "lem_depir_t_time",
-   "tag": null
-  },
-  "lem:client-time": {
-   "kind": "Lemma",
-   "number": "9.31",
-   "page": "98",
-   "title": "",
-   "section": "9.3",
-   "section_title": "Running times",
-   "lean": "lem_client_time",
-   "tag": null
-  },
-  "lem:tabulate": {
-   "kind": "Lemma",
-   "number": "9.32",
-   "page": "99",
-   "title": "",
-   "section": "9.3",
-   "section_title": "Running times",
-   "lean": "lem_tabulate",
-   "tag": null
-  },
-  "lem:preprocess-time": {
-   "kind": "Lemma",
-   "number": "9.33",
-   "page": "99",
-   "title": "",
-   "section": "9.3",
-   "section_title": "Running times",
-   "lean": "lem_preprocess_time",
-   "tag": null
-  },
-  "lem:depir-no-prep-time": {
-   "kind": "Lemma",
-   "number": "9.34",
    "page": "100",
    "title": "",
    "section": "9.3",
    "section_title": "Running times",
+   "lean": "lem_depir_t_time",
+   "tag": "full"
+  },
+  "lem:client-time": {
+   "kind": "Lemma",
+   "number": "9.31",
+   "page": "100",
+   "title": "",
+   "section": "9.3",
+   "section_title": "Running times",
+   "lean": "lem_client_time",
+   "tag": "full"
+  },
+  "lem:tabulate": {
+   "kind": "Lemma",
+   "number": "9.32",
+   "page": "101",
+   "title": "",
+   "section": "9.3",
+   "section_title": "Running times",
+   "lean": "lem_tabulate",
+   "tag": "full"
+  },
+  "lem:preprocess-time": {
+   "kind": "Lemma",
+   "number": "9.33",
+   "page": "101",
+   "title": "",
+   "section": "9.3",
+   "section_title": "Running times",
+   "lean": "lem_preprocess_time",
+   "tag": "full"
+  },
+  "lem:depir-no-prep-time": {
+   "kind": "Lemma",
+   "number": "9.34",
+   "page": "102",
+   "title": "",
+   "section": "9.3",
+   "section_title": "Running times",
    "lean": "lem_depir_no_prep_time",
-   "tag": null
+   "tag": "full"
   },
   "lem:tree-arrays": {
    "kind": "Lemma",
    "number": "9.35",
-   "page": "101",
+   "page": "103",
    "title": "",
    "section": "9.3",
    "section_title": "Running times",
    "lean": "lem_tree_arrays",
-   "tag": null
+   "tag": "full"
   },
   "lem:depir-no-prep-t-time": {
    "kind": "Lemma",
    "number": "9.36",
-   "page": "101",
+   "page": "103",
    "title": "",
    "section": "9.3",
    "section_title": "Running times",
    "lean": "lem_depir_no_prep_t_time",
-   "tag": null
+   "tag": "full"
   },
   "cor:depir-no-prep": {
    "kind": "Corollary",
    "number": "9.37",
-   "page": "102",
+   "page": "104",
    "title": "Schemes without preprocessing",
    "section": "9.3",
    "section_title": "Running times",
    "lean": "cor_depir_no_prep",
-   "tag": null
+   "tag": "full"
   },
   "sec:compiled": {
    "kind": "Section",
    "number": "10",
-   "page": "102",
+   "page": "104",
    "title": "Codes, distributed point functions and CDS"
   },
   "sec:one-bit": {
    "kind": "Section",
    "number": "10.1",
-   "page": "103",
+   "page": "104",
    "title": "Schemes with one-bit answers"
   },
   "lem:doubling-compile": {
    "kind": "Lemma",
    "number": "10.1",
-   "page": "103",
+   "page": "105",
    "title": "",
    "section": "10.1",
    "section_title": "Schemes with one-bit answers",
    "lean": "lem_doubling_compile",
-   "tag": null
+   "tag": "full"
   },
   "lem:cyclic-compile": {
    "kind": "Lemma",
    "number": "10.2",
-   "page": "104",
+   "page": "105",
    "title": "Cyclic compiler",
    "section": "10.1",
    "section_title": "Schemes with one-bit answers",
    "lean": "lem_cyclic_compile",
-   "tag": null
+   "tag": "full"
   },
   "lem:smooth-code-compile": {
    "kind": "Lemma",
    "number": "10.3",
-   "page": "104",
+   "page": "106",
    "title": "Codes from one-bit answers; cf. [KT00, Section 4] and [GKST06, Lemma 7.1]",
    "section": "10.1",
    "section_title": "Schemes with one-bit answers",
    "lean": "lem_smooth_code_compile",
-   "tag": null
+   "tag": "full"
   },
   "sec:four-query": {
    "kind": "Section",
    "number": "10.2",
-   "page": "105",
+   "page": "106",
    "title": "Four queries and four parties"
   },
   "eq:main-design-cost": {
    "kind": "Equation",
    "number": "26",
-   "page": "105",
+   "page": "107",
    "section": "10.2",
    "section_title": "Four queries and four parties"
   },
   "cor:4ldc-doubling": {
    "kind": "Corollary",
    "number": "10.4",
-   "page": "105",
+   "page": "107",
    "title": "Four-query codes",
    "section": "10.2",
    "section_title": "Four queries and four parties",
    "lean": "cor_4ldc_doubling",
-   "tag": null
+   "tag": "full"
   },
   "cor:4dpf": {
    "kind": "Corollary",
    "number": "10.5",
-   "page": "105",
+   "page": "107",
    "title": "Four-party distributed point functions",
    "section": "10.2",
    "section_title": "Four queries and four parties",
    "lean": "cor_4dpf",
-   "tag": null
+   "tag": "full"
   },
   "cor:4ldc-2step": {
    "kind": "Corollary",
    "number": "10.6",
-   "page": "106",
+   "page": "108",
    "title": "Four queries by answer recursion",
    "section": "10.2",
    "section_title": "Four queries and four parties",
    "lean": "cor_4ldc_2step",
-   "tag": null
+   "tag": "full"
   },
   "sec:three-query": {
    "kind": "Section",
    "number": "10.3",
-   "page": "106",
+   "page": "108",
    "title": "Three queries and three parties"
   },
   "cor:3ldc": {
    "kind": "Corollary",
    "number": "10.7",
-   "page": "106",
+   "page": "108",
    "title": "Three-query codes",
    "section": "10.3",
    "section_title": "Three queries and three parties",
    "lean": "cor_3ldc",
-   "tag": null
+   "tag": "full"
   },
   "cor:3dpf": {
    "kind": "Corollary",
    "number": "10.8",
-   "page": "107",
+   "page": "108",
    "title": "Three-party distributed point functions",
    "section": "10.3",
    "section_title": "Three queries and three parties",
    "lean": "cor_3dpf",
-   "tag": null
+   "tag": "full"
   },
   "sec:more-parties": {
    "kind": "Section",
    "number": "10.4",
-   "page": "107",
+   "page": "109",
    "title": "More parties and more queries"
   },
   "cor:many-party-dpf": {
    "kind": "Corollary",
    "number": "10.9",
-   "page": "107",
+   "page": "109",
    "title": "Distributed point functions for many parties",
    "section": "10.4",
    "section_title": "More parties and more queries",
    "lean": "cor_many_party_dpf",
-   "tag": null
+   "tag": "full"
   },
   "cor:loglog-query-code": {
    "kind": "Corollary",
    "number": "10.10",
-   "page": "108",
+   "page": "110",
    "title": "Codes with O(log log n) queries",
    "section": "10.4",
    "section_title": "More parties and more queries",
    "lean": "cor_loglog_query_code",
-   "tag": null
+   "tag": "full"
   },
   "sec:cds": {
    "kind": "Section",
    "number": "10.5",
-   "page": "108",
+   "page": "110",
    "title": "Conditional disclosure of secrets"
   },
   "thm:cds-2party": {
    "kind": "Theorem",
    "number": "10.11",
-   "page": "108",
+   "page": "110",
    "title": "Two-party CDS from a design; cf. [LVW17]",
    "section": "10.5",
    "section_title": "Conditional disclosure of secrets",
    "lean": "thm_cds_2party",
-   "tag": null
+   "tag": "full"
   },
   "def:private-product": {
    "kind": "Definition",
    "number": "10.12",
-   "page": "109",
+   "page": "111",
    "title": "Private product protocols",
    "section": "10.5",
    "section_title": "Conditional disclosure of secrets",
    "lean": "def_private_product",
-   "tag": null
+   "tag": "def"
   },
   "lem:private-product": {
    "kind": "Lemma",
    "number": "10.13",
-   "page": "109",
+   "page": "111",
    "title": "",
    "section": "10.5",
    "section_title": "Conditional disclosure of secrets",
    "lean": "lem_private_product",
-   "tag": null
+   "tag": "full"
   },
   "rem:other-products": {
    "kind": "Remark",
    "number": "10.14",
-   "page": "109",
+   "page": "111",
    "title": "Products from commutators",
    "section": "10.5",
    "section_title": "Conditional disclosure of secrets"
@@ -2184,74 +2190,74 @@
   "eq:factor": {
    "kind": "Equation",
    "number": "27",
-   "page": "109",
+   "page": "111",
    "section": "10.5",
    "section_title": "Conditional disclosure of secrets"
   },
   "thm:cds-split": {
    "kind": "Theorem",
    "number": "10.15",
-   "page": "110",
+   "page": "112",
    "title": "",
    "section": "10.5",
    "section_title": "Conditional disclosure of secrets",
    "lean": "thm_cds_split",
-   "tag": null
+   "tag": "full"
   },
   "lem:graph-from-cds": {
    "kind": "Lemma",
    "number": "10.16",
-   "page": "110",
+   "page": "112",
    "title": "",
    "section": "10.5",
    "section_title": "Conditional disclosure of secrets",
    "lean": "lem_graph_from_cds",
-   "tag": null
+   "tag": "full"
   },
   "cor:cds-index": {
    "kind": "Corollary",
    "number": "10.17",
-   "page": "111",
+   "page": "113",
    "title": "CDS for the index function",
    "section": "10.5",
    "section_title": "Conditional disclosure of secrets",
    "lean": "cor_cds_index",
-   "tag": null
+   "tag": "full"
   },
   "cor:cds-pred": {
    "kind": "Corollary",
    "number": "10.18",
-   "page": "111",
+   "page": "113",
    "title": "CDS for every predicate",
    "section": "10.5",
    "section_title": "Conditional disclosure of secrets",
    "lean": "cor_cds_pred",
-   "tag": null
+   "tag": "full"
   },
   "cor:cds-pparty": {
    "kind": "Corollary",
    "number": "10.19",
-   "page": "111",
+   "page": "113",
    "title": "CDS with many parties",
    "section": "10.5",
    "section_title": "Conditional disclosure of secrets",
    "lean": "cor_cds_pparty",
-   "tag": null
+   "tag": "full"
   },
   "cor:cds-graph": {
    "kind": "Corollary",
    "number": "10.20",
-   "page": "111",
+   "page": "113",
    "title": "Secret sharing for forbidden graphs",
    "section": "10.5",
    "section_title": "Conditional disclosure of secrets",
    "lean": "cor_cds_graph",
-   "tag": null
+   "tag": "full"
   },
   "rem:explicit-bounds": {
    "kind": "Remark",
    "number": "10.21",
-   "page": "112",
+   "page": "114",
    "title": "Constants",
    "section": "10.5",
    "section_title": "Conditional disclosure of secrets"
@@ -2259,86 +2265,86 @@
   "sec:lowerbound": {
    "kind": "Section",
    "number": "11",
-   "page": "112",
+   "page": "114",
    "title": "A lower bound for linear reconstruction"
   },
   "sec:lb-model": {
    "kind": "Section",
    "number": "11.1",
-   "page": "112",
+   "page": "114",
    "title": "The model"
   },
   "def:lb-model": {
    "kind": "Definition",
    "number": "11.1",
-   "page": "112",
+   "page": "114",
    "title": "Two-server schemes with linear reconstruction",
    "section": "11.1",
    "section_title": "The model",
    "lean": "def_lb_model",
-   "tag": null
+   "tag": "def"
   },
   "eq:lb-reconstruct": {
    "kind": "Equation",
    "number": "28",
-   "page": "112",
+   "page": "114",
    "section": "11.1",
    "section_title": "The model"
   },
   "lem:unit-linearize": {
    "kind": "Lemma",
    "number": "11.2",
-   "page": "113",
+   "page": "115",
    "title": "Linear answers",
    "section": "11.1",
    "section_title": "The model",
    "lean": "lem_unit_linearize",
-   "tag": null
+   "tag": "full"
   },
   "sec:lb-transcendence": {
    "kind": "Section",
    "number": "11.2",
-   "page": "113",
+   "page": "115",
    "title": "Polynomials along a curve"
   },
   "lem:transcendence-bound": {
    "kind": "Lemma",
    "number": "11.3",
-   "page": "113",
+   "page": "115",
    "title": "A bound on the number of records",
    "section": "11.2",
    "section_title": "Polynomials along a curve",
    "lean": "lem_transcendence_bound",
-   "tag": null
+   "tag": "full"
   },
   "eq:trdeg-implication": {
    "kind": "Equation",
    "number": "29",
-   "page": "113",
+   "page": "115",
    "section": "11.2",
    "section_title": "Polynomials along a curve"
   },
   "lem:exchange": {
    "kind": "Lemma",
    "number": "11.4",
-   "page": "114",
+   "page": "116",
    "title": "Algebraic independence [Lan02, Chapter VIII, Section 1]",
    "section": "11.2",
    "section_title": "Polynomials along a curve",
    "lean": "lem_exchange",
-   "tag": null
+   "tag": "full"
   },
   "eq:Z-sum": {
    "kind": "Equation",
    "number": "30",
-   "page": "114",
+   "page": "116",
    "section": "11.2",
    "section_title": "Polynomials along a curve"
   },
   "lem:curve-coefficient": {
    "kind": "Lemma",
    "number": "11.5",
-   "page": "114",
+   "page": "116",
    "title": "",
    "section": "11.2",
    "section_title": "Polynomials along a curve",
@@ -2348,7 +2354,7 @@
   "lem:few-targets": {
    "kind": "Lemma",
    "number": "11.6",
-   "page": "115",
+   "page": "117",
    "title": "",
    "section": "11.2",
    "section_title": "Polynomials along a curve",
@@ -2358,57 +2364,57 @@
   "sec:lb-theorem": {
    "kind": "Section",
    "number": "11.3",
-   "page": "116",
+   "page": "118",
    "title": "The lower bound"
   },
   "cor:lb-log-form": {
    "kind": "Corollary",
    "number": "11.7",
-   "page": "116",
+   "page": "118",
    "title": "",
    "section": "11.3",
    "section_title": "The lower bound",
    "lean": "cor_lb_log_form",
-   "tag": null
+   "tag": "full"
   },
   "lem:lb-choice-of-k": {
    "kind": "Lemma",
    "number": "11.8",
-   "page": "116",
+   "page": "118",
    "title": "",
    "section": "11.3",
    "section_title": "The lower bound",
    "lean": "lem_lb_choice_of_k",
-   "tag": null
+   "tag": "full"
   },
   "eq:lb-choice-hyp": {
    "kind": "Equation",
    "number": "31",
-   "page": "116",
+   "page": "118",
    "section": "11.3",
    "section_title": "The lower bound"
   },
   "thm:linear-lb": {
    "kind": "Theorem",
    "number": "11.9",
-   "page": "116",
+   "page": "119",
    "title": "A lower bound for linear reconstruction",
    "section": "11.3",
    "section_title": "The lower bound",
    "lean": "thm_linear_lb",
-   "tag": null
+   "tag": "full"
   },
   "eq:linear-lb-master": {
    "kind": "Equation",
    "number": "32",
-   "page": "116",
+   "page": "119",
    "section": "11.3",
    "section_title": "The lower bound"
   },
   "rem:asymmetric-lb": {
    "kind": "Remark",
    "number": "11.10",
-   "page": "117",
+   "page": "120",
    "title": "One unrestricted server",
    "section": "11.3",
    "section_title": "The lower bound"
@@ -2416,7 +2422,7 @@
   "sec:discussion": {
    "kind": "Section",
    "number": "12",
-   "page": "119",
+   "page": "121",
    "title": "Discussion and open problems"
   }
  }

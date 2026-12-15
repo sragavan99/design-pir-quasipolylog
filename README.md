@@ -33,7 +33,11 @@ PDF prints, and its Lean name.
   statement, the second its proof. `Lean, partial` marks a result of which Lean states only a
   part; [`CORRESPONDENCE.md`](CORRESPONDENCE.md) says which. The links go to a fixed commit of
   this repository (`lean_commit` in `labels.json`), so they keep working as the repository
-  changes.
+  changes. A result stated in Lean in several parts, in different files, has a link for each
+  part (Theorem 4.5, Lemma 9.31). The doubly-efficient theorems
+  (Theorem 1.2, Theorem 9.1, Theorem 9.16) link the statement with the running
+  times; it contains the separate statement without them (`…_probes`), which the table below
+  lists.
 - **From Lean to the paper.** The table below, [`STATUS.md`](STATUS.md) and
   [`CORRESPONDENCE.md`](CORRESPONDENCE.md) give results by their numbers and pages in the PDF.
   Comments in the Lean files cite the paper's sections by their titles, as in the PDF's table of
@@ -48,147 +52,147 @@ PDF prints, and its Lean name.
 | Theorem 1.1 | Two-server PIR; Theorem 5.23 | 1 | `thm_intro_main` |
 | Theorem 1.2 | Two-server doubly-efficient PIR; Theorem 9.1 | 2 | `thm_intro_depir` |
 | Theorem 1.2 | Two-server doubly-efficient PIR; Theorem 9.1 | 2 | `thm_intro_depir_probes` |
-| Lemma 3.1 | Polynomials on the Boolean cube [Juk12, Section 2.1] | 17 | `lem_boolean_cube` |
-| Lemma 3.2 | Fields of characteristic two [LN97] | 17 | `lem_char2_fields` |
-| Lemma 3.4 | Too few servers | 18 | `lem_min_servers` |
-| Definition 3.5 | Product task | 19 | `def_product_task_claim` |
-| Definition 3.11 | Conditional disclosure of secrets [GIKM00, LVW17, LVW18] | 21 | `def_cds_claim` |
-| Lemma 4.2 | Monomials and renaming (partial) | 22 | `lem_diff_basic` |
-| Lemma 4.3 | — | 23 | `lem_normalise` |
-| Lemma 4.4 | Shift identity | 24 | `lem_shift_identity` |
-| Theorem 4.5 | The scheme of a design (partial) | 25 | `thm_design_to_pir` |
-| Theorem 4.5 | The scheme of a design (partial) | 25 | `thm_design_to_pir_1` |
-| Theorem 4.5 | The scheme of a design (partial) | 25 | `thm_design_to_pir_2` |
-| Lemma 4.6 | Seed design | 26 | `lem_seed_design` |
-| Lemma 4.7 | Cycle lift | 26 | `lem_cycle_lift` |
-| Corollary 4.8 | Lifted seed designs | 27 | `cor_lifted_seed` |
-| Proposition 4.9 | Lifting alone | 27 | `prop_lifted_sqrt` |
-| Theorem 5.1 | Two-server PIR | 33 | `thm_main` |
-| Theorem 5.3 | Row polynomials of every gap | 33 | `thm_row_poly` |
-| Lemma 5.5 | — | 34 | `lem_row_forms` |
-| Lemma 5.6 | — | 34 | `lem_homogeneous` |
-| Proposition 5.7 | Lowering an answer set | 35 | `prop_lowering` |
-| Lemma 5.8 | — | 36 | `lem_one_per_row` |
-| Theorem 5.9 | The row-splitting barrier | 36 | `thm_row_barrier` |
-| Lemma 5.10 | One pass | 37 | `lem_pass` |
-| Theorem 5.11 | Stage designs | 38 | `thm_stages` |
-| Lemma 5.12 | — | 38 | `lem_cost_cap` |
-| Lemma 5.16 | — | 39 | `lem_cap_steps` |
-| Lemma 5.17 | — | 39 | `lem_pass_count` |
-| Lemma 5.18 | — | 40 | `lem_sched_degree` |
-| Lemma 5.19 | — | 41 | `lem_rotation` |
-| Lemma 5.20 | — | 41 | `lem_schedule_designs` |
-| Proposition 5.21 | A schedule for any slope | 41 | `prop_general_schedule` |
-| Theorem 5.22 | Designs for two-server PIR | 42 | `thm_main_design` |
-| Theorem 5.23 | A smaller constant | 43 | `thm_main_sharp` |
-| Lemma 6.1 | Row polynomials from codes | 44 | `lem_code_poly` |
-| Lemma 6.2 | — | 45 | `lem_code_matrix` |
-| Lemma 6.4 | — | 46 | `lem_words_parity` |
-| Proposition 6.5 | Row polynomials from word families | 46 | `prop_table_to_row` |
-| Lemma 6.8 | — | 48 | `lem_word_weights` |
-| Lemma 6.9 | Word families from interpolation identities | 48 | `lem_id_to_table` |
-| Lemma 6.10 | — | 50 | `lem_layer_interp` |
-| Lemma 6.12 | — | 50 | `lem_split_arith` |
-| Lemma 6.13 | — | 51 | `lem_split_direction` |
-| Lemma 6.14 | — | 51 | `lem_one_split` |
-| Lemma 6.15 | — | 52 | `lem_chain_inv` |
-| Lemma 6.16 | — | 52 | `lem_leaf_bound` |
-| Lemma 6.17 | — | 53 | `lem_split_tree` |
-| Lemma 6.18 | — | 53 | `lem_flag_restrict` |
-| Lemma 6.19 | — | 54 | `lem_quotient_step` |
-| Lemma 6.20 | Interpolation identities from flags | 54 | `lem_general_interp` |
-| Corollary 6.21 | — | 55 | `cor_hd_exists` |
-| Theorem 6.22 | — | 55 | `thm_row_poly_finer` |
-| Lemma 6.23 | — | 56 | `lem_copies_to_row` |
-| Lemma 6.24 | — | 57 | `lem_adaptive_tree` |
-| Lemma 6.25 | — | 57 | `lem_distance_matrix` |
-| Lemma 6.26 | — | 58 | `lem_small_rows` |
-| Lemma 6.28 | — | 59 | `lem_admissible_counts` |
-| Lemma 6.29 | — | 59 | `lem_shell` |
-| Lemma 6.30 | — | 59 | `lem_finer_direction` |
-| Lemma 6.31 | — | 60 | `lem_finer_split` |
-| Lemma 6.32 | — | 61 | `lem_finer_leaf` |
-| Lemma 6.33 | — | 61 | `lem_finer_chain` |
-| Lemma 6.34 | — | 62 | `lem_finer_tree` |
-| Lemma 6.35 | — | 62 | `lem_finer_quotient` |
-| Lemma 6.36 | — | 63 | `lem_finer_interp` |
-| Corollary 6.37 | — | 63 | `cor_finer_identity` |
-| Lemma 7.2 | One level of answer recursion | 65 | `lem_one_step_deg` |
-| Proposition 7.3 | Answer recursion | 66 | `prop_binary_recursion` |
-| Lemma 7.4 | — | 67 | `lem_Eh_designs` |
-| Lemma 7.5 | — | 67 | `lem_chain_x0` |
-| Theorem 7.6 | More servers, less communication | 68 | `thm_s_servers` |
-| Corollary 7.7 | Communication for a given number of servers | 68 | `cor_s_servers_tradeoff` |
-| Corollary 7.8 | Any number of servers | 68 | `cor_s_servers_all` |
-| Lemma 7.11 | Elementary one-sided steps | 69 | `lem_elementary_onesided` |
-| Proposition 7.14 | One-sided step removing one eighth of the degree | 71 | `prop_onesided_78` |
-| Lemma 7.16 | — | 72 | `lem_onesided_chain` |
-| Theorem 7.17 | O(log log n) servers | 72 | `thm_loglog_servers` |
-| Proposition 8.1 | Fork composition; cf. [BIW10] | 73 | `prop_fork` |
-| Definition 8.2 | Server trees and level data | 73 | `def_tree_data_claim` |
-| Lemma 8.3 | Padding by repetition | 74 | `lem_rep_ordering` |
-| Lemma 8.4 | — | 75 | `lem_subtree_scheme` |
-| Proposition 8.5 | Server tree | 75 | `prop_tree_scheme` |
-| Lemma 8.7 | — | 76 | `lem_stage_level_data` |
-| Theorem 8.8 | Privacy against t servers | 77 | `thm_t_private` |
-| Theorem 9.1 | Two-server doubly-efficient PIR | 78 | `thm_depir_two` |
-| Theorem 9.1 | Two-server doubly-efficient PIR | 78 | `thm_depir_two_probes` |
-| Lemma 9.2 | — | 78 | `lem_gap_one` |
-| Lemma 9.4 | — | 79 | `lem_tower` |
-| Corollary 9.5 | Communication of the Lagrange tower | 79 | `cor_lagrange_tower` |
-| Lemma 9.7 | — | 80 | `lem_interp_functional` |
-| Lemma 9.8 | — | 81 | `lem_lowering_interp` |
-| Lemma 9.9 | — | 82 | `lem_stage_expansion` |
-| Lemma 9.10 | — | 83 | `lem_two_children` |
-| Proposition 9.11 | — | 83 | `prop_truncation` |
-| Lemma 9.12 | — | 85 | `lem_block_summary` |
-| Lemma 9.13 | — | 86 | `lem_tabulated_answer` |
-| Theorem 9.16 | t-private doubly-efficient PIR | 87 | `thm_depir_t` |
-| Theorem 9.16 | t-private doubly-efficient PIR | 87 | `thm_depir_t_probes` |
-| Lemma 9.18 | — | 89 | `lem_joint_mask` |
-| Lemma 9.19 | — | 89 | `lem_child_task` |
-| Lemma 9.20 | — | 90 | `lem_leaf_table` |
-| Lemma 9.21 | — | 91 | `lem_depir_tree` |
-| Lemma 9.22 | — | 91 | `lem_depir_counts` |
-| Corollary 9.23 | Servers that only read | 92 | `cor_probe_only` |
-| Lemma 9.29 | — | 98 | `lem_depir_two_time` |
-| Lemma 9.30 | — | 98 | `lem_depir_t_time` |
-| Lemma 9.31 | — | 98 | `lem_client_time_1` |
-| Lemma 9.31 | — | 98 | `lem_client_time_2` |
-| Lemma 9.32 | — | 99 | `lem_tabulate` |
-| Lemma 9.33 | — | 99 | `lem_preprocess_time` |
-| Lemma 9.34 | — | 100 | `lem_depir_no_prep_time` |
-| Lemma 9.35 | — | 101 | `lem_tree_arrays` |
-| Lemma 9.36 | — | 101 | `lem_depir_no_prep_t_time` |
-| Corollary 9.37 | Schemes without preprocessing | 102 | `cor_depir_no_prep` |
-| Lemma 10.1 | — | 103 | `lem_doubling_compile` |
-| Lemma 10.2 | Cyclic compiler | 104 | `lem_cyclic_compile` |
-| Lemma 10.3 | Codes from one-bit answers; cf. [KT00, Section 4] and [GKST06, Lemma 7.1] | 104 | `lem_smooth_code_compile` |
-| Corollary 10.4 | Four-query codes | 105 | `cor_4ldc_doubling` |
-| Corollary 10.5 | Four-party distributed point functions | 105 | `cor_4dpf` |
-| Corollary 10.6 | Four queries by answer recursion | 106 | `cor_4ldc_2step` |
-| Corollary 10.7 | Three-query codes | 106 | `cor_3ldc` |
-| Corollary 10.8 | Three-party distributed point functions | 107 | `cor_3dpf` |
-| Corollary 10.9 | Distributed point functions for many parties | 107 | `cor_many_party_dpf` |
-| Corollary 10.10 | Codes with O(log log n) queries | 108 | `cor_loglog_query_code` |
-| Theorem 10.11 | Two-party CDS from a design; cf. [LVW17] | 108 | `thm_cds_2party` |
-| Lemma 10.13 | — | 109 | `lem_private_product` |
-| Theorem 10.15 | — | 110 | `thm_cds_split` |
-| Lemma 10.16 | — | 110 | `lem_graph_from_cds` |
-| Corollary 10.17 | CDS for the index function | 111 | `cor_cds_index` |
-| Corollary 10.18 | CDS for every predicate | 111 | `cor_cds_pred` |
-| Corollary 10.19 | CDS with many parties | 111 | `cor_cds_pparty` |
-| Corollary 10.20 | Secret sharing for forbidden graphs | 111 | `cor_cds_graph` |
-| Lemma 11.2 | Linear answers | 113 | `lem_unit_linearize` |
-| Lemma 11.3 | A bound on the number of records | 113 | `lem_transcendence_bound` |
-| Lemma 11.4 | Algebraic independence [Lan02, Chapter VIII, Section 1] | 114 | `lem_exchange` |
-| Corollary 11.7 | — | 116 | `cor_lb_log_form` |
-| Lemma 11.8 | — | 116 | `lem_lb_choice_of_k` |
-| Theorem 11.9 | A lower bound for linear reconstruction | 116 | `thm_linear_lb` |
-| Theorem 11.9 | A lower bound for linear reconstruction | 116 | `thm_linear_lb_1` |
-| Theorem 11.9 | A lower bound for linear reconstruction | 116 | `thm_linear_lb_2` |
-| Theorem 11.9 | A lower bound for linear reconstruction | 116 | `thm_linear_lb_3` |
-| Theorem 11.9 | A lower bound for linear reconstruction | 116 | `thm_linear_lb_4` |
+| Lemma 3.1 | Polynomials on the Boolean cube [Juk12, Section 2.1] | 18 | `lem_boolean_cube` |
+| Lemma 3.2 | Fields of characteristic two [LN97] | 18 | `lem_char2_fields` |
+| Lemma 3.4 | Too few servers | 20 | `lem_min_servers` |
+| Definition 3.5 | Product task | 20 | `def_product_task_claim` |
+| Definition 3.11 | Conditional disclosure of secrets [GIKM00, LVW17, LVW18] | 22 | `def_cds_claim` |
+| Lemma 4.2 | Monomials and renaming (partial) | 23 | `lem_diff_basic` |
+| Lemma 4.3 | — | 24 | `lem_normalise` |
+| Lemma 4.4 | Shift identity | 25 | `lem_shift_identity` |
+| Theorem 4.5 | The scheme of a design | 26 | `thm_design_to_pir` |
+| Theorem 4.5 | The scheme of a design | 26 | `thm_design_to_pir_1` |
+| Theorem 4.5 | The scheme of a design | 26 | `thm_design_to_pir_2` |
+| Lemma 4.6 | Seed design | 27 | `lem_seed_design` |
+| Lemma 4.7 | Cycle lift | 27 | `lem_cycle_lift` |
+| Corollary 4.8 | Lifted seed designs | 28 | `cor_lifted_seed` |
+| Proposition 4.9 | Lifting alone | 28 | `prop_lifted_sqrt` |
+| Theorem 5.1 | Two-server PIR | 34 | `thm_main` |
+| Theorem 5.3 | Row polynomials of every gap | 35 | `thm_row_poly` |
+| Lemma 5.5 | — | 35 | `lem_row_forms` |
+| Lemma 5.6 | — | 36 | `lem_homogeneous` |
+| Proposition 5.7 | Lowering an answer set | 36 | `prop_lowering` |
+| Lemma 5.8 | — | 37 | `lem_one_per_row` |
+| Theorem 5.9 | The row-splitting barrier | 38 | `thm_row_barrier` |
+| Lemma 5.10 | One pass | 38 | `lem_pass` |
+| Theorem 5.11 | Stage designs | 39 | `thm_stages` |
+| Lemma 5.12 | — | 39 | `lem_cost_cap` |
+| Lemma 5.16 | — | 40 | `lem_cap_steps` |
+| Lemma 5.17 | — | 41 | `lem_pass_count` |
+| Lemma 5.18 | — | 41 | `lem_sched_degree` |
+| Lemma 5.19 | — | 42 | `lem_rotation` |
+| Lemma 5.20 | — | 42 | `lem_schedule_designs` |
+| Proposition 5.21 | A schedule for any slope | 43 | `prop_general_schedule` |
+| Theorem 5.22 | Designs for two-server PIR | 44 | `thm_main_design` |
+| Theorem 5.23 | A smaller constant | 44 | `thm_main_sharp` |
+| Lemma 6.1 | Row polynomials from codes | 46 | `lem_code_poly` |
+| Lemma 6.2 | — | 46 | `lem_code_matrix` |
+| Lemma 6.4 | — | 47 | `lem_words_parity` |
+| Proposition 6.5 | Row polynomials from word families | 48 | `prop_table_to_row` |
+| Lemma 6.8 | — | 49 | `lem_word_weights` |
+| Lemma 6.9 | Word families from interpolation identities | 50 | `lem_id_to_table` |
+| Lemma 6.10 | — | 51 | `lem_layer_interp` |
+| Lemma 6.12 | — | 52 | `lem_split_arith` |
+| Lemma 6.13 | — | 52 | `lem_split_direction` |
+| Lemma 6.14 | — | 52 | `lem_one_split` |
+| Lemma 6.15 | — | 53 | `lem_chain_inv` |
+| Lemma 6.16 | — | 54 | `lem_leaf_bound` |
+| Lemma 6.17 | — | 54 | `lem_split_tree` |
+| Lemma 6.18 | — | 55 | `lem_flag_restrict` |
+| Lemma 6.19 | — | 55 | `lem_quotient_step` |
+| Lemma 6.20 | Interpolation identities from flags | 55 | `lem_general_interp` |
+| Corollary 6.21 | — | 56 | `cor_hd_exists` |
+| Theorem 6.22 | — | 57 | `thm_row_poly_finer` |
+| Lemma 6.23 | — | 57 | `lem_copies_to_row` |
+| Lemma 6.24 | — | 58 | `lem_adaptive_tree` |
+| Lemma 6.25 | — | 59 | `lem_distance_matrix` |
+| Lemma 6.26 | — | 59 | `lem_small_rows` |
+| Lemma 6.28 | — | 60 | `lem_admissible_counts` |
+| Lemma 6.29 | — | 60 | `lem_shell` |
+| Lemma 6.30 | — | 61 | `lem_finer_direction` |
+| Lemma 6.31 | — | 61 | `lem_finer_split` |
+| Lemma 6.32 | — | 62 | `lem_finer_leaf` |
+| Lemma 6.33 | — | 63 | `lem_finer_chain` |
+| Lemma 6.34 | — | 64 | `lem_finer_tree` |
+| Lemma 6.35 | — | 64 | `lem_finer_quotient` |
+| Lemma 6.36 | — | 64 | `lem_finer_interp` |
+| Corollary 6.37 | — | 65 | `cor_finer_identity` |
+| Lemma 7.2 | One level of answer recursion | 67 | `lem_one_step_deg` |
+| Proposition 7.3 | Answer recursion | 67 | `prop_binary_recursion` |
+| Lemma 7.4 | — | 68 | `lem_Eh_designs` |
+| Lemma 7.5 | — | 69 | `lem_chain_x0` |
+| Theorem 7.6 | More servers, less communication | 69 | `thm_s_servers` |
+| Corollary 7.7 | Communication for a given number of servers | 69 | `cor_s_servers_tradeoff` |
+| Corollary 7.8 | Any number of servers | 70 | `cor_s_servers_all` |
+| Lemma 7.11 | Elementary one-sided steps | 71 | `lem_elementary_onesided` |
+| Proposition 7.14 | One-sided step removing one eighth of the degree | 72 | `prop_onesided_78` |
+| Lemma 7.16 | — | 73 | `lem_onesided_chain` |
+| Theorem 7.17 | O(log log n) servers | 73 | `thm_loglog_servers` |
+| Proposition 8.1 | Fork composition; cf. [BIW10] | 74 | `prop_fork` |
+| Definition 8.2 | Server trees and level data | 75 | `def_tree_data_claim` |
+| Lemma 8.3 | Padding by repetition | 75 | `lem_rep_ordering` |
+| Lemma 8.4 | — | 76 | `lem_subtree_scheme` |
+| Proposition 8.5 | Server tree | 77 | `prop_tree_scheme` |
+| Lemma 8.7 | — | 78 | `lem_stage_level_data` |
+| Theorem 8.8 | Privacy against t servers | 78 | `thm_t_private` |
+| Theorem 9.1 | Two-server doubly-efficient PIR | 79 | `thm_depir_two` |
+| Theorem 9.1 | Two-server doubly-efficient PIR | 79 | `thm_depir_two_probes` |
+| Lemma 9.2 | — | 80 | `lem_gap_one` |
+| Lemma 9.4 | — | 81 | `lem_tower` |
+| Corollary 9.5 | Communication of the Lagrange tower | 81 | `cor_lagrange_tower` |
+| Lemma 9.7 | — | 82 | `lem_interp_functional` |
+| Lemma 9.8 | — | 82 | `lem_lowering_interp` |
+| Lemma 9.9 | — | 84 | `lem_stage_expansion` |
+| Lemma 9.10 | — | 84 | `lem_two_children` |
+| Proposition 9.11 | — | 85 | `prop_truncation` |
+| Lemma 9.12 | — | 86 | `lem_block_summary` |
+| Lemma 9.13 | — | 87 | `lem_tabulated_answer` |
+| Theorem 9.16 | t-private doubly-efficient PIR | 89 | `thm_depir_t` |
+| Theorem 9.16 | t-private doubly-efficient PIR | 89 | `thm_depir_t_probes` |
+| Lemma 9.18 | — | 90 | `lem_joint_mask` |
+| Lemma 9.19 | — | 91 | `lem_child_task` |
+| Lemma 9.20 | — | 92 | `lem_leaf_table` |
+| Lemma 9.21 | — | 92 | `lem_depir_tree` |
+| Lemma 9.22 | — | 93 | `lem_depir_counts` |
+| Corollary 9.23 | Servers that only read | 94 | `cor_probe_only` |
+| Lemma 9.29 | — | 99 | `lem_depir_two_time` |
+| Lemma 9.30 | — | 100 | `lem_depir_t_time` |
+| Lemma 9.31 | — | 100 | `lem_client_time_1` |
+| Lemma 9.31 | — | 100 | `lem_client_time_2` |
+| Lemma 9.32 | — | 101 | `lem_tabulate` |
+| Lemma 9.33 | — | 101 | `lem_preprocess_time` |
+| Lemma 9.34 | — | 102 | `lem_depir_no_prep_time` |
+| Lemma 9.35 | — | 103 | `lem_tree_arrays` |
+| Lemma 9.36 | — | 103 | `lem_depir_no_prep_t_time` |
+| Corollary 9.37 | Schemes without preprocessing | 104 | `cor_depir_no_prep` |
+| Lemma 10.1 | — | 105 | `lem_doubling_compile` |
+| Lemma 10.2 | Cyclic compiler | 105 | `lem_cyclic_compile` |
+| Lemma 10.3 | Codes from one-bit answers; cf. [KT00, Section 4] and [GKST06, Lemma 7.1] | 106 | `lem_smooth_code_compile` |
+| Corollary 10.4 | Four-query codes | 107 | `cor_4ldc_doubling` |
+| Corollary 10.5 | Four-party distributed point functions | 107 | `cor_4dpf` |
+| Corollary 10.6 | Four queries by answer recursion | 108 | `cor_4ldc_2step` |
+| Corollary 10.7 | Three-query codes | 108 | `cor_3ldc` |
+| Corollary 10.8 | Three-party distributed point functions | 108 | `cor_3dpf` |
+| Corollary 10.9 | Distributed point functions for many parties | 109 | `cor_many_party_dpf` |
+| Corollary 10.10 | Codes with O(log log n) queries | 110 | `cor_loglog_query_code` |
+| Theorem 10.11 | Two-party CDS from a design; cf. [LVW17] | 110 | `thm_cds_2party` |
+| Lemma 10.13 | — | 111 | `lem_private_product` |
+| Theorem 10.15 | — | 112 | `thm_cds_split` |
+| Lemma 10.16 | — | 112 | `lem_graph_from_cds` |
+| Corollary 10.17 | CDS for the index function | 113 | `cor_cds_index` |
+| Corollary 10.18 | CDS for every predicate | 113 | `cor_cds_pred` |
+| Corollary 10.19 | CDS with many parties | 113 | `cor_cds_pparty` |
+| Corollary 10.20 | Secret sharing for forbidden graphs | 113 | `cor_cds_graph` |
+| Lemma 11.2 | Linear answers | 115 | `lem_unit_linearize` |
+| Lemma 11.3 | A bound on the number of records | 115 | `lem_transcendence_bound` |
+| Lemma 11.4 | Algebraic independence [Lan02, Chapter VIII, Section 1] | 116 | `lem_exchange` |
+| Corollary 11.7 | — | 118 | `cor_lb_log_form` |
+| Lemma 11.8 | — | 118 | `lem_lb_choice_of_k` |
+| Theorem 11.9 | A lower bound for linear reconstruction | 119 | `thm_linear_lb` |
+| Theorem 11.9 | A lower bound for linear reconstruction | 119 | `thm_linear_lb_1` |
+| Theorem 11.9 | A lower bound for linear reconstruction | 119 | `thm_linear_lb_2` |
+| Theorem 11.9 | A lower bound for linear reconstruction | 119 | `thm_linear_lb_3` |
+| Theorem 11.9 | A lower bound for linear reconstruction | 119 | `thm_linear_lb_4` |
 
 Each proof uses only Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`), and
 this repository contains no `sorry`.
