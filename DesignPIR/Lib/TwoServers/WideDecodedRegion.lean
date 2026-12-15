@@ -62,7 +62,7 @@ theorem wideDecodedRegionCode_spec {r W n jStar time : ℕ}
 
 /-- The wider decoder is chosen independently of the input size and admitted word width. -/
 def CanonicalWideRegionDecode {r : ℕ} (bank : Fin 64 → Fin r)
-    (truncation : Statements.prop_truncation) (jStar : ℕ) (hjStar : 1 ≤ jStar)
+    (truncation : Legacy.Statements.prop_truncation) (jStar : ℕ) (hjStar : 1 ≤ jStar)
     (decode : Code Basis.standard r) (cost : ℕ → ℕ) (k n₀ : ℕ) : Prop :=
   ∀ n ≥ n₀, ∀ hJ : jStar < firstTreeStage n, ∀ W, logWidth k n ≤ W →
     ∀ (b : Fin 2) (db : Bits n),
@@ -71,7 +71,7 @@ def CanonicalWideRegionDecode {r : ℕ} (bank : Fin 64 → Fin r)
 
 /-- A width-uniform decoder and the standard table workspace give the wide emitter. -/
 theorem canonicalWidePrepEmitter_of_decode {r : ℕ} (bank : Fin 64 → Fin r)
-    (hbank : Function.Injective bank) (truncation : Statements.prop_truncation)
+    (hbank : Function.Injective bank) (truncation : Legacy.Statements.prop_truncation)
     {jStar : ℕ} (hjStar : 1 ≤ jStar) {decode : Code Basis.standard r}
     {cost : ℕ → ℕ} {k n₀ : ℕ}
     (hdecode : CanonicalWideRegionDecode bank truncation jStar hjStar decode cost k n₀) :

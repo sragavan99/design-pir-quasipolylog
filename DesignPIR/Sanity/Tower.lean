@@ -748,12 +748,47 @@ theorem r2b_answerSets_subset {w T : ℕ} (F : MLPoly (Fin w)) (h : F.HasAnswerC
   intro u hu
   simp [cappedDictionary, h u hu]
 
-/-- Correctness: from the predicate, `lem_tower` and `lem_shift_identity`. -/
+/-- The canonical field choices give the tower of “Running times”. -/
+theorem lagrangeTowerWith_canonical (j : ℕ) :
+    lagrangeTowerWith LagrangeFieldChoices.canonical j = lagrangeTower j := by
+  induction j with
+  | zero => rfl
+  | succ j ih =>
+    rw [lagrangeTowerWith, lagrangeTower, ih]
+    rfl
+
+/-- The canonical field choices give the same intermediate lowerings. -/
+theorem lagrangeStagePolynomialWith_canonical (j steps : ℕ) :
+    lagrangeStagePolynomialWith LagrangeFieldChoices.canonical j steps =
+      lagrangeStagePolynomial j steps := by
+  cases j with
+  | zero => rfl
+  | succ j =>
+    rw [lagrangeStagePolynomialWith, lagrangeStagePolynomial, lagrangeTowerWith_canonical]
+    rfl
+
+example (j m : ℕ) :
+    GeneratesFieldUnits (LagrangeFieldChoices.canonical.lowering m).val.gen ∧
+    GeneratesFieldUnits (LagrangeFieldChoices.canonical.stage j).val.gen :=
+  ⟨(LagrangeFieldChoices.canonical.lowering m).property,
+    (LagrangeFieldChoices.canonical.stage j).property⟩
+
+theorem lagrangeSchemeWith_canonical {n j : ℕ} (P : PIRScheme n 2) :
+    IsLagrangePIRSchemeWith LagrangeFieldChoices.canonical j P ↔ IsLagrangePIRScheme j P := by
+  unfold IsLagrangePIRSchemeWith IsLagrangePIRScheme
+  rw [lagrangeTowerWith_canonical]
+
+/-- Correctness at the canonical field choices, from the predicate, `lem_tower` and
+`lem_shift_identity`. -/
 theorem r2b_lagrange_correct (hT : Statements.lem_tower) {n J : ℕ} (P : PIRScheme n 2)
     (h : IsLagrangePIRScheme J P) : P.Correct (pirTask n) := by
   classical
   obtain ⟨encode, seedTables, queryCoord, answerCoord, hq, ha, hr⟩ := h
-  obtain ⟨hDesign, hQ, hA, -⟩ := hT J
+  obtain ⟨hDesign, hQ, hA, -⟩ := hT LagrangeFieldChoices.canonical J
+  change IsDesign (lagrangeTowerWith LagrangeFieldChoices.canonical J) at hDesign
+  change (lagrangeTowerWith LagrangeFieldChoices.canonical J).HasQueryCap _ at hQ
+  change (lagrangeTowerWith LagrangeFieldChoices.canonical J).HasAnswerCap _ at hA
+  rw [lagrangeTowerWith_canonical] at hDesign hQ hA
   intro x i ω
   change _ = x i
   let ξ : Bits (lagrangeWidth J) → F2 := fun z => ∑ i : Fin n, if encode i = z then x i else 0

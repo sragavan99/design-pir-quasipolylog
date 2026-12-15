@@ -189,7 +189,7 @@ theorem wideRegionDecodeCode_spec {W n jStar : ℕ} (hjStar : 1 ≤ jStar)
 
 /-- A single 160-register decoder runs at every admitted word width and eventually fits
 its entire workspace in the region allocation. -/
-theorem canonicalWideRegionDecode (truncation : Statements.prop_truncation)
+theorem canonicalWideRegionDecode (truncation : Legacy.Statements.prop_truncation)
     (jStar : ℕ) (hjStar : 1 ≤ jStar) :
     ∃ n₀, CanonicalWideRegionDecode twoServerBank truncation jStar hjStar
       (wideRegionDecodeCode jStar) (fun n => wideRegionDecodeSteps n jStar) (prepRegionWidth jStar) n₀ := by

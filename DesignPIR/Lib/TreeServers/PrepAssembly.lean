@@ -86,7 +86,7 @@ private def prepTreeCode {t jStar scratch : ℕ}
 
 set_option maxHeartbeats 900000 in
 /-- Uniform and exact region callbacks give the frozen preprocessing inequality. -/
-theorem prep_for_of_regions (htree : Statements.lem_depir_tree) (hcounts : Statements.lem_depir_counts)
+theorem prep_for_of_regions (htree : Legacy.Statements.lem_depir_tree) (hcounts : Statements.lem_depir_counts)
     {t jStar : ℕ} (cfg : Configuration jStar) (ht : 2 ≤ t)
     (hregion : PrepRegionsFor cfg ht) : PrepFor cfg ht := by
   obtain ⟨scratch, kRegion, nRegion, K, body, hbody⟩ := hregion

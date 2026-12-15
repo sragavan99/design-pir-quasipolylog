@@ -1,4 +1,5 @@
 import DesignPIR.Defs.DesignsMore
+import DesignPIR.Defs.DesignSchemeMaps
 
 /-!
 # PIR as a product task and the two-server product scheme
@@ -32,26 +33,29 @@ def def_product_task_claim : Prop :=
             Q.answer b db q =
               P.answer b db (q ∘ Fin.cast (congrFun hqlen b).symm) ∘ Fin.cast (congrFun halen b)
 
-/-- `thm:design-to-pir`(1). Every product task of arity at most `w` has a correct private
-two-server scheme from a design on `w` positions. Each server's query is uniform over all
-strings encoding its `|I|` table families. Each server receives `|I| cost_q(U)` bits and sends
-`|I| cost_q(A)` bits. -/
+open Classical in
+/-- `thm:design-to-pir`(1). Every product task of arity at most `w`, with a fixed padding
+letter, has the correct private two-server scheme of the design on `w` positions. The
+client draws an independent uniform table family for each component and sends the tuple
+to the first server and its selector shift to the second. Each marginal is uniform. Each
+server receives `|I| cost_q(U)` bits and sends `|I| cost_q(A)` bits. -/
 def thm_design_to_pir_1 : Prop :=
   ∀ (w : ℕ) (F : MLPoly (Fin w)), IsDesign F →
     ∀ U A : Finset (Finset (Fin w)), F.querySets ⊆ U → F.answerSets ⊆ A →
-    ∀ (Alphabet : Type) [Fintype Alphabet] [Nonempty Alphabet] (DB I : Type) [Finite DB] [Fintype I]
-      (D : ℕ), ∀ hD : 1 ≤ D, D ≤ w →
+    ∀ (Alphabet : Type) [Fintype Alphabet] (diamond : Alphabet) (DB I : Type) [Finite DB] [Fintype I]
+      (D : ℕ), ∀ (hD : 1 ≤ D) (h : D ≤ w),
     ∀ ξ : I → DB → (Fin D → Alphabet) → F2,
       ∃ P : ProductScheme DB Alphabet D I hD 2,
         P.Correct (productTask Alphabet D I hD ξ) ∧ P.UniformQueries ∧ P.TPrivate 1 ∧
-        ∀ b, P.qlen b = Fintype.card I * cost (Fintype.card Alphabet) U ∧
-          P.alen b = Fintype.card I * cost (Fintype.card Alphabet) A
+        (∀ b, P.qlen b = Fintype.card I * cost (Fintype.card Alphabet) U ∧
+          P.alen b = Fintype.card I * cost (Fintype.card Alphabet) A) ∧
+        P.IsDesignProductScheme F U A h diamond ξ
 
-/-- `thm:design-to-pir`(2). The scheme of part (1) can have answers linear in the arrays and
-linear reconstruction. The seed size is the number of tuples of query table families. Each server applies the design answer formula to the padded array of each component.
-The state depends only on the target. In component `κ`, reconstruction pairs the sum of the two
-component answers with the selector vector for that component, using
-the padding letter for positions beyond `D`. The formula holds for all answer strings. -/
+/-- `thm:design-to-pir`(2). The scheme of part (1) has answers linear in the arrays and
+linear reconstruction. Its seed is in bijection with tuples of query table families. The two
+query maps use the table tuple and its selector shift. Each server applies the design answer
+to each padded array, using the same coordinates to read the query. Reconstruction pairs
+the sum of the two component answers with the padded selector vector on any answer strings. -/
 def thm_design_to_pir_2 : Prop :=
   ∀ (w : ℕ) (F : MLPoly (Fin w)), IsDesign F →
     ∀ U A : Finset (Finset (Fin w)), F.querySets ⊆ U → F.answerSets ⊆ A →
@@ -65,17 +69,6 @@ def thm_design_to_pir_2 : Prop :=
         P.AnswersLinearIn (fun db => (fun κ => ξ κ db : ProductArrays Alphabet D I)) ∧
         P.LinearReconstructionVector ∧
         Fintype.card P.Seed = 2 ^ (Fintype.card I * cost (Fintype.card Alphabet) U) ∧
-        ∃ (state : ProductSelectors Alphabet D I → P.State)
-          (queryCoord : (b : Fin 2) → (I × TableCoordinate Alphabet U) ≃ Fin (P.qlen b))
-          (answerCoord : (b : Fin 2) → (I × TableCoordinate Alphabet A) ≃ Fin (P.alen b)),
-          (∀ τ ω, (P.query τ ω).1 = state τ) ∧
-          (∀ (b : Fin 2) db (q : Bits (P.qlen b)) κ c,
-            P.answer b db q (answerCoord b (κ, c)) =
-              designAnswer F (padArray h diamond (ξ κ db))
-                (fun u => q (queryCoord b (κ, u))) c) ∧
-          ∀ τ (x : (b : Fin 2) → Bits (P.alen b)) κ,
-            P.reconstruct (state τ) x κ =
-              ∑ b : Fin 2, ∑ c : TableCoordinate Alphabet A,
-                x b (answerCoord b (κ, c)) * selectorVector (padSelectors h diamond (τ κ)) c
+        P.IsDesignProductScheme F U A h diamond ξ
 
 end DesignPIR.Statements

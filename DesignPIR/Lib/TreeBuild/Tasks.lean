@@ -7,6 +7,7 @@ import DesignPIR.Lib.TPrivate.PIR
 import DesignPIR.Lib.TreeTasks.Child
 import DesignPIR.Defs.TimeTables
 import DesignPIR.Statements.Tower
+import DesignPIR.Lib.Legacy.Statements.Tower
 
 /-! The ordered selector tasks and their interfaces along every root-to-leaf path. -/
 
@@ -15,7 +16,7 @@ namespace DesignPIR.Lib.TreeBuild
 /-- The truncation schedule and the binary layouts shared by all the parties. -/
 structure Configuration (jStar : ℕ) where
   cutoff_pos : 1 ≤ jStar
-  tower_valid : Statements.lem_tower
+  tower_valid : Legacy.Statements.lem_tower
   stage : (j : ℕ) → jStar < j → DepirStageData j jStar
   summaryLayout : {Alphabet : Type} → [Fintype Alphabet] → {m : ℕ} →
     (Alphabet ≃ Fin (2 ^ m)) → BlockSummaryLayout Alphabet jStar

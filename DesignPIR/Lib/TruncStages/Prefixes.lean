@@ -1,5 +1,7 @@
 import DesignPIR.Statements.Truncation
+import DesignPIR.Lib.Legacy.Statements.Truncation
 import DesignPIR.Statements.Tower
+import DesignPIR.Lib.Legacy.Statements.Tower
 
 /-! Prefixes of a stage's lowering traces and their one-step decomposition. -/
 

@@ -42,7 +42,7 @@ theorem nonroot_geometry_masks_execBounded {r W L j jStar geometryBase maskBase 
     (hMaskBase : x.regs (emitter 1) = maskBase) (hStride : x.regs stride = 2 ^ jStar)
     (hMaskBaseKeep : emitter 1 ≠ geometry 4 ∧ emitter 1 ≠ geometry 5)
     (hStrideKeep : stride ≠ geometry 4 ∧ stride ≠ geometry 5 ∧ stride ≠ positions)
-    (tower : Statements.lem_tower) (hOne : Fits W 1) (hWord : lagrangeWidth jStar ≤ W) :
+    (tower : Legacy.Statements.lem_tower) (hOne : Fits W 1) (hWord : lagrangeWidth jStar ≤ W) :
     let answer := (labels.path η).terminalAnswerSet ν
     let count := terminalMatchingTermCount jStar answer
     let row := terminalSelectorPositionBase geometryBase j jStar ν.val

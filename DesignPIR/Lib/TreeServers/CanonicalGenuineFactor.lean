@@ -117,7 +117,7 @@ theorem canonical_genuine_factor_execBounded
     (data : TruncationData labels) (κ : I) (p : TabulationPair Alphabet labels)
     (ν : Fin (truncationBlocks j jStar)) (σ : Fin (lagrangeWidth jStar) → Alphabet)
     (letter : Alphabet ≃ Fin (2 ^ m)) (position : SelectorTarget X e j ≃ Fin N)
-    (construction : TruncationConstruction labels) (hValid : construction.Valid) (tower : Statements.lem_tower)
+    (construction : TruncationConstruction labels) (hValid : construction.Valid) (tower : Legacy.Statements.lem_tower)
     (ws : SelectorUnitEntryWorkspace) (memory : ℕ → ℕ)
     (provider : Code Basis.standard (recursiveSelectorRegisters 7 d))
     (ζ : StageField jStar)

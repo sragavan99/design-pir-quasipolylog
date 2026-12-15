@@ -1,4 +1,5 @@
 import DesignPIR.Defs.TimeTables
+import DesignPIR.Defs.AddressBoundedRAM
 import DesignPIR.Sanity.WordRAM
 
 /-! # Small table and record lists for “Running times” -/
@@ -27,33 +28,34 @@ example : tabulateResult (d := 2) (q := 2) (μ := 1) twoLetterTables 1 ≠ 1 := 
 /-- The statement's `n` for this table shape: `4 + 8 + 4 = 16`. -/
 example : 2 ^ 2 + 2 * (2 ^ 1 * 2) + 2 ^ (1 * 2) = 16 := by decide
 
-/-- At that `n`, the halt step alone rules out a zero allowance. -/
-example {r k : ℕ} (p : Program Basis.standard r) :
-    ¬ WordRAM.RunsWithin p k 16 (tabulateInput (d := 2) (q := 2) (μ := 1))
+/-- At that size the halt step rules out a zero allowance at an admitted width. -/
+example {r B : ℕ} (p : Program Basis.standard r) :
+    ¬ WordRAM.RunsWithinAddressBound p 16 B (tabulateInput (d := 2) (q := 2) (μ := 1))
       (fun W tables => WordRAM.pack W (tabulateResult tables)) 0 := by
   intro h
-  obtain ⟨_, m, ⟨_, steps, _, _, _, _, _, rfl⟩, hm⟩ :=
-    runsWithin_iff.1 h twoLetterTables (logWidth k 16) le_rfl
+  let W := 16 + B
+  obtain ⟨hFit, hTime, _⟩ := h W W.lt_two_pow_self.le
+  obtain ⟨m, ⟨_, steps, _, _, _, _, _, rfl⟩, hm⟩ := hTime twoLetterTables W rfl (hFit _)
+  change steps + 1 ≤ 0 at hm
   omega
 
-/-- Why `n` counts the output bits. Seven singleton-letter blocks with one-bit summaries have
-fifteen input bits. Were `n` the input bits alone, four-bit words would be admitted at `k = 1`:
-the input fits, whereas the 128-bit output takes 32 words and cannot be addressed. -/
+/-- Seven singleton-letter blocks with one-bit summaries have fifteen input
+bits. At four-bit words the input fits and the 128-bit output takes 32 words. -/
 example : InputFits 4 (tabulateInput (d := 7) (q := 1) (μ := 1) 4 (0, 0)) := by decide
 
 example {r time : ℕ} (p : Program Basis.standard r) :
-    ¬ WordRAM.RunsWithin p 1 15 (tabulateInput (d := 7) (q := 1) (μ := 1))
+    ¬ WordRAM.RunsWithinAddressBound p 15 1 (tabulateInput (d := 7) (q := 1) (μ := 1))
       (fun W tables => WordRAM.pack W (tabulateResult tables)) time := by
   intro h
-  obtain ⟨_, _, ⟨_, _, address, _, _, _, hfit, _⟩, _⟩ :=
-    runsWithin_iff.1 h (0, 0) 4 (by decide)
+  obtain ⟨hFit, hTime, _⟩ := h 4 (by decide)
+  obtain ⟨_, ⟨_, _, address, _, _, _, hfit, _⟩, _⟩ := hTime (0, 0) 4 rfl (hFit _)
   simp only [Fits, WordRAM.pack, List.length_ofFn] at hfit
   change address + 32 < 16 at hfit
   omega
 
-/-- With the statement's `n = 1 + 14 + 128 = 143`, the width at `k = 2` is sixteen bits: the
-input fits and the output takes eight words. -/
-example : 1 ^ 7 + 7 * (2 ^ 1 * 1) + 2 ^ (1 * 7) = 143 ∧ logWidth 2 143 = 16 := by decide
+/-- Counting the output gives size `143`. Width four then fails the admission condition
+even with zero address allowance. -/
+example : 1 ^ 7 + 7 * (2 ^ 1 * 1) + 2 ^ (1 * 7) = 143 ∧ ¬ (143 ≤ 2 ^ 4) := by decide
 
 example : InputFits 16 (tabulateInput (d := 7) (q := 1) (μ := 1) 16 (0, 0)) := by decide
 

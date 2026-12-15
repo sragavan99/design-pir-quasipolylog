@@ -1,5 +1,6 @@
 import DesignPIR.Lib.TreeBuild.Scheme
 import DesignPIR.Statements.ServerTime
+import DesignPIR.Lib.Legacy.Statements.ServerTime
 
 /-! Time specifications for programs on the same concrete padded tree scheme. -/
 
@@ -57,12 +58,12 @@ private theorem server_from_db_width_mono {n s r k k' T A : ℕ}
 /-- Combine the three timed programs with the already verified storage, privacy, and
 correctness of the one tree scheme. -/
 theorem lem_depir_t_time_of_programs (hMask : Statements.lem_joint_mask)
-    (hTree : Statements.lem_depir_tree) (Klengths : ℝ)
+    (hTree : Legacy.Statements.lem_depir_tree) (Klengths : ℝ)
     (cfg : ∀ {jStar : ℕ}, 1 ≤ jStar → Configuration jStar)
     (hprep : ∀ {t jStar : ℕ} (ht : 2 ≤ t) (hj : 1 ≤ jStar), PrepFor (cfg hj) ht)
     (hlen : ∀ {t jStar : ℕ} (ht : 2 ≤ t) (hj : 1 ≤ jStar), LengthsFor Klengths (cfg hj) ht)
     (honline : ∀ {t jStar : ℕ} (ht : 2 ≤ t) (hj : 1 ≤ jStar), OnlineFor (cfg hj) ht) :
-    Statements.lem_depir_t_time := by
+    Legacy.Statements.lem_depir_t_time := by
   refine ⟨Klengths, fun t ht ε hε => ?_⟩
   let r := Nat.clog 2 (t + 1)
   let jStar := leastStage t ε hε
@@ -99,13 +100,13 @@ theorem lem_depir_t_time_of_programs (hMask : Statements.lem_joint_mask)
 /-- The direct server and the preprocessing programs describe the same scheme at the
 chosen stage. The standing conditions provide the asymptotic probe and storage conclusion. -/
 theorem lem_depir_no_prep_t_time_of_programs
-    (hTree : Statements.lem_depir_tree) (hCounts : Statements.lem_depir_counts) (Klengths : ℝ)
+    (hTree : Legacy.Statements.lem_depir_tree) (hCounts : Statements.lem_depir_counts) (Klengths : ℝ)
     (cfg : ∀ {jStar : ℕ}, 1 ≤ jStar → Configuration jStar)
     (hprep : ∀ {t jStar : ℕ} (ht : 2 ≤ t) (hj : 1 ≤ jStar), PrepFor (cfg hj) ht)
     (hlen : ∀ {t jStar : ℕ} (ht : 2 ≤ t) (hj : 1 ≤ jStar), LengthsFor Klengths (cfg hj) ht)
     (hdirect : ∀ {t : ℕ} (ht : 2 ≤ t) {ε : ℝ} (hε : 0 < ε),
       DirectFor ε (cfg (leastStage_pos t ε hε)) ht) :
-    Statements.lem_depir_no_prep_t_time := by
+    Legacy.Statements.lem_depir_no_prep_t_time := by
   refine ⟨Klengths, fun t ht ε hε => ?_⟩
   let r := Nat.clog 2 (t + 1)
   let jStar := leastStage t ε hε

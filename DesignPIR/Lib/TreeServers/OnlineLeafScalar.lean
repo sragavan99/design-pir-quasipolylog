@@ -258,8 +258,8 @@ private theorem pack_online_leaf_input_output {n t W : ℕ} (P : PreprocessedPIR
   exact ⟨rfl, rfl⟩
 
 /-- A uniform common preparation with the complete online word and step bounds. -/
-def OnlineLeafPreparationFor {t jStar : ℕ} (tower : Statements.lem_tower)
-    (trunc : Statements.prop_truncation) (hj : 1 ≤ jStar) (ht : 2 ≤ t) : Prop :=
+def OnlineLeafPreparationFor {t jStar : ℕ} (tower : Legacy.Statements.lem_tower)
+    (trunc : Legacy.Statements.prop_truncation) (hj : 1 ≤ jStar) (ht : 2 ≤ t) : Prop :=
   let cfg := configuration tower trunc hj
   ∃ (C : ℝ) (k n₀ r : ℕ) (bank : Fin 64 → Fin r) (native : Fin 18 → Fin r)
     (component valid : Fin r) (prepare : Fin (t + 1) → Code Basis.standard r),
@@ -283,8 +283,8 @@ def OnlineLeafPreparationFor {t jStar : ℕ} (tower : Statements.lem_tower)
 
 set_option maxHeartbeats 1200000 in
 /-- A uniform common preparation supplies the exact online answer scalars. -/
-theorem online_answer_scalars_of_leaf_preparation {t jStar : ℕ} (tower : Statements.lem_tower)
-    (trunc : Statements.prop_truncation) (hj : 1 ≤ jStar) (ht : 2 ≤ t)
+theorem online_answer_scalars_of_leaf_preparation {t jStar : ℕ} (tower : Legacy.Statements.lem_tower)
+    (trunc : Legacy.Statements.prop_truncation) (hj : 1 ≤ jStar) (ht : 2 ≤ t)
     (source : OnlineLeafPreparationFor tower trunc hj ht) :
     AnswerScalarsFor (configuration tower trunc hj) ht .online (fun _ => 1) (fun _ _ => True) := by
   let cfg := configuration tower trunc hj
@@ -316,9 +316,9 @@ theorem online_answer_scalars_of_leaf_preparation {t jStar : ℕ} (tower : State
     exact hTransport.2
 
 /-- The common preparation and the checked online probe give the server callbacks. -/
-theorem online_callbacks_of_leaf_preparation {t jStar : ℕ} (tower : Statements.lem_tower)
-    (trunc : Statements.prop_truncation) (hj : 1 ≤ jStar) (ht : 2 ≤ t)
-    (htree : Statements.lem_depir_tree) (hcounts : Statements.lem_depir_counts)
+theorem online_callbacks_of_leaf_preparation {t jStar : ℕ} (tower : Legacy.Statements.lem_tower)
+    (trunc : Legacy.Statements.prop_truncation) (hj : 1 ≤ jStar) (ht : 2 ≤ t)
+    (htree : Legacy.Statements.lem_depir_tree) (hcounts : Statements.lem_depir_counts)
     (source : OnlineLeafPreparationFor tower trunc hj ht) :
     OnlineCallbacksFor (configuration tower trunc hj) ht :=
   online_callbacks_of_scalars htree hcounts _ ht

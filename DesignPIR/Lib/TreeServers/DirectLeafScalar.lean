@@ -72,14 +72,14 @@ noncomputable def directLeafProbeTime {n J jStar level j : ℕ} (u : TaskAt n J 
 
 /-- A fixed program handles every occupied component at this cutoff and level. -/
 noncomputable def directLeafScalarProbeCode {r jStar : ℕ} (bank : Fin 64 → Fin r)
-    (native : Fin 76 → Fin r) (tower : Statements.lem_tower)
-    (trunc : Statements.prop_truncation) (hj : 1 ≤ jStar) (level : ℕ) : Code Basis.standard r :=
+    (native : Fin 76 → Fin r) (tower : Legacy.Statements.lem_tower)
+    (trunc : Legacy.Statements.prop_truncation) (hj : 1 ≤ jStar) (level : ℕ) : Code Basis.standard r :=
   bankedLeafScalarProbeCode bank native 2
     (packedDirectProbeCode (canonicalDirectDatabaseProbeCode tower trunc hj level))
 
 open Classical in
 private theorem direct_leaf_native_probe_execBounded {n J jStar level j W L : ℕ}
-    (tower : Statements.lem_tower) (trunc : Statements.prop_truncation) (hj : 1 ≤ jStar)
+    (tower : Legacy.Statements.lem_tower) (trunc : Legacy.Statements.prop_truncation) (hj : 1 ≤ jStar)
     (u : TaskAt n J jStar level j)
     (hu : CanonicalTaskAncestry (configuration tower trunc hj) u) (h : jStar < j)
     (db : Bits n) (query : Bits (targetLength J jStar (level + 1))) (κ : u.I)
@@ -150,7 +150,7 @@ open Classical in
 /-- Finish an occupied component in a disjoint bank, keeping the original fold frame
 and transferring the exact weighted bit into fold register 4. -/
 theorem direct_leaf_scalar_probe_execBounded {n jStar level j W L r b : ℕ}
-    (tower : Statements.lem_tower) (trunc : Statements.prop_truncation) (hj : 1 ≤ jStar)
+    (tower : Legacy.Statements.lem_tower) (trunc : Legacy.Statements.prop_truncation) (hj : 1 ≤ jStar)
     (u : TaskAt n (firstTreeStage n) jStar level j)
     (hu : CanonicalTaskAncestry (configuration tower trunc hj) u) (h : jStar < j)
     (db : Bits n) (query : Bits (targetLength (firstTreeStage n) jStar (level + 1))) (κ : u.I)
@@ -247,7 +247,7 @@ open Classical in
 /-- The direct callback runs the common preparation, emits the occupied contribution
 or zero, and preserves the input and the accumulated answer. -/
 theorem direct_leaf_callback_of_preparation {n jStar level j b W L Tprep Tprobe r : ℕ}
-    (tower : Statements.lem_tower) (trunc : Statements.prop_truncation) (hj : 1 ≤ jStar)
+    (tower : Legacy.Statements.lem_tower) (trunc : Legacy.Statements.prop_truncation) (hj : 1 ≤ jStar)
     (u : TaskAt n (firstTreeStage n) jStar level j)
     (hu : CanonicalTaskAncestry (configuration tower trunc hj) u) (h : jStar < j)
     (bank : Fin 64 → Fin r) (native : Fin 76 → Fin r) (component valid : Fin r)
@@ -345,8 +345,8 @@ private theorem pack_answer_of_serverAt_eq {n t W : ℕ} (P : PreprocessedPIRSch
   rfl
 
 /-- Uniform common preparation at each canonical leaf, with the direct time and memory budgets. -/
-def DirectLeafPreparationFor {t jStar : ℕ} (tower : Statements.lem_tower)
-    (trunc : Statements.prop_truncation) (hj : 1 ≤ jStar) (ht : 2 ≤ t) : Prop :=
+def DirectLeafPreparationFor {t jStar : ℕ} (tower : Legacy.Statements.lem_tower)
+    (trunc : Legacy.Statements.prop_truncation) (hj : 1 ≤ jStar) (ht : 2 ≤ t) : Prop :=
   let cfg := configuration tower trunc hj
   ∃ (C : ℝ) (k n₀ r : ℕ) (bank : Fin 64 → Fin r) (native : Fin 76 → Fin r)
     (component valid : Fin r) (prepare : Fin (t + 1) → Code Basis.standard r),
@@ -368,8 +368,8 @@ def DirectLeafPreparationFor {t jStar : ℕ} (tower : Statements.lem_tower)
             u cfg h bank native component valid a.1 (directLeafSchemeQuery cfg hn ht hJ b a.2) (prepare b)
 
 /-- A uniform preparation certificate and the database scanner give the direct answer scalars. -/
-theorem direct_answer_scalars_of_leaf_preparation {t jStar : ℕ} (tower : Statements.lem_tower)
-    (trunc : Statements.prop_truncation) (hj : 1 ≤ jStar) (ht : 2 ≤ t)
+theorem direct_answer_scalars_of_leaf_preparation {t jStar : ℕ} (tower : Legacy.Statements.lem_tower)
+    (trunc : Legacy.Statements.prop_truncation) (hj : 1 ≤ jStar) (ht : 2 ≤ t)
     (harrays : Statements.lem_tree_arrays) (source : DirectLeafPreparationFor tower trunc hj ht) :
     AnswerScalarsFor (configuration tower trunc hj) ht .direct (fun n => n) (fun n L => L ≤ 6 * n) := by
   let cfg := configuration tower trunc hj
@@ -398,8 +398,8 @@ theorem direct_answer_scalars_of_leaf_preparation {t jStar : ℕ} (tower : State
 
 /-- At the final cutoff, the common preparation gives the direct server callbacks. -/
 theorem direct_callbacks_of_leaf_preparation {t : ℕ} (ht : 2 ≤ t) {ε : ℝ} (hε : 0 < ε)
-    (tower : Statements.lem_tower) (trunc : Statements.prop_truncation)
-    (hj : 1 ≤ leastStage t ε hε) (htree : Statements.lem_depir_tree)
+    (tower : Legacy.Statements.lem_tower) (trunc : Legacy.Statements.prop_truncation)
+    (hj : 1 ≤ leastStage t ε hε) (htree : Legacy.Statements.lem_depir_tree)
     (hcounts : Statements.lem_depir_counts) (harrays : Statements.lem_tree_arrays)
     (source : DirectLeafPreparationFor tower trunc hj ht) :
     DirectCallbacksFor ε (configuration tower trunc hj) ht :=

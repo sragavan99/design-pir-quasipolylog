@@ -1,4 +1,5 @@
 import DesignPIR.Statements.Codes
+import DesignPIR.Lib.Legacy.Statements.Codes
 import DesignPIR.Lib.Compilers.Smooth
 
 namespace DesignPIR

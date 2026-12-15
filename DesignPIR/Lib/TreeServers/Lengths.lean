@@ -80,7 +80,7 @@ private def lengthsWidth (t jStar : ℕ) : ℕ :=
 private theorem tree_height_le_t (t : ℕ) : (tree t).height ≤ t :=
   (tree_height_le t).trans (Nat.clog_le_of_le_pow (Nat.lt_two_pow_self (n := t)))
 
-private theorem parent_depth_lt_height (htree : Statements.lem_depir_tree) {n t jStar : ℕ}
+private theorem parent_depth_lt_height (htree : Legacy.Statements.lem_depir_tree) {n t jStar : ℕ}
     (cfg : Configuration jStar) (hn : 2 ≤ n) (ht : 2 ≤ t)
     (hJ : Nat.clog 2 (t + 1) * jStar < firstTreeStage n) :
     ∀ level ∈ leafParentDepths t, level < (tree t).height := by
@@ -90,7 +90,7 @@ private theorem parent_depth_lt_height (htree : Statements.lem_depir_tree) {n t 
   obtain ⟨_, hd, -⟩ := scheme_leaf_bounds cfg hn ht hJ htree b
   omega
 
-private theorem length_payload_eq (htree : Statements.lem_depir_tree) {n t jStar : ℕ}
+private theorem length_payload_eq (htree : Legacy.Statements.lem_depir_tree) {n t jStar : ℕ}
     (cfg : Configuration jStar) (hn : 2 ≤ n) (ht : 2 ≤ t)
     (hJ : Nat.clog 2 (t + 1) * jStar < firstTreeStage n) :
     let J := firstTreeStage n
@@ -195,7 +195,7 @@ def treeLengthsTime (n t jStar : ℕ) : ℕ :=
 
 set_option maxHeartbeats 1200000 in
 /-- Execution of the full lengths code, including its addressed list, on the exact TREE. -/
-theorem tree_lengths_code_exec (htree : Statements.lem_depir_tree) {W n t jStar : ℕ}
+theorem tree_lengths_code_exec (htree : Legacy.Statements.lem_depir_tree) {W n t jStar : ℕ}
     (cfg : Configuration jStar) (hn : 4 ≤ n) (ht : 2 ≤ t)
     (hJ : Nat.clog 2 (t + 1) * jStar < firstTreeStage n)
     (hComm : (scheme cfg n t (by omega) ht hJ).toPIRScheme.comm ≤ n)
@@ -279,7 +279,7 @@ theorem tree_lengths_code_exec (htree : Statements.lem_depir_tree) {W n t jStar 
 
 /-- The exact dimensions, seed and stored lengths are computable in the absolute client
 allowance of `lem:client-time` (2) at every fixed positive cutoff. -/
-theorem lengths_for (htree : Statements.lem_depir_tree) (hcounts : Statements.lem_depir_counts)
+theorem lengths_for (htree : Legacy.Statements.lem_depir_tree) (hcounts : Statements.lem_depir_counts)
     {t jStar : ℕ} (cfg : Configuration jStar) (ht : 2 ≤ t) : LengthsFor 200 cfg ht := by
   let k := lengthsWidth t jStar
   obtain ⟨nC, hcomm⟩ := eventually_atTop.1 (eventually_comm_le_database htree hcounts cfg ht)

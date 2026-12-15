@@ -21,7 +21,7 @@ selector gets its exact inverse descriptors, and both modulus tables, the raw
 rows, and the memory below scratch remain available to the continuation. -/
 theorem shared_descriptor_normalize_execBounded {r W L H J jStar count slot span : ℕ}
     (banks : LeafPreparationBanks r)
-    {trunc : Statements.prop_truncation} {hStar : 1 ≤ jStar} {origin x : Data r}
+    {trunc : Legacy.Statements.prop_truncation} {hStar : 1 ≤ jStar} {origin x : Data r}
     (hp : LeafPreparedComponent (leafPreparationDecoderBank banks) (leafPreparationHeaderBank banks)
       H J jStar count slot span trunc hStar origin x)
     (hv : x.regs (leafPreparationValidityReg banks) = 1)

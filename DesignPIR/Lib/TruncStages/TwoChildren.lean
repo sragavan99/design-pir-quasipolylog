@@ -1,5 +1,7 @@
 import DesignPIR.Statements.Truncation
+import DesignPIR.Lib.Legacy.Statements.Truncation
 import DesignPIR.Statements.Tower
+import DesignPIR.Lib.Legacy.Statements.Tower
 
 /-! Interpolation of the two coefficient factors at a stage. -/
 
@@ -84,7 +86,7 @@ private noncomputable def coefficientPolynomial {j : ℕ}
     Polynomial (MvPolynomial Unit F2) :=
   ∑ m ∈ (lagrangeTower j).terms.filter (fun m => m.1 = a), ∏ u ∈ m.2, coordinatePolynomial (z u)
 
-private theorem coefficientPolynomial_natDegree_le (htower : Statements.lem_tower)
+private theorem coefficientPolynomial_natDegree_le (htower : Legacy.Statements.lem_tower)
     {j : ℕ} (a : Finset (Fin (lagrangeWidth j)))
     (z : EntryVector (StageField (j + 1)) (Fin (lagrangeWidth j))) :
     (coefficientPolynomial a z).natDegree ≤ 2 ^ j * (stageFieldDegree (j + 1) - 1) := by
@@ -119,7 +121,7 @@ private theorem applyCoefficientFunctional_C {K : Type} [Field K] [Algebra F2 K]
 open Classical in
 /-- Apply the interpolation identity with constant coefficients in the auxiliary variables. -/
 private theorem interpolate_coefficient
-    (htower : Statements.lem_tower) (hinterp : Statements.lem_interp_functional)
+    (htower : Legacy.Statements.lem_tower) (hinterp : Statements.lem_interp_functional)
     {j : ℕ} (nodes : Finset (StageField j))
     (hnodes : nodes.card = 1 + 2 ^ j * (stageFieldDegree (j + 1) - 1))
     (χ : StageField (j + 1) →ₗ[F2] F2) (a : Finset (Fin (lagrangeWidth j)))
@@ -196,7 +198,7 @@ private theorem childLabel_count_le {j : ℕ} {stage : StageExpansionData j}
       nlinarith
 
 private theorem child_expansion
-    (htower : Statements.lem_tower) (hinterp : Statements.lem_interp_functional)
+    (htower : Legacy.Statements.lem_tower) (hinterp : Statements.lem_interp_functional)
     {j : ℕ} {stage : StageExpansionData j} {labels : TwoChildrenLabels stage}
     {trace : TwoChildrenTrace labels} (hs : stage.Valid) (ht : trace.Valid)
     (ψ : StageField (j + 1) →ₗ[F2] F2) (data : TwoChildrenData labels)
@@ -269,7 +271,7 @@ private theorem child_expansion
   · simp only [hb, ite_false, sum_const_zero]
 
 theorem two_children_valid_of_matches
-    (htower : Statements.lem_tower) (hinterp : Statements.lem_interp_functional)
+    (htower : Legacy.Statements.lem_tower) (hinterp : Statements.lem_interp_functional)
     {j : ℕ} {stage : StageExpansionData j} {labels : TwoChildrenLabels stage}
     {trace : TwoChildrenTrace labels} (hs : stage.Valid) (ht : trace.Valid)
     (ψ : StageField (j + 1) →ₗ[F2] F2) (data : TwoChildrenData labels)
@@ -288,8 +290,8 @@ theorem two_children_valid_of_matches
   exact congrArg (evaluatePowerBasis (stageFieldBasis (j + 1)) _) he
 
 theorem two_children
-    (htower : Statements.lem_tower) (hinterp : Statements.lem_interp_functional) :
-    Statements.lem_two_children := by
+    (htower : Legacy.Statements.lem_tower) (hinterp : Statements.lem_interp_functional) :
+    Legacy.Statements.lem_two_children := by
   classical
   intro j _
   refine ⟨?_, fun _ hs _ _ ht ψ data hd => two_children_valid_of_matches htower hinterp hs ht ψ data hd⟩

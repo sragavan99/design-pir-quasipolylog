@@ -36,7 +36,7 @@ theorem nonroot_term_masks_execBounded {r W L j base : ℕ} {x : Data r}
     (emitter : Fin 7 → Fin r) (writer : Fin 56 → Fin r) (stride : Fin r)
     (hEmitter : emitter.Injective) (hWriter : writer.Injective)
     (hBanks : ∀ i k, writer i ≠ emitter k)
-    (tower : Statements.lem_tower) (answer : Finset (Fin (lagrangeWidth j)))
+    (tower : Legacy.Statements.lem_tower) (answer : Finset (Fin (lagrangeWidth j)))
     (hAnswer : x.regs (emitter 0) = finsetPositionMask answer)
     (hBase : x.regs (emitter 1) = base) (hStride : x.regs stride = 2 ^ j)
     (hStrideBank : ∀ k, emitter k ≠ stride) (hStrideCount : stride ≠ writer 26)

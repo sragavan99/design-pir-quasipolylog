@@ -1,3 +1,5 @@
+import DesignPIR.Proofs.lem_stage_level_data
+import DesignPIR.Proofs.thm_stages
 import DesignPIR.Sanity.WordRAM
 import DesignPIR.Statements.ServerTime
 
@@ -53,6 +55,108 @@ example : ¬ ServerFromDBWithin sliceProg 2 (dlScheme 4) 5 2 := fun h => by
   have := (sliceProg_bounds h).2
   omega
 
+private def commonIdentity : CommonPreprocessedPIRScheme 4 2 where
+  slen := 0
+  dlen := 4
+  qlen _ := 0
+  alen _ := 4
+  prep := id
+  query _ _ _ := 0
+  answer _ stored _ := stored
+  reconstruct i _ ans := ans 0 i
+
+private theorem sliceProg_step_ne_halt {W pc : ℕ} {d : Data 2} {o : Op Basis.standard 2}
+    (hp : sliceProg[pc]? = some (.op o)) (v : ℕ) : step W sliceProg ⟨pc, d⟩ ≠ .halt v := by
+  simp only [step, hp]
+  split <;> simp
+
+/-- `sliceProg` returns at address `2` a list no longer than its input. -/
+private theorem sliceProg_returnsBelow (W : ℕ) (input : List ℕ) :
+    ReturnsBelow W sliceProg input (input.length + 3) := by
+  have inv : ∀ t m, Runs W sliceProg (.init input) t m →
+      (t.pc ≤ 3 → t.data.mem = (Data.init input : Data 2).mem) ∧
+      (t.pc = 0 → t.data.regs 0 = 0) ∧
+      (1 ≤ t.pc → t.pc ≤ 3 → t.data.regs 0 ≤ input.length) ∧
+      (2 ≤ t.pc → t.pc ≤ 3 → t.data.regs 1 = 2) ∧
+      (t.pc = 4 → t.data.regs 1 = 2 ∧ t.data.mem 2 ≤ input.length) := by
+    intro t m h
+    induction h with
+    | refl => simp [State.init, Data.init]
+    | tail b c k _ h2 ih =>
+      rcases b with ⟨pc, d⟩
+      obtain ⟨ihm, ih0, ih1, ih2, -⟩ := ih
+      simp only [Next] at h2
+      rcases pc with _ | _ | _ | _ | _ | pc
+      · simp [step, sliceProg] at h2
+        subst h2
+        have hm := ihm (by simp)
+        have h0 := ih0 rfl
+        simp only at hm h0
+        simp [hm, h0, Data.init_mem_zero]
+      · by_cases hf : Fits W 2 <;> simp [step, sliceProg, Data.put, hf] at h2
+        subst h2
+        have hm := ihm (by simp)
+        have h0 := ih1 (by simp) (by simp)
+        simp only at hm h0
+        simp [hm, h0]
+      · by_cases hf : Fits W (d.regs 0 - d.regs 1) <;>
+          simp [step, sliceProg, Data.put, hf] at h2
+        subst h2
+        have hm := ihm (by simp)
+        have h0 := ih1 (by simp) (by simp)
+        have h1 := ih2 (by simp) (by simp)
+        simp only at hm h0 h1
+        simp [hm, h1]
+        omega
+      · simp [step, sliceProg] at h2
+        subst h2
+        have h0 := ih1 (by simp) (by simp)
+        have h1 := ih2 (by simp) (by simp)
+        simp only at h0 h1
+        simp [h1, h0]
+      · simp [step, sliceProg] at h2
+      · simp [step, sliceProg] at h2
+  intro t m v hr hh
+  obtain ⟨-, -, -, -, h4⟩ := inv t m hr
+  rcases t with ⟨pc, d⟩
+  rcases pc with _ | _ | _ | _ | _ | pc
+  · exact absurd hh (sliceProg_step_ne_halt rfl v)
+  · exact absurd hh (sliceProg_step_ne_halt rfl v)
+  · exact absurd hh (sliceProg_step_ne_halt rfl v)
+  · exact absurd hh (sliceProg_step_ne_halt rfl v)
+  · obtain ⟨h1, hm⟩ := h4 rfl
+    simp only at h1 hm
+    simp [step, sliceProg, h1] at hh
+    subst hh
+    simp only [length_outputList]
+    omega
+  · simp [step, sliceProg] at hh
+
+/-- An address-bounded direct server on a common-preprocessing scheme. -/
+example : ServerFromDBWithinAddressBound sliceProg commonIdentity 60 5 := by
+  intro b W hW
+  have hWidth : logWidth 2 4 ≤ W := by
+    change 6 ≤ W
+    by_contra! hSmall
+    have hPower := Nat.pow_le_pow_right (by decide : 0 < (2 : ℕ)) (show W ≤ 5 by omega)
+    omega
+  have hTime := ((dlScheme_serverFromDBWithin 4) b).1 W hWidth
+  refine ⟨hTime.1, hTime.2, fun a => ⟨fun t m hRun => ?_, fun t m v hr hh => ?_⟩⟩
+  · obtain ⟨hLoad, hStore⟩ := sliceProg_addressesBelow W
+      (serverDBInput commonIdentity.toPreprocessedPIRScheme b W a) t m hRun
+    exact ⟨fun d x h => (hLoad d x h).trans (by decide),
+      fun x v h => (hStore x v h).trans (by decide)⟩
+  · have hW6 : 6 ≤ W := hWidth
+    have hq : (0 + W - 1) / W < 1 := (Nat.div_lt_iff_lt_mul (by omega)).2 (by omega)
+    have hx : (4 + W - 1) / W < 2 := (Nat.div_lt_iff_lt_mul (by omega)).2 (by omega)
+    have hlen : (serverDBInput commonIdentity.toPreprocessedPIRScheme b W a).length ≤ 57 := by
+      simp only [serverDBInput, WordRAM.pack, List.length_append, List.length_ofFn,
+        List.length_cons, List.length_nil]
+      change 2 + (0 + W - 1) / W + (4 + W - 1) / W ≤ 57
+      omega
+    have := sliceProg_returnsBelow W _ t m v hr hh
+    omega
+
 
 /-! ## The stages and layouts of the server statements -/
 
@@ -85,144 +189,97 @@ example :
     r + 1 + (r + 2) * 2 ^ ((jStar + 1) * r) = 3 + 4 * 2 ^ 38 := by
   decide
 
-/-- At `t = 4` (`r = 3`) the tree statements admit any tree with five leaves and height at most
-three, for example a root split of `1 | 4` leaves. -/
+/-- The ordinary size and height bounds allow a split into one and four leaves.
+The timed convention splits five leaves into three and two. -/
 example :
-    let T : ServerTree := .node () .nil (.node () (.node () .nil .nil) (.node () .nil .nil))
-    T.numLeaves = 4 + 1 ∧ T.height ≤ Nat.clog 2 (4 + 1) := by
-  decide
+    let other : ServerTree := .node () .nil (.node () (.node () .nil .nil) (.node () .nil .nil))
+    other.numLeaves = 5 ∧ other.height ≤ Nat.clog 2 5 ∧ other ≠ timingBalancedTree 5 := by
+  dsimp only
+  refine ⟨by decide, by decide, ?_⟩
+  norm_num [timingBalancedTree]
 
-/-- The per-leaf stored length at depth `1` is the two-server layout size of
-`lem:depir-two-time` (catches an off-by-one between `ℓ` and `ℓ + 1`). -/
-example (J jStar : ℕ) :
-    (depirLevelBounds J jStar (0 + 1)).componentCount *
-        2 ^ (truncationBlocks (J - 0 * jStar) jStar *
-          summaryLength jStar (2 ^ (depirLevelBounds J jStar 0).alphabetLog)) =
-      tabulationPairBound J jStar 2 * 2 ^ (truncationBlocks J jStar * summaryLength jStar 2) := by
-  simp [depirLevelBounds]
+/-- A depth-one leaf has the padded two-server table length. -/
+example (J jStar : ℕ) : timingTreeLeafStorage J jStar 0 =
+    tabulationPairBound J jStar 2 * 2 ^ (truncationBlocks J jStar * summaryLength jStar 2) := by
+  simp [timingTreeLeafStorage, depirLevelBounds]
 
 open DesignPIR.Statements
 
-/-! ## The stored lengths are pinned
-
-In `lem:depir-two-time`, `lem:preprocess-time` and `lem:depir-no-prep-time` the stage and the
-stored-length equation fix the stored length of every witness at a given `n`, so the
-preprocessing allowance cannot be enlarged by padding the stored string. -/
-
-/-- The query and answer lengths of a scheme of `H_J`. -/
-private theorem lagrange_lengths {n J : ℕ} (P : PIRScheme n 2) (h : IsLagrangePIRScheme J P) :
-    ∀ b, P.qlen b = Fintype.card (TableCoordinate F2 (lagrangeQueryDictionary J)) ∧
-      P.alen b = Fintype.card (TableCoordinate F2 (lagrangeAnswerDictionary J)) := by
-  obtain ⟨_, _, qc, ac, _⟩ := h
-  intro b
-  exact ⟨by simpa using (Fintype.card_congr (qc b)).symm,
-    by simpa using (Fintype.card_congr (ac b)).symm⟩
-
-/-- Two witnesses with the same stage set have the same stored lengths. -/
-theorem twoServer_dlen_pinned {n jStar jStar' : ℕ} {S : Set ℕ} (hj : IsLeast S jStar)
-    (hj' : IsLeast S jStar') (P Q : PreprocessedPIRScheme n 2)
-    (hP : IsLagrangePIRScheme (firstTreeStage n) P.toPIRScheme)
-    (hQ : IsLagrangePIRScheme (firstTreeStage n) Q.toPIRScheme)
-    (hPd : ∀ b : Fin 2, P.dlen b = if firstTreeStage n ≤ jStar then 2 ^ P.qlen b * P.alen b else
-      tabulationPairBound (firstTreeStage n) jStar 2 *
-        2 ^ (truncationBlocks (firstTreeStage n) jStar * summaryLength jStar 2))
-    (hQd : ∀ b : Fin 2, Q.dlen b = if firstTreeStage n ≤ jStar' then 2 ^ Q.qlen b * Q.alen b else
-      tabulationPairBound (firstTreeStage n) jStar' 2 *
-        2 ^ (truncationBlocks (firstTreeStage n) jStar' * summaryLength jStar' 2)) :
-    P.dlen = Q.dlen := by
-  have hjj : jStar = jStar' := hj.unique hj'
-  subst hjj
-  funext b
-  have hq : P.qlen b = Q.qlen b := by
-    have h1 := (lagrange_lengths _ hP b).1
-    have h2 := (lagrange_lengths _ hQ b).1
-    simp only [PreprocessedPIRScheme.toPIRScheme] at h1 h2
-    rw [h1, h2]
-  have ha : P.alen b = Q.alen b := by
-    have h1 := (lagrange_lengths _ hP b).2
-    have h2 := (lagrange_lengths _ hQ b).2
-    simp only [PreprocessedPIRScheme.toPIRScheme] at h1 h2
-    rw [h1, h2]
-  rw [hPd b, hQd b, hq, ha]
-
-/-- Pad every stored string of a scheme with `m` zeros; answers ignore the padding. -/
-private def pad {n s : ℕ} (P : PreprocessedPIRScheme n s) (m : ℕ) : PreprocessedPIRScheme n s where
-  slen := P.slen
-  dlen b := P.dlen b + m
-  qlen := P.qlen
-  alen := P.alen
-  prep b x := Fin.append (P.prep b x) (fun _ => 0)
-  query := P.query
-  answer b st q := P.answer b (fun i => st (Fin.castAdd m i)) q
-  reconstruct := P.reconstruct
-
-private theorem pad_toPIRScheme {n s : ℕ} (P : PreprocessedPIRScheme n s) (m : ℕ) :
-    (pad P m).toPIRScheme = P.toPIRScheme := by
-  simp only [PreprocessedPIRScheme.toPIRScheme, pad, Fin.append_left]
-  rfl
-
-/-- Padding a two-server witness with zeros keeps `IsLagrangePIRScheme` (it preserves the composed
-PIR scheme) but breaks the stored-length equation, whatever `m > 0`. -/
-theorem pad_breaks_twoServer_length {n jStar m : ℕ} (hm : 0 < m) (P : PreprocessedPIRScheme n 2)
-    (hPd : ∀ b : Fin 2, P.dlen b = if firstTreeStage n ≤ jStar then 2 ^ P.qlen b * P.alen b else
-      tabulationPairBound (firstTreeStage n) jStar 2 *
-        2 ^ (truncationBlocks (firstTreeStage n) jStar * summaryLength jStar 2)) :
-    IsLagrangePIRScheme (firstTreeStage n) (pad P m).toPIRScheme ↔
-        IsLagrangePIRScheme (firstTreeStage n) P.toPIRScheme ∧
-      ¬ ∀ b : Fin 2, (pad P m).dlen b =
-        if firstTreeStage n ≤ jStar then 2 ^ (pad P m).qlen b * (pad P m).alen b else
-          tabulationPairBound (firstTreeStage n) jStar 2 *
-            2 ^ (truncationBlocks (firstTreeStage n) jStar * summaryLength jStar 2) := by
-  rw [pad_toPIRScheme]
-  refine ⟨fun h => ⟨h, fun h' => ?_⟩, fun h => h.1⟩
-  have e1 := h' 0
-  have e2 := hPd 0
-  simp only [pad] at e1
-  omega
-
-
-
-/-! ## Each server's preprocessing allowance is its own
-
-The `t`-server statements bound each server's preprocessing by `Kprep · |DB'_b| · log₂ n` for its
-own stored string, not by the total over all leaves. These projections would fail to typecheck if
-a statement reverted to the total. -/
-
-/-- The per-leaf preprocessing allowance of `lem:depir-t-time`. -/
+/-- In the tree range of the running-time result, one preprocessing run prepares the
+sum of the leaves' table lengths. -/
 example : lem_depir_t_time → ∀ t : ℕ, 2 ≤ t → ∀ ε : ℝ, 0 < ε →
-    ∃ (Kprep : ℝ) (rP : ℕ) (pP : Program Basis.standard rP) (k n₀ : ℕ), ∀ n ≥ n₀,
-      ∃ P : PreprocessedPIRScheme n (t + 1), ∀ b : Fin (t + 1),
-        RunsWithin pP k n (prepInput P b) (fun W x => pack W (P.prep b x))
-          ⌊Kprep * (P.dlen b : ℝ) * Real.logb 2 n⌋₊ := by
+    ∃ (Kprep Kaddr : ℝ) (rP : ℕ) (pP : Program Basis.standard rP) (n₀ : ℕ), 2 ≤ n₀ ∧
+      ∀ n ≥ n₀, ∃ (P : CommonPreprocessedPIRScheme n (t + 1)) (L : LeafTableLayout n (t + 1)),
+        P.FollowsCanonicalTree L ε ∧
+        PrepWithinAddressBound pP P (storedAddressBound n L.storageLength Kaddr)
+          ⌊Kprep * (L.storageLength : ℝ) * Real.logb 2 n⌋₊ := by
   rintro ⟨_, hK⟩ t ht ε hε
-  obtain ⟨_, _, _, _, Kprep, _, rP, _, _, pP, _, k, n₀, -, -, -, -, -, hn⟩ := hK t ht ε hε
-  exact ⟨Kprep, rP, pP, k, n₀, fun n hn' => by
-    obtain ⟨-, -, -, P, -, -, -, hprep, -⟩ := hn n hn'
-    exact ⟨P, hprep⟩⟩
+  obtain ⟨_, _, _, Kprep, Kaddr, _, rP, _, n₀, _, pP, _, _, _, hN, hn⟩ := hK t ht ε hε
+  refine ⟨Kprep, Kaddr, rP, pP, n₀, hN, fun n hn' => ?_⟩
+  obtain ⟨hRange, hAt⟩ := hn n (hN.trans hn')
+  obtain ⟨P, L, hStored, _, _, hCanonical, hprep, _⟩ := hAt (hRange hn')
+  exact ⟨P, L, hCanonical, by simpa only [hStored] using hprep⟩
 
-/-- The per-leaf preprocessing allowance of the `t`-server clause of `lem:preprocess-time`. -/
+/-- The stage designs supply an admissible family for every tolerance. -/
+private theorem timingFallbackFamily_exists (t : ℕ) (ht : 2 ≤ t) :
+    ∃ fallback : TimingFallbackFamily t, ∀ ε : ℝ, fallback.Admissible ε := by
+  have hStage (j : ℕ) : ∃ G, IsStageDesign j G := (DesignPIR.thm_stages j).1
+  let G (j : ℕ) := Classical.choose (hStage j)
+  have hG (j : ℕ) : IsStageDesign j (G j) := Classical.choose_spec (hStage j)
+  let fallback : TimingFallbackFamily t := fun n ℓ => G (firstTreeStage n + 10 * ℓ.val)
+  refine ⟨fallback, fun _ _ _ n hn _ => ⟨fun ℓ => hG _, ?_⟩⟩
+  exact (DesignPIR.lem_stage_level_data n t hn (by omega) (fallback n) (fun ℓ => hG _)).1
+
+/-- The preprocessing and direct-server statements can use the same supplied family
+at every length in their many-server clauses. -/
+example (hPrep : lem_preprocess_time) (hDirect : lem_depir_no_prep_t_time)
+    (t : ℕ) (ht : 2 ≤ t) (ε : ℝ) (hε : 0 < ε)
+    (fallback : TimingFallbackFamily t) (hFallback : fallback.Admissible ε) :
+    ∀ n ≥ 2, ∃ (Pprep Pdirect : CommonPreprocessedPIRScheme n (t + 1))
+      (Lprep Ldirect : LeafTableLayout n (t + 1)),
+      Pprep.FollowsTimedDepirTree Lprep ε (fallback n) ∧
+      Pdirect.FollowsTimedDepirTree Ldirect ε (fallback n) := by
+  obtain ⟨_, _, hPrep⟩ := hPrep
+  obtain ⟨_, _, hDirect⟩ := hDirect
+  obtain ⟨_, _, _, _, _, _, _, _, _, _, _, _, hPrepFamily⟩ := hPrep t ht ε hε
+  obtain ⟨_, _, _, _, _, _, _, _, _, _, _, _, _, _, hDirectFamily⟩ := hDirect t ht ε hε
+  obtain ⟨_, _, _, _, hPrepAt⟩ := hPrepFamily fallback hFallback
+  obtain ⟨_, _, _, _, _, _, hDirectAt⟩ := hDirectFamily fallback hFallback
+  intro n hn
+  obtain ⟨Pprep, Lprep, hPrepFollows, _⟩ := hPrepAt n hn
+  obtain ⟨Pdirect, Ldirect, hDirectFollows, _⟩ := hDirectAt n hn
+  exact ⟨Pprep, Pdirect, Lprep, Ldirect, hPrepFollows, hDirectFollows⟩
+
+/-- The many-server preprocessing statement also supplies a single computation
+on the complete common layout at the small lengths. -/
 example : lem_preprocess_time → ∀ t : ℕ, 2 ≤ t → ∀ ε : ℝ, 0 < ε →
-    ∃ (Kprep : ℝ) (rP : ℕ) (pP : Program Basis.standard rP) (k n₀ : ℕ), ∀ n ≥ n₀,
-      ∃ P : PreprocessedPIRScheme n (t + 1), ∀ b : Fin (t + 1),
-        RunsWithin pP k n (prepInput P b) (fun W x => pack W (P.prep b x))
-          ⌊Kprep * (P.dlen b : ℝ) * Real.logb 2 n⌋₊ := by
-  rintro ⟨-, _, hK⟩ t ht ε hε
-  obtain ⟨_, _, _, _, _, _, _, Kprep, rP, _, pP, _, k, n₀, -, -, -, -, -, hn⟩ := hK t ht ε hε
-  exact ⟨Kprep, rP, pP, k, n₀, fun n hn' => by
-    obtain ⟨P, -, -, -, hprep, -⟩ := hn n hn'
-    exact ⟨P, hprep⟩⟩
+    ∃ (Kprep Kaddr : ℝ) (rP : ℕ) (pP : Program Basis.standard rP), ∀ n ≥ 2,
+      ∃ (P : CommonPreprocessedPIRScheme n (t + 1)),
+        PrepWithinAddressBound pP P (storedAddressBound n P.dlen Kaddr)
+          ⌊Kprep * (P.dlen : ℝ) * Real.logb 2 n⌋₊ := by
+  rintro ⟨_, _, hK⟩ t ht ε hε
+  obtain ⟨fallback, hFallback⟩ := timingFallbackFamily_exists t ht
+  obtain ⟨_, _, _, _, Kprep, Kaddr, _, _, _, _, _, _, hFamily⟩ := hK t ht ε hε
+  obtain ⟨rP, _, pP, _, hAt⟩ := hFamily fallback (hFallback ε)
+  refine ⟨Kprep, Kaddr, rP, pP, fun n hn => ?_⟩
+  obtain ⟨P, _, _, _, _, _, hprep, _⟩ := hAt n hn
+  exact ⟨P, hprep⟩
 
-/-- The per-leaf preprocessing allowance of `lem:depir-no-prep-t-time`. -/
-example : lem_depir_no_prep_t_time → ∀ t : ℕ, 2 ≤ t → ∀ ε : ℝ, 0 < ε →
-    ∃ (Kprep : ℝ) (rP : ℕ) (pP : Program Basis.standard rP) (k n₀ : ℕ), ∀ n ≥ n₀,
-      ∃ P : PreprocessedPIRScheme n (t + 1), ∀ b : Fin (t + 1),
-        RunsWithin pP k n (prepInput P b) (fun W x => pack W (P.prep b x))
-          ⌊Kprep * (P.dlen b : ℝ) * Real.logb 2 n⌋₊ := by
-  rintro ⟨_, hK⟩ t ht ε hε
-  obtain ⟨_, _, _, _, _, _, Kprep, _, _, _, _, rP, _, _, pP, _, k, n₀, -, -, -, -, -, hn⟩ :=
-    hK t ht ε hε
-  exact ⟨Kprep, rP, pP, k, n₀, fun n hn' => by
-    obtain ⟨P, -, -, -, -, hprep, -⟩ := hn n hn'
-    exact ⟨P, hprep⟩⟩
+/-- The no-preprocessing time result keeps the two-server specialization and the
+linear address allowance on the direct input in the many-server branch. -/
+example : lem_depir_no_prep_t_time →
+    lem_depir_no_prep_time ∧ ∀ t : ℕ, 2 ≤ t → ∀ ε : ℝ, 0 < ε →
+      ∃ (Ktime Kaddr : ℝ) (rS : ℕ) (pS : Program Basis.standard rS), ∀ n ≥ 2,
+        ∃ P : CommonPreprocessedPIRScheme n (t + 1),
+          ServerFromDBWithinAddressBound pS P ⌊Kaddr * (n : ℝ)⌋₊
+            ⌊Ktime * (n : ℝ) ^ (1 + ε)⌋₊ := by
+  rintro ⟨hTwo, _, hK⟩
+  refine ⟨hTwo, fun t ht ε hε => ?_⟩
+  obtain ⟨fallback, hFallback⟩ := timingFallbackFamily_exists t ht
+  obtain ⟨_, _, _, _, Ktime, Kaddr, _, _, _, _, _, _, _, _, hFamily⟩ := hK t ht ε hε
+  obtain ⟨rS, _, _, pS, _, _, hAt⟩ := hFamily fallback (hFallback ε)
+  refine ⟨Ktime, Kaddr, rS, pS, fun n hn => ?_⟩
+  obtain ⟨P, _, _, _, _, _, hServer, _, _⟩ := hAt n hn
+  exact ⟨P, hServer⟩
 
 end DesignPIR.Sanity

@@ -1,6 +1,9 @@
 import DesignPIR.Statements.Truncation
+import DesignPIR.Lib.Legacy.Statements.Truncation
 import DesignPIR.Statements.Tower
+import DesignPIR.Lib.Legacy.Statements.Tower
 import DesignPIR.Statements.Designs
+import DesignPIR.Lib.Legacy.Statements.Designs
 import DesignPIR.Lib.CycleLift.Blocks
 
 /-! Evaluating a cycle-lift coefficient over the new stage field. -/
@@ -129,7 +132,7 @@ private theorem cycleLift_sum_monomials (hcube : Statements.lem_boolean_cube) (j
     ← singleton_union, prod_union_f2, prod_singleton, Function.comp_apply]
   ac_rfl
 
-private theorem child_entries_disjoint (htower : Statements.lem_tower) {j : ℕ}
+private theorem child_entries_disjoint (htower : Legacy.Statements.lem_tower) {j : ℕ}
     (p : Fin (lagrangeWidth (j + 1))) {m n : Finset (Fin (lagrangeWidth j)) × Finset (Finset (Fin (lagrangeWidth j)))}
     (hm : m ∈ (lagrangeTower j).terms) :
     Disjoint (m.2.image (Finset.image (lagrangeChildMap j p false)))
@@ -145,7 +148,7 @@ private theorem child_entries_disjoint (htower : Statements.lem_tower) {j : ℕ}
   exact disjoint_left.mp (lagrangeChildMap_disjoint j p) hrL hrR
 
 private theorem evalAnswerCoefficient_cycleLift_terms
-    (htower : Statements.lem_tower) (hcube : Statements.lem_boolean_cube) (j : ℕ)
+    (htower : Legacy.Statements.lem_tower) (hcube : Statements.lem_boolean_cube) (j : ℕ)
     (b : Finset (Fin (lagrangeWidth (j + 1)))) (y : StageEntries (j + 1)) :
     (lagrangeStagePolynomial (j + 1) 0).evalAnswerCoefficient b y =
       ∑ p : Fin (lagrangeWidth (j + 1)),
@@ -169,7 +172,7 @@ private theorem evalAnswerCoefficient_cycleLift_terms
     prod_image (fun _ _ _ _ h => image_injective (hφ true) h)]
 
 private theorem sum_tower_terms_by_answer {V : Type} [AddCommMonoid V]
-    (htower : Statements.lem_tower) (j : ℕ)
+    (htower : Legacy.Statements.lem_tower) (j : ℕ)
     (f : Finset (Fin (lagrangeWidth j)) × Finset (Finset (Fin (lagrangeWidth j))) → V) :
     ∑ m ∈ (lagrangeTower j).terms, f m =
       ∑ a : ↥(cappedDictionary (X := Fin (lagrangeWidth j)) j),
@@ -185,7 +188,7 @@ private theorem sum_tower_terms_by_answer {V : Type} [AddCommMonoid V]
 /-- A coefficient of the lifted tower is the sum over pivots and capped child answer sets
 whose images together with the pivot give the target answer set. -/
 theorem evalAnswerCoefficient_cycleLift
-    (htower : Statements.lem_tower) (hcube : Statements.lem_boolean_cube) (j : ℕ)
+    (htower : Legacy.Statements.lem_tower) (hcube : Statements.lem_boolean_cube) (j : ℕ)
     (b : Finset (Fin (lagrangeWidth (j + 1)))) (y : StageEntries (j + 1)) :
     (lagrangeStagePolynomial (j + 1) 0).evalAnswerCoefficient b y =
       ∑ p : Fin (lagrangeWidth (j + 1)),

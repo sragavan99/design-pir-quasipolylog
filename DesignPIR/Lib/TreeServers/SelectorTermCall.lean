@@ -42,7 +42,7 @@ def selectorTermFromMaskRowsCode {r : ℕ} (bank : Fin 56 → Fin r)
 writer's ordinal. Only the new term-local source register is changed before the call. -/
 theorem selector_term_from_mask_rows_callback {r W L j C src workspace span cost maskBase : ℕ}
     (bank : Fin 56 → Fin r) (masks stride source : Fin r)
-    (tower : Statements.lem_tower) (answer : Finset (Fin (lagrangeWidth j)))
+    (tower : Legacy.Statements.lem_tower) (answer : Finset (Fin (lagrangeWidth j)))
     (term : Code Basis.standard r) (origin : Data r)
     (rows : Fin (terminalMatchingTermCount j answer) → Fin C → StageField j)
     (ready : Data r → Prop)

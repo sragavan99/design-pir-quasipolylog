@@ -105,7 +105,7 @@ theorem canonical_path_letter_coord {n J jStar level j : ℕ} {cfg : Configurati
 
 /-- The path encoding and the leaf encoding choose the same ordered summary layout. -/
 theorem canonical_path_summary_layout {n J jStar level j : ℕ} {u : TaskAt n J jStar level j}
-    (tower : Statements.lem_tower) (trunc : Statements.prop_truncation) (hj : 1 ≤ jStar)
+    (tower : Legacy.Statements.lem_tower) (trunc : Legacy.Statements.prop_truncation) (hj : 1 ≤ jStar)
     (hu : CanonicalTaskAncestry (configuration tower trunc hj) u) :
     (configuration tower trunc hj).summaryLayout (pathLetterCoord u.path) =
       (configuration tower trunc hj).summaryLayout u.letterCoord := by
@@ -114,7 +114,7 @@ theorem canonical_path_summary_layout {n J jStar level j : ℕ} {u : TaskAt n J 
   exact Equiv.ext fun a => Fin.ext (canonical_path_letter_code hu a)
 
 private theorem directProbe_relabel_width {A B : Type} [Fintype A] [Fintype B] {j m k : ℕ}
-    (tower : Statements.lem_tower) (trunc : Statements.prop_truncation) (hj : 1 ≤ j)
+    (tower : Legacy.Statements.lem_tower) (trunc : Legacy.Statements.prop_truncation) (hj : 1 ≤ j)
     (depth : ℕ) (a : A ≃ Fin (2 ^ m)) (b : B ≃ Fin (2 ^ k)) (hk : m = k) :
     directDatabaseProbeCode depth ((configuration tower trunc hj).summaryLayout a) a =
       directDatabaseProbeCode depth ((configuration tower trunc hj).summaryLayout b) b := by
@@ -123,16 +123,16 @@ private theorem directProbe_relabel_width {A B : Type} [Fintype A] [Fintype B] {
 
 /-- The direct probe code can be fixed from the cutoff and a leaf depth before any
 database, query, or decoded component is available. -/
-noncomputable def canonicalDirectDatabaseProbeCode {jStar : ℕ} (tower : Statements.lem_tower)
-    (trunc : Statements.prop_truncation) (hj : 1 ≤ jStar) (level : ℕ) :
+noncomputable def canonicalDirectDatabaseProbeCode {jStar : ℕ} (tower : Legacy.Statements.lem_tower)
+    (trunc : Legacy.Statements.prop_truncation) (hj : 1 ≤ jStar) (level : ℕ) :
     Cslib.WordRAM.Code Cslib.WordRAM.Basis.standard 68 :=
   let letter := Equiv.refl (Fin (2 ^ alphabetBits jStar level))
   directDatabaseProbeCode level ((configuration tower trunc hj).summaryLayout letter) letter
 
 /-- The fixed program is the exact scanner at any used component of a canonical leaf. -/
 theorem canonical_direct_database_probe_code_eq {n J jStar level j : ℕ}
-    {u : TaskAt n J jStar level j} (tower : Statements.lem_tower)
-    (trunc : Statements.prop_truncation) (hj : 1 ≤ jStar)
+    {u : TaskAt n J jStar level j} (tower : Legacy.Statements.lem_tower)
+    (trunc : Legacy.Statements.prop_truncation) (hj : 1 ≤ jStar)
     (hu : CanonicalTaskAncestry (configuration tower trunc hj) u) (κ : u.I) (bases : ℕ → ℕ) :
     directDatabaseProbeCode (canonicalForwardSteps u.path κ bases).length
       ((configuration tower trunc hj).summaryLayout u.letterCoord) (pathLetterCoord u.path) =

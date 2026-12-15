@@ -1,5 +1,6 @@
 import DesignPIR.Statements.MainMore
 import DesignPIR.Statements.Designs
+import DesignPIR.Lib.Legacy.Statements.Designs
 import DesignPIR.Lib.Barrier.Rows
 
 /-! Extracting the highest answer coefficient after substituting a row. -/

@@ -1,6 +1,7 @@
 import DesignPIR.Lib.DepirTwo.Intro
 import DesignPIR.Lib.DepirT.Stage
 import DesignPIR.Statements.DepirTime
+import DesignPIR.Lib.Legacy.Statements.DepirTime
 
 /-! # Word-RAM bounds for the two-server assembly -/
 

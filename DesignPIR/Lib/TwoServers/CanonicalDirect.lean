@@ -12,7 +12,7 @@ open Cslib.WordRAM DesignPIR.WordRAM Filter
 
 /-- The direct callback computes one pair's fiber sum from the original database, and
 all its accesses fit a linear address frontier that also contains the packed output. -/
-def CanonicalDirectEmitter (truncation : Statements.prop_truncation) (jStar : ℕ) (hjStar : 1 ≤ jStar)
+def CanonicalDirectEmitter (truncation : Legacy.Statements.prop_truncation) (jStar : ℕ) (hjStar : 1 ≤ jStar)
     (emit : Code Basis.standard 64) (cost : ℕ → ℕ) (k n₀ frontier : ℕ) : Prop :=
   ∀ n ≥ n₀, ∀ hJ : jStar < firstTreeStage n, ∀ W, logWidth k n ≤ W →
     (serverOutputHeader true W n jStar + 1 +
@@ -26,7 +26,7 @@ def CanonicalDirectEmitter (truncation : Statements.prop_truncation) (jStar : �
 set_option maxHeartbeats 1000000 in
 /-- Any direct callback with the canonical pair sum and a linear address frontier suffices
 for the direct role of the same padded two-server scheme. -/
-theorem canonicalDirectWithin_of_emitter (truncation : Statements.prop_truncation)
+theorem canonicalDirectWithin_of_emitter (truncation : Legacy.Statements.prop_truncation)
     {jStar : ℕ} (hjStar : 1 ≤ jStar) {ε : ℝ} (hε : 0 < ε)
     (hcut : (truncationConstant jStar : ℝ) + 2 * jStar + 3 ≤ ε * 2 ^ jStar)
     {emit : Code Basis.standard 64} {cost : ℕ → ℕ} {k n₀ frontier m : ℕ} {C : ℝ}

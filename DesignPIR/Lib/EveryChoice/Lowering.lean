@@ -1,4 +1,5 @@
 import DesignPIR.Statements.Truncation
+import DesignPIR.Lib.Legacy.Statements.Truncation
 
 /-! The second part of `lem:lowering-interp` follows from its first part: `FollowsFormula` fixes
 every weight and map that `Valid` reads. -/
@@ -7,7 +8,7 @@ namespace DesignPIR.Lib.EveryChoice
 
 open DesignPIR DesignPIR.Statements Finset
 
-/-- The second conjunct of `lem_lowering_interp` follows from the first: `FollowsFormula`
+/-- The second conjunct of `Legacy.Statements.lem_lowering_interp` follows from the first: `FollowsFormula`
 fixes the weights and maps at every index that `Valid` reads. -/
 theorem lowering_part2_of_part1 (j ℓ : ℕ) (h2 : 2 ≤ j) (h1 : j + 1 ≤ ℓ)
     (part1 : ∀ nodes : Finset (StageField j), nodes.card = 1 + (2 ^ j + 1) * (ℓ - 1) →
@@ -46,7 +47,7 @@ theorem lowering_part2_of_part1 (j ℓ : ℕ) (h2 : 2 ≤ j) (h1 : j + 1 ≤ ℓ
 
 /-- Hence the whole statement is equivalent to its first conjunct. -/
 theorem lem_lowering_interp_iff_part1 :
-    lem_lowering_interp ↔
+    Legacy.Statements.lem_lowering_interp ↔
     ∀ (j ℓ : ℕ), 2 ≤ j → j + 1 ≤ ℓ → ℓ ≤ 2 * j - 1 →
       ∀ nodes : Finset (StageField j), nodes.card = 1 + (2 ^ j + 1) * (ℓ - 1) →
         ∃ data : LoweringInterpolationData j,

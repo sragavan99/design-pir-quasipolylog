@@ -428,7 +428,7 @@ structure CanonicalSelectorLeafBounds (mode : ServerSetupMode) (n t jStar W : �
 
 /-- One cutoff and one width multiplier suffice for all finite leaf depths and
 both packed input modes. The selector costs also fit inside the machine word. -/
-theorem canonical_selector_leaf_bounds (htree : Statements.lem_depir_tree) (hcounts : Statements.lem_depir_counts)
+theorem canonical_selector_leaf_bounds (htree : Legacy.Statements.lem_depir_tree) (hcounts : Statements.lem_depir_counts)
     {t jStar : ℕ} (cfg : Configuration jStar) (ht : 2 ≤ t) :
     ∃ n₀ : ℕ, ∀ n ≥ n₀, 4 ≤ n ∧ t ≤ n ∧ 2 ^ jStar + 2 ≤ n ∧
       Nat.clog 2 (t + 1) * jStar < firstTreeStage n ∧

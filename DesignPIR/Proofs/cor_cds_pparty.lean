@@ -1,4 +1,4 @@
-import DesignPIR.Proofs.thm_cds_split
+import DesignPIR.Lib.Legacy.Proofs.thm_cds_split
 import DesignPIR.Proofs.thm_main_design
 import DesignPIR.Lib.Main.CommunicationBound
 import DesignPIR.Lib.PrivateProduct.Reductions
@@ -63,7 +63,7 @@ theorem cor_cds_pparty : Statements.cor_cds_pparty := by
       · simp only [hzero, Nat.cast_zero]
         positivity
       · exact (Real.logb_le_iff_le_rpow hb (by exact_mod_cast Nat.pos_of_ne_zero hzero)).mp hsize'
-    obtain ⟨G, _, _, _, hCompile⟩ := thm_cds_split p hp
+    obtain ⟨G, _, _, _, hCompile⟩ := Legacy.thm_cds_split p hp
     have hpad : ∀ part' : Fin w → Fin p, ∃ P : SplitIndexCDS F2 (hℓ.trans hw') hp part',
         P.Correct (splitIndexPredicate (hℓ.trans hw') hp part') ∧
         P.Private (splitIndexPredicate (hℓ.trans hw') hp part') ∧ P.comm ≤ 7 * p ^ 3 * D := by

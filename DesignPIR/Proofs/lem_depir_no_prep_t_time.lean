@@ -1,33 +1,37 @@
-import DesignPIR.Proofs.lem_depir_t_time
-import DesignPIR.Proofs.lem_depir_counts
+import DesignPIR.Lib.RTreeTime.DirectOccupiedNative
+import DesignPIR.Lib.RTreeTime.DenseFallback
+import DesignPIR.Lib.RTreeTime.DirectWidePreparation
+import DesignPIR.Lib.RTreeTime.FamilyAssembly
+import DesignPIR.Lib.RTreeTime.FiniteLengths
+import DesignPIR.Lib.RTreeTime.FiniteTreePrograms
+import DesignPIR.Proofs.lem_client_time_2
+import DesignPIR.Proofs.lem_depir_no_prep_time
 import DesignPIR.Proofs.lem_tree_arrays
 
 namespace DesignPIR
 
-open Lib.TreeBuild Lib.TreeServers
+open Lib.RTreeTime Lib.TreeBuild
 
-/-- Compute each direct probe and its decoding weight from the packed query and
-database, with a linear bound on the touched addresses. -/
-theorem tree_direct_callbacks (harrays : Statements.lem_tree_arrays)
-    {t : ℕ} (ht : 2 ≤ t) {ε : ℝ} (hε : 0 < ε) :
-    DirectCallbacksFor ε (configuration lem_tower prop_truncation (leastStage_pos t ε hε)) ht := by
-  let hj := leastStage_pos t ε hε
-  exact direct_callbacks_of_leaf_preparation ht hε lem_tower prop_truncation hj lem_depir_tree lem_depir_counts harrays
-    (direct_leaf_preparation_for_of_occupied lem_tower prop_truncation hj ht lem_depir_tree lem_depir_counts
-      (canonicalLeafOccupiedCode ht (leastStage t ε hε))
-      (canonical_leaf_occupied_for lem_tower prop_truncation hj ht lem_depir_counts))
+theorem tree_direct_scalar_programs {t : ℕ} (ht : 2 ≤ t) {ε : ℝ} (hε : 0 < ε) :
+    DirectScalarsFor ht (leastStage_pos t ε hε) :=
+  direct_scalars_of_wide_programs lem_depir_counts lem_tree_arrays ht hε
+    (direct_wide_programs_of_occupied lem_depir_counts ht hε (direct_occupied_programs_native lem_depir_counts ht hε))
 
-/-- The verified packed fold and leaf dispatcher give the direct server program. -/
-theorem tree_direct_for (harrays : Statements.lem_tree_arrays)
-    {t : ℕ} (ht : 2 ≤ t) {ε : ℝ} (hε : 0 < ε) :
-    DirectFor ε (configuration lem_tower prop_truncation (leastStage_pos t ε hε)) ht :=
-  direct_for_of_callbacks _ ht (tree_direct_callbacks harrays ht hε)
+theorem tree_direct_programs_gap {t : ℕ} (ht : 2 ≤ t) {ε : ℝ} (hε : 0 < ε) :
+    TreeDirectPrograms ht hε :=
+  tree_direct_programs_of_scalars lem_depir_counts ht hε (tree_direct_scalar_programs ht hε)
 
-theorem lem_depir_no_prep_t_time : Statements.lem_depir_no_prep_t_time := by
-  obtain ⟨Klengths, hlengths⟩ := tree_lengths_for
-  exact lem_depir_no_prep_t_time_of_programs lem_depir_tree lem_depir_counts Klengths
-    (configuration lem_tower prop_truncation) tree_prep_for
-    (fun ht hj => hlengths ht (configuration lem_tower prop_truncation hj))
-    (tree_direct_for lem_tree_arrays)
+theorem timed_tree_prep_and_lengths :
+    ∃ Klengths : ℝ, ∀ {t : ℕ} (ht : 2 ≤ t) {ε : ℝ} (hε : 0 < ε),
+      TimedTreePrepPrograms denseTreeConstructor Klengths ht hε := by
+  obtain ⟨Klengths, hLengths⟩ := timed_tree_lengths_for lem_depir_counts denseTreeConstructor
+  exact ⟨Klengths, fun {t} ht {ε} hε =>
+    timed_prep_programs_of_parts (timed_tree_prep_from_active denseTreeConstructor tree_prep_programs ht hε)
+      (hLengths ht hε)⟩
+
+theorem lem_depir_no_prep_t_time : Statements.lem_depir_no_prep_t_time :=
+  direct_time_of_programs lem_depir_no_prep_time lem_joint_mask lem_depir_counts tree_time_canonical
+    denseTreeConstructor timed_tree_prep_and_lengths
+    (fun {_t} ht {_ε} hε => timed_tree_direct_from_active denseTreeConstructor ht hε (tree_direct_programs_gap ht hε))
 
 end DesignPIR

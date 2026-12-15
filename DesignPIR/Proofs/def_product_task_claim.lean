@@ -1,4 +1,5 @@
 import DesignPIR.Statements.Tasks
+import DesignPIR.Lib.Legacy.Statements.Tasks
 import DesignPIR.Lib.Tasks.Shift
 
 namespace DesignPIR

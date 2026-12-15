@@ -16,7 +16,7 @@ open Classical in
 factor calls and persistent frame expected by the selector table product. -/
 theorem canonical_task_selector_factor
     {n J jStar d W L count H stride parentCost : ℕ}
-    (tower : Statements.lem_tower) (trunc : Statements.prop_truncation) (hStar : 1 ≤ jStar)
+    (tower : Legacy.Statements.lem_tower) (trunc : Legacy.Statements.prop_truncation) (hStar : 1 ≤ jStar)
     (u : TaskAt n J jStar d (J - d * jStar)) (hj : jStar < J - d * jStar)
     (hu : CanonicalTaskAncestry (configuration tower trunc hStar) u)
     (κ : u.I) (p : TabulationPair u.Alphabet ((configuration tower trunc hStar).stage _ hj).labels)

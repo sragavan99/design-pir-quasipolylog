@@ -157,7 +157,7 @@ private theorem count_step (k base depth n m : ℕ)
       congr 1
       ring
 
-theorem labelTree_card_le (children : Statements.lem_two_children) {jStar : ℕ} (hs : 1 ≤ jStar) :
+theorem labelTree_card_le (children : Legacy.Statements.lem_two_children) {jStar : ℕ} (hs : 1 ≤ jStar) :
     ∀ (d : ℕ) (stages : TruncationStages jStar d), TruncationStages.Valid d stages →
       Fintype.card (LabelTree d stages) * 2 ^ truncationConstant (jStar + d) ≤
         2 ^ (truncationConstant jStar * 2 ^ d) := by

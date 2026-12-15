@@ -1,5 +1,5 @@
 import DesignPIR.Proofs.thm_t_private
-import DesignPIR.Proofs.lem_cyclic_compile
+import DesignPIR.Lib.Legacy.Proofs.lem_cyclic_compile
 import DesignPIR.Proofs.lem_smooth_code_compile
 
 namespace DesignPIR
@@ -18,7 +18,7 @@ theorem cor_3ldc : Statements.cor_3ldc := by
   have hcomm : (P.comm : ℝ) ≤ (2 : ℝ) ^ (K * loglog n ^ 3) := by
     simpa only [show Nat.clog 2 (2 + 1) + 1 = 3 by decide] using hComm hn₀
   obtain ⟨m, hm, ⟨seed⟩⟩ := hSeed rfl
-  obtain ⟨Q, hQc, hQp, hQx, ⟨maskSeed⟩, hQl, hQlen⟩ := lem_cyclic_compile n P hn2 hPc hPp hPr
+  obtain ⟨Q, hQc, hQp, hQx, ⟨maskSeed⟩, hQl, hQlen⟩ := Legacy.lem_cyclic_compile n P hn2 hPc hPp hPr
   have card_bits (k : ℕ) : Fintype.card (Bits k) = 2 ^ k := by
     rw [Fintype.card_fun, ZMod.card, Fintype.card_fin]
   have card_Q : Fintype.card Q.Seed = 2 ^ (m + ∑ b, P.alen b) := by

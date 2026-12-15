@@ -1,4 +1,5 @@
 import DesignPIR.Statements.DepirTree
+import DesignPIR.Lib.Legacy.Statements.DepirTree
 import DesignPIR.Lib.TreeParts.RepeatOrdering
 
 namespace DesignPIR

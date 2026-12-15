@@ -9,7 +9,7 @@ namespace DesignPIR.Lib.TreeMain
 open Cslib.WordRAM DesignPIR.WordRAM Filter
 
 /-- The identity-storage family uses the same tower equations for all exponents `ε`. -/
-theorem directScheme_conclusion (hLag : Statements.cor_lagrange_tower) :
+theorem directScheme_conclusion (hLag : Legacy.Statements.cor_lagrange_tower) :
     ∃ (Ccomm : ℝ) (n₀ : ℕ), 2 ≤ n₀ ∧ ∀ n ≥ n₀,
       let P := TwoBuild.directScheme n
       P.toPIRScheme.Correct (pirTask n) ∧ P.toPIRScheme.TPrivate 1 ∧

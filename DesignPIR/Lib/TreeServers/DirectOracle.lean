@@ -33,7 +33,7 @@ noncomputable def directDatabaseProbeCode {Alphabet : Type} [Fintype Alphabet] {
 /-- Fixing the cutoff and leaf depth allows the direct probe code to be chosen uniformly
 before the database length determines the frozen alphabet type. -/
 theorem directDatabaseProbeCode_relabel {A B : Type} [Fintype A] [Fintype B] {j m : ℕ}
-    (tower : Statements.lem_tower) (trunc : Statements.prop_truncation) (hj : 1 ≤ j)
+    (tower : Legacy.Statements.lem_tower) (trunc : Legacy.Statements.prop_truncation) (hj : 1 ≤ j)
     (depth : ℕ) (a : A ≃ Fin (2 ^ m)) (b : B ≃ Fin (2 ^ m)) :
     directDatabaseProbeCode depth ((configuration tower trunc hj).summaryLayout a) a =
     directDatabaseProbeCode depth ((configuration tower trunc hj).summaryLayout b) b := by

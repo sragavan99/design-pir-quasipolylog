@@ -1,4 +1,5 @@
 import DesignPIR.Statements.DepirTree
+import DesignPIR.Lib.Legacy.Statements.DepirTree
 
 /-! The storage clause of `lem:depir-tree`'s second part, at one leaf: the range of `storedCoord`
 has the paper's size, and every stored string is zero outside it. -/

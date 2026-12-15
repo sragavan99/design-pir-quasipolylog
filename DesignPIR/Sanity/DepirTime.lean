@@ -1,6 +1,7 @@
 import DesignPIR.Sanity.WordRAM
 import DesignPIR.Statements.DepirTime
 import DesignPIR.Statements.Depir
+import DesignPIR.Sanity.CommonPreprocessing
 
 /-! # Checks combining the probe and word-RAM predicates -/
 
@@ -91,51 +92,48 @@ example : ¬ LengthsWithin (dlFourLengthsCode.program 0) 3 (dlScheme 4) 14 := by
 
 open DesignPIR.Statements
 
-/-! ## The frozen parts survive
-
-Each full statement implies its frozen `_probes` statement: the quantifier prefix and the
-conclusion predicate are unchanged. -/
+/-! ## The full and probe statements use the same scheme -/
 
 example : thm_depir_two → thm_depir_two_probes := by
-  rintro ⟨Cα, Ccomm, Cclient, kC, h⟩
-  refine ⟨Cα, Ccomm, fun ε h0 h1 => ?_⟩
-  obtain ⟨α, Ks, Ka, Kse, Kp, rQ, rR, rS, rP, rL, pQ, pR, pS, pP, pL, k, n₀, hα, hn₀, hn⟩ :=
-    h ε h0 h1
+  rintro ⟨Cα, Ccomm, _, _, _, h⟩
+  refine ⟨Cα, Ccomm, fun ε hε hle => ?_⟩
+  obtain ⟨α, Ks, Ka, _, _, _, _, _, _, _, _, _, _, _, _, _, n₀, hα, hn₀, hn⟩ := h ε hε hle
   exact ⟨α, Ks, Ka, n₀, hα, hn₀, fun n hn' => by
-    obtain ⟨P, hP⟩ := hn n hn'
-    exact ⟨P, hP.1⟩⟩
+    obtain ⟨P, hP, _⟩ := hn n hn'
+    exact ⟨P, hP⟩⟩
 
 example : thm_depir_t → thm_depir_t_probes := by
   intro h t ht ε hε
-  obtain ⟨α, Cc, Ks, Ka, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, n₀, hn₀, hn⟩ :=
+  obtain ⟨α, Cc, Ks, Ka, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, _, n₀, hn₀, hn⟩ :=
     h t ht ε hε
   exact ⟨α, Cc, Ks, Ka, n₀, hn₀, fun n hn' => by
-    obtain ⟨P, hP⟩ := hn n hn'
-    exact ⟨P, hP.1⟩⟩
+    obtain ⟨P, hP, _, htree, _⟩ := hn n hn'
+    refine ⟨P, hP, fun ht' => ?_⟩
+    obtain ⟨L, _, hprobes⟩ := htree ht'
+    exact ⟨L, hprobes⟩⟩
 
 example : thm_intro_depir → thm_intro_depir_probes := by
-  rintro ⟨Cα, Ccomm, Cclient, kC, h⟩
-  refine ⟨Cα, Ccomm, fun ε h0 h1 => ?_⟩
-  obtain ⟨α, Ks, _, _, _, _, _, _, _, _, _, _, _, _, _, n₀, hα, hn₀, hn⟩ := h ε h0 h1
+  rintro ⟨Cα, Ccomm, _, _, _, h⟩
+  refine ⟨Cα, Ccomm, fun ε hε hle => ?_⟩
+  obtain ⟨α, Ks, _, _, _, _, _, _, _, _, _, _, _, _, _, n₀, hα, hn₀, hn⟩ := h ε hε hle
   exact ⟨α, Ks, n₀, hα, hn₀, fun n hn' => by
-    obtain ⟨P, hP⟩ := hn n hn'
-    exact ⟨P, hP.1⟩⟩
+    obtain ⟨P, hP, _⟩ := hn n hn'
+    exact ⟨P, hP⟩⟩
 
 /-- The second part of the corollary contains `thm_depir_t`. -/
 example : cor_depir_no_prep → thm_depir_t := by
-  rintro ⟨-, h⟩ t ht ε hε
-  obtain ⟨α, Cc, Ks, Ka, Ccl, Kse, Kp, _, _, rQ, rR, rS, rP, rL, _, pQ, pR, pS, pP, pL, _, k, kC,
-    n₀, hn₀, hn⟩ := h t ht ε hε
-  exact ⟨α, Cc, Ks, Ka, Ccl, Kse, Kp, rQ, rR, rS, rP, rL, pQ, pR, pS, pP, pL, k, kC, n₀, hn₀,
-    fun n hn' => by
-      obtain ⟨P, h1, h2, h3, h4, h5, h6, -⟩ := hn n hn'
-      exact ⟨P, h1, h2, h3, h4, h5, h6⟩⟩
+  rintro ⟨_, h⟩ t ht ε hε
+  obtain ⟨α, Cc, Ks, Ka, Ccl, Kse, Kp, Kca, Ksa, _, _, d, rQ, rR, rS, rP, rL, _,
+    pQ, pR, pS, pP, pL, _, n₀, hn₀, hn⟩ := h t ht ε hε
+  exact ⟨α, Cc, Ks, Ka, Ccl, Kse, Kp, Kca, Ksa, d, rQ, rR, rS, rP, rL,
+    pQ, pR, pS, pP, pL, n₀, hn₀, fun n hn' => by
+      obtain ⟨P, h1, h2, h3, h4, h5, h6, h7, h8, _⟩ := hn n hn'
+      exact ⟨P, h1, h2, h3, h4, h5, h6, h7, h8⟩⟩
 
 /-! ## The threshold `n₀` is needed
 
 At `n = 2` the client allowance is one step whatever the exponent constant, and no lengths
-program for a two-server scheme meets one step. So the time predicates cannot hold at `n = 2`,
-and the statements' "for all sufficiently large `n`" is necessary. -/
+program for a two-server scheme meets one step. -/
 
 private theorem loglog_two : loglog 2 = 0 := by
   unfold loglog
@@ -145,15 +143,16 @@ private theorem loglog_two : loglog 2 = 0 := by
 example (C : ℝ) : ⌊(2 : ℝ) ^ (C * loglog 2 ^ 3)⌋₊ = 1 := by
   rw [loglog_two]; simp
 
-/-- No program computes the seven lengths of a two-server scheme on two records in one step. -/
-theorem not_lengthsWithin_one {r k : ℕ} (p : Program Basis.standard r)
-    (P : PreprocessedPIRScheme 2 2) : ¬ LengthsWithin p k P 1 := by
+/-- No program computes the six lengths of a common-storage two-server scheme on two records
+in one step. -/
+theorem not_lengthsWithin_one {r B : ℕ} (p : Program Basis.standard r)
+    (P : CommonPreprocessedPIRScheme 2 2) : ¬ LengthsWithinAddressBound p P B 1 := by
   intro h
-  have hW : logWidth k 2 ≤ logWidth k 2 := le_rfl
-  obtain ⟨hfit, hrun⟩ := h (logWidth k 2) hW
-  obtain ⟨m, hm, hle⟩ := hrun () (logWidth k 2) rfl (hfit ())
-  obtain ⟨t, m', v, hr, hh, hout, -, rfl⟩ := hm
-  simp only at hle
+  let W := 2 + B
+  obtain ⟨hfit, hrun, _⟩ := h W W.lt_two_pow_self.le
+  obtain ⟨m, hm, hle⟩ := hrun () W rfl (hfit ())
+  obtain ⟨t, m', v, hr, hh, hout, _, rfl⟩ := hm
+  change m' + 1 ≤ 1 at hle
   have hm0 : m' = 0 := by omega
   subst hm0
   have := Relation.RelatesInSteps.zero hr
@@ -168,36 +167,30 @@ theorem not_lengthsWithin_one {r k : ℕ} (p : Program Basis.standard r)
     · cases hh; simp [State.init]
     · cases hh
   subst hv
-  change outputList (Data.init [2] : Data r).mem 0 = schemeLengths P at hout
+  change outputList (Data.init [2] : Data r).mem 0 = commonSchemeLengths P at hout
   rw [outputList_init] at hout
   have := congrArg List.length hout
-  simp [schemeLengths, clientLengths] at this
+  simp [commonSchemeLengths, clientLengths] at this
 
-/-! ## The identity storage of `cor:depir-no-prep`
+/-! ## The identity storage of `cor:depir-no-prep` -/
 
-A positive instance, and a negative control: a scheme that stores the complement of the
-database. -/
+example : sharedBitScheme.StoresDatabase := by
+  refine ⟨rfl, fun db => ?_⟩
+  funext i
+  fin_cases i
+  · exact concatenate_at_address bitLeafLayout db 0 0
+  · exact concatenate_at_address bitLeafLayout db 1 0
 
-example (n : ℕ) : ∃ hlen : ∀ b, (dlScheme n).dlen b = n,
-    ∀ b x, (dlScheme n).prep b x = x ∘ Fin.cast (hlen b) :=
-  ⟨fun _ => rfl, fun _ _ => rfl⟩
+/-- This scheme stores the bitwise complement of the database. -/
+private def complScheme : CommonPreprocessedPIRScheme 2 2 :=
+  { sharedBitScheme with prep := fun x i => x i + 1 }
 
-/-- The database-returning scheme, storing the complement of the database. -/
-private def complScheme (n : ℕ) : PreprocessedPIRScheme n 2 :=
-  { dlScheme n with prep := fun _ x i => x i + 1 }
-
-example : ¬ ∃ hlen : ∀ b, (complScheme 1).dlen b = 1,
-    ∀ b x, (complScheme 1).prep b x = x ∘ Fin.cast (hlen b) := by
+example : ¬ complScheme.StoresDatabase := by
   rintro ⟨hlen, h⟩
-  have := congrFun (h 0 (fun _ => 0)) ⟨0, by simp [complScheme, dlScheme]⟩
-  simp [complScheme, dlScheme] at this
+  have := congrFun (h (fun _ => 0)) ⟨0, by decide⟩
+  simp [complScheme] at this
 
-
-/-! ## The client's constant, `thm:intro-depir`, and `t = 1`
-
-`thm:depir-two` implies `thm:intro-depir` with the same absolute client constant `kC`, and gives
-the case `t = 1` of `thm:depir-t` at `min 1 ε`. A zero client constant makes the client predicate
-false, not vacuous. -/
+/-! ## The introductory theorem and the two-server case of `thm:depir-t` -/
 
 private theorem one_le_loglog {n : ℕ} (hn : 4 ≤ n) : 1 ≤ loglog n := by
   unfold loglog
@@ -208,100 +201,100 @@ private theorem one_le_loglog {n : ℕ} (hn : 4 ≤ n) : 1 ≤ loglog n := by
   rw [Real.le_logb_iff_rpow_le (by norm_num) (by linarith)]
   simpa using h2
 
-/-- `thm_depir_two` still implies `thm_intro_depir`, with the same absolute `kC`. -/
-theorem thm_intro_depir_of_thm_depir_two : thm_depir_two → thm_intro_depir := by
-  rintro ⟨Cα, Ccomm, Cclient, kC, h⟩
-  refine ⟨Cα, Ccomm + 1, Cclient, kC, fun ε h0 h1 => ?_⟩
-  obtain ⟨α, Ks, Ka, Kse, Kp, rQ, rR, rS, rP, rL, pQ, pR, pS, pP, pL, k, n₀, hα, hn₀, hn⟩ :=
-    h ε h0 h1
-  refine ⟨α, Ks, Kse, Kp, rQ, rR, rS, rP, rL, pQ, pR, pS, pP, pL, k, max n₀ 4, hα,
-    le_max_of_le_left hn₀, fun n hn' => ?_⟩
-  obtain ⟨P, ⟨hc, hpriv, hb⟩, hq, hr, hs, hp, hl⟩ := hn n (le_of_max_le_left hn')
-  refine ⟨P, ⟨hc, hpriv, ?_, fun b => (hb b).2.1⟩, hq, hr, hs, hp, hl⟩
-  have hx : 1 ≤ loglog n ^ 3 := one_le_pow₀ (one_le_loglog (le_of_max_le_right hn'))
+private theorem total_comm_le {n : ℕ} (hn : 4 ≤ n) (P : CommonPreprocessedPIRScheme n 2)
+    (C : ℝ) (hb : ∀ b, ((P.qlen b + P.alen b : ℕ) : ℝ) ≤ 2 ^ (C * loglog n ^ 3)) :
+    (P.toPIRScheme.comm : ℝ) ≤ 2 ^ ((C + 1) * loglog n ^ 3) := by
+  have hx : 1 ≤ loglog n ^ 3 := one_le_pow₀ (one_le_loglog hn)
   have hsum : (P.toPIRScheme.comm : ℝ) =
       ((P.qlen 0 + P.alen 0 : ℕ) : ℝ) + ((P.qlen 1 + P.alen 1 : ℕ) : ℝ) := by
-    simp [Scheme.comm, PreprocessedPIRScheme.toPIRScheme, Fin.sum_univ_two]
+    simp [Scheme.comm, CommonPreprocessedPIRScheme.toPIRScheme,
+      CommonPreprocessedPIRScheme.toPreprocessedPIRScheme, PreprocessedPIRScheme.toPIRScheme,
+      Fin.sum_univ_two]
   rw [hsum]
-  have e : (2 : ℝ) ^ ((Ccomm + 1) * loglog n ^ 3) =
-      (2 : ℝ) ^ (Ccomm * loglog n ^ 3) * (2 : ℝ) ^ (loglog n ^ 3) := by
+  have e : (2 : ℝ) ^ ((C + 1) * loglog n ^ 3) =
+      (2 : ℝ) ^ (C * loglog n ^ 3) * (2 : ℝ) ^ (loglog n ^ 3) := by
     rw [← Real.rpow_add (by norm_num)]; ring_nf
   have h2 : (2 : ℝ) ≤ (2 : ℝ) ^ (loglog n ^ 3) := by
     simpa using Real.rpow_le_rpow_of_exponent_le (by norm_num : (1 : ℝ) ≤ 2) hx
-  have hpos : 0 ≤ (2 : ℝ) ^ (Ccomm * loglog n ^ 3) := by positivity
+  have hpos : 0 ≤ (2 : ℝ) ^ (C * loglog n ^ 3) := by positivity
   rw [e]
-  nlinarith [(hb 0).1, (hb 1).1]
+  nlinarith [hb 0, hb 1]
 
-/-- A degenerate client constant is not vacuous: at `kC = 0` the query predicate is false. -/
-theorem not_clientQueryWithin_zero {n s r : ℕ} [NeZero n] (p : Program Basis.standard r)
-    (P : PreprocessedPIRScheme n s) (T : ℕ) : ¬ ClientQueryWithin p 0 P T := by
+/-- `thm_depir_two` implies `thm_intro_depir` with the same canonical scheme and address
+allowances. -/
+theorem thm_intro_depir_of_thm_depir_two : thm_depir_two → thm_intro_depir := by
+  rintro ⟨Cα, Ccomm, Cclient, KclientAddr, d, h⟩
+  refine ⟨Cα, Ccomm + 1, Cclient, KclientAddr, d, fun ε h0 h1 => ?_⟩
+  obtain ⟨α, Ks, _, Kse, Kp, Ksa, rQ, rR, rS, rP, rL, pQ, pR, pS, pP, pL, n₀, hα, hn₀, hn⟩ :=
+    h ε h0 h1
+  refine ⟨α, Ks, Kse, Kp, Ksa, rQ, rR, rS, rP, rL, pQ, pR, pS, pP, pL, max n₀ 4, hα,
+    le_max_of_le_left hn₀, fun n hn' => ?_⟩
+  obtain ⟨P, ⟨hc, hp, hstore, hb⟩, hcanonical, hq, hr, hs, hprep, hl⟩ := hn n (le_of_max_le_left hn')
+  exact ⟨P, ⟨hc, hp, total_comm_le (le_of_max_le_right hn') P Ccomm (fun b => (hb b).1), hstore⟩,
+    hcanonical, hq, hr, hs, hprep, hl⟩
+
+/-- A zero address allowance can admit a width at which even the size word cannot fit. -/
+example {s r : ℕ} (p : Program Basis.standard r) (P : CommonPreprocessedPIRScheme 4 s) (T : ℕ) :
+    ¬ ClientQueryWithinAddressBound p P 0 T := by
   intro h
-  obtain ⟨hfit, -⟩ := h 0 (by simp [logWidth])
-  have := (hfit (0, 0)).2 n (by simp [queryInput])
-  have hn : 0 < n := Nat.pos_of_ne_zero (NeZero.ne n)
-  simp [Fits] at this
-  omega
+  obtain ⟨hfit, _⟩ := h 2 (by decide)
+  have := (hfit (0, 0)).2 4 (by simp [queryInput])
+  norm_num [Fits] at this
 
-private theorem depirT_one_of_two {n : ℕ} (hn : 4 ≤ n) (P : PreprocessedPIRScheme n 2)
-    {α ε Ccomm Ks Ka : ℝ}
-    (h : P.DepirTwoConclusion α (min 1 ε) Ccomm Ks Ka) :
-    PreprocessedPIRScheme.DepirTConclusion (t := 1) P α ε (Ccomm + 1) Ks (max Ka 0) := by
-  obtain ⟨hc, hpriv, hb⟩ := h
+private theorem depirT_one_of_two {n : ℕ} (hn : 4 ≤ n) (P : CommonPreprocessedPIRScheme n 2)
+    {α ε Ccomm Ks Ka : ℝ} (h : P.DepirTwoConclusion α (min 1 ε) Ccomm Ks Ka) :
+    CommonPreprocessedPIRScheme.DepirTConclusion (t := 1) P α ε (Ccomm + 1) Ks (max Ka 0) := by
+  obtain ⟨hc, hpriv, hstore, hb⟩ := h
   have e3 : 2 * Nat.clog 2 (1 + 1) + 1 = 3 := by decide
   have hn1 : (1 : ℝ) ≤ n := by exact_mod_cast (by omega : 1 ≤ n)
   have hpow : (n : ℝ) ^ (min 1 ε) ≤ (n : ℝ) ^ ε :=
     Real.rpow_le_rpow_of_exponent_le hn1 (min_le_right _ _)
   have hpow0 : 0 ≤ (n : ℝ) ^ (min 1 ε) := by positivity
-  refine ⟨hc, hpriv, ?_, fun b => ⟨(hb b).2.1, ?_⟩⟩
+  refine ⟨hc, hpriv, ?_, hstore, fun b => ?_⟩
   · rw [e3]
-    have hx : 1 ≤ loglog n ^ 3 := one_le_pow₀ (one_le_loglog hn)
-    have hsum : (P.toPIRScheme.comm : ℝ) =
-        ((P.qlen 0 + P.alen 0 : ℕ) : ℝ) + ((P.qlen 1 + P.alen 1 : ℕ) : ℝ) := by
-      simp [Scheme.comm, PreprocessedPIRScheme.toPIRScheme, Fin.sum_univ_two]
-    rw [hsum]
-    have e : (2 : ℝ) ^ ((Ccomm + 1) * loglog n ^ 3) =
-        (2 : ℝ) ^ (Ccomm * loglog n ^ 3) * (2 : ℝ) ^ (loglog n ^ 3) := by
-      rw [← Real.rpow_add (by norm_num)]; ring_nf
-    have h2 : (2 : ℝ) ≤ (2 : ℝ) ^ (loglog n ^ 3) := by
-      simpa using Real.rpow_le_rpow_of_exponent_le (by norm_num : (1 : ℝ) ≤ 2) hx
-    have hpos : 0 ≤ (2 : ℝ) ^ (Ccomm * loglog n ^ 3) := by positivity
-    rw [e]
-    nlinarith [(hb 0).1, (hb 1).1]
-  · obtain ⟨p, g, hp', hg', hr'⟩ := (hb b).2.2
-    have : Ka * (n : ℝ) ^ (min 1 ε) ≤ max Ka 0 * (n : ℝ) ^ ε :=
+    exact total_comm_le hn P Ccomm (fun b => (hb b).1)
+  · obtain ⟨p, g, hp, hg, hr⟩ := (hb b).2
+    have hbound : Ka * (n : ℝ) ^ (min 1 ε) ≤ max Ka 0 * (n : ℝ) ^ ε :=
       (mul_le_mul_of_nonneg_right (le_max_left _ _) hpow0).trans
         (mul_le_mul_of_nonneg_left hpow (le_max_right _ _))
-    exact ⟨p, g, by linarith, by linarith, hr'⟩
+    exact ⟨p, g, hp.trans hbound, hg.trans hbound, hr⟩
 
-private theorem runsWithin_mono_time {α : Type} {r n k T T' : ℕ} {p : Program Basis.standard r}
-    {enc f : ℕ → α → List ℕ} (h : RunsWithin p k n enc f T) (hT : T ≤ T') :
-    RunsWithin p k n enc f T' := by
+private theorem addressBounded_mono_time {α : Type} {r n B T T' : ℕ}
+    {p : Program Basis.standard r} {enc f : ℕ → α → List ℕ}
+    (h : RunsWithinAddressBound p n B enc f T) (hT : T ≤ T') :
+    RunsWithinAddressBound p n B enc f T' := by
   intro W hW
-  obtain ⟨hfit, hrun⟩ := h W hW
-  exact ⟨hfit, hrun.mono (fun _ _ => hT) (fun _ _ hw => hw)⟩
+  obtain ⟨hfit, hrun, haddr⟩ := h W hW
+  exact ⟨hfit, hrun.mono (fun _ _ => hT) (fun _ _ hw => hw), haddr⟩
 
-/-- The case `t = 1` of `thm_depir_t`, from `thm_depir_two` at `min 1 ε`, with its `kC`. -/
-theorem thm_depir_t_one_of_thm_depir_two : thm_depir_two →
-    ∀ ε : ℝ, 0 < ε →
-    ∃ (α Ccomm Kstorage Kanswer Cclient Kserver Kprep : ℝ) (rQ rR rS rP rL : ℕ)
+/-- The full two-server case of `thm_depir_t` uses the scheme at `min 1 ε`, with the same
+programs and address allowances. -/
+theorem thm_depir_t_one_of_thm_depir_two (h : thm_depir_two) (ε : ℝ) (hε : 0 < ε) :
+    ∃ (α Ccomm Kstorage Kanswer Cclient Kserver Kprep KclientAddr KstoredAddr : ℝ)
+      (clientAddrDegree rQ rR rS rP rL : ℕ)
       (pQ : Program Basis.standard rQ) (pR : Program Basis.standard rR)
       (pS : Program Basis.standard rS) (pP : Program Basis.standard rP)
-      (pL : Program Basis.standard rL) (k kC n₀ : ℕ), 2 ≤ n₀ ∧
-      ∀ n ≥ n₀, ∃ P : PreprocessedPIRScheme n (1 + 1),
+      (pL : Program Basis.standard rL) (n₀ : ℕ), 2 ≤ n₀ ∧
+      ∀ n ≥ n₀, ∃ P : CommonPreprocessedPIRScheme n (1 + 1),
         let depth := Nat.clog 2 (1 + 1)
         let clientTime := ⌊(2 : ℝ) ^ (Cclient * loglog n ^ (2 * depth + 1))⌋₊
+        let clientAddr := clientAddressBound P.toPIRScheme.comm KclientAddr clientAddrDegree
+        let storedAddr := storedAddressBound n P.dlen KstoredAddr
         P.DepirTConclusion α ε Ccomm Kstorage Kanswer ∧
-        ClientQueryWithin pQ kC P clientTime ∧
-        ClientReconstructWithin pR kC P clientTime ∧
-        ServerWithin pS k P ⌊Kserver * (n : ℝ) ^ ε⌋₊ ∧
-        PrepWithin pP k P ⌊Kprep * (n : ℝ) ^ α * Real.logb 2 n⌋₊ ∧
-        LengthsWithin pL k P clientTime := by
-  rintro ⟨Cα, Ccomm, Cclient, kC, h⟩ ε hε
-  obtain ⟨α, Ks, Ka, Kse, Kp, rQ, rR, rS, rP, rL, pQ, pR, pS, pP, pL, k, n₀, -, hn₀, hn⟩ :=
+        (∀ ht : (1 : ℕ) = 1, CommonPreprocessedPIRScheme.FollowsCanonicalTwo (ht ▸ P) (min 1 ε)) ∧
+        (2 ≤ (1 : ℕ) → ∃ L : LeafTableLayout n (1 + 1),
+          P.FollowsCanonicalTree L ε ∧ P.LeafProbeBounds L ε Kanswer) ∧
+        ClientQueryWithinAddressBound pQ P clientAddr clientTime ∧
+        ClientReconstructWithinAddressBound pR P clientAddr clientTime ∧
+        ServerWithinAddressBound pS P storedAddr ⌊Kserver * (n : ℝ) ^ ε⌋₊ ∧
+        PrepWithinAddressBound pP P storedAddr ⌊Kprep * (P.dlen : ℝ) * Real.logb 2 n⌋₊ ∧
+        LengthsWithinAddressBound pL P storedAddr clientTime := by
+  obtain ⟨_, Ccomm, Cclient, Kca, d, h⟩ := h
+  obtain ⟨α, Ks, Ka, Kse, Kp, Ksa, rQ, rR, rS, rP, rL, pQ, pR, pS, pP, pL, n₀, _, hn₀, hn⟩ :=
     h (min 1 ε) (lt_min one_pos hε) (min_le_left _ _)
-  refine ⟨α, Ccomm + 1, Ks, max Ka 0, Cclient, max Kse 0, Kp, rQ, rR, rS, rP, rL, pQ, pR, pS,
-    pP, pL, k, kC, max n₀ 4, le_max_of_le_left hn₀, fun n hn' => ?_⟩
-  obtain ⟨P, hc, hq, hr, hs, hp, hl⟩ := hn n (le_of_max_le_left hn')
+  refine ⟨α, Ccomm + 1, Ks, max Ka 0, Cclient, max Kse 0, Kp, Kca, Ksa, d, rQ, rR, rS, rP, rL,
+    pQ, pR, pS, pP, pL, max n₀ 4, le_max_of_le_left hn₀, fun n hn' => ?_⟩
+  obtain ⟨P, hc, hcanonical, hq, hr, hs, hp, hl⟩ := hn n (le_of_max_le_left hn')
   have e3 : 2 * Nat.clog 2 (1 + 1) + 1 = 3 := by decide
   have hn4 : 4 ≤ n := le_of_max_le_right hn'
   have hn1 : (1 : ℝ) ≤ n := by exact_mod_cast (by omega : 1 ≤ n)
@@ -310,9 +303,11 @@ theorem thm_depir_t_one_of_thm_depir_two : thm_depir_two →
   have hpow0 : 0 ≤ (n : ℝ) ^ (min 1 ε) := by positivity
   refine ⟨P, ?_⟩
   simp only [e3]
-  refine ⟨depirT_one_of_two hn4 P hc, hq, hr, fun b => ?_, hp, hl⟩
-  refine runsWithin_mono_time (hs b) (Nat.floor_le_floor ?_)
-  exact (mul_le_mul_of_nonneg_right (le_max_left _ _) hpow0).trans
-    (mul_le_mul_of_nonneg_left hpow (le_max_right _ _))
+  refine ⟨depirT_one_of_two hn4 P hc, fun ht => ?_, fun ht => by omega, hq, hr, fun b => ?_, hp, hl⟩
+  · cases ht
+    exact hcanonical
+  · refine addressBounded_mono_time (hs b) (Nat.floor_le_floor ?_)
+    exact (mul_le_mul_of_nonneg_right (le_max_left _ _) hpow0).trans
+      (mul_le_mul_of_nonneg_left hpow (le_max_right _ _))
 
 end DesignPIR.Sanity

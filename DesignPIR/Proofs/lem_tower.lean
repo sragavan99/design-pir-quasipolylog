@@ -1,6 +1,6 @@
 import DesignPIR.Lib.Lagrange.Coefficients
 import DesignPIR.Lib.Lagrange.Lift
-import DesignPIR.Lib.Lagrange.Lowering
+import DesignPIR.Lib.RTower.Lowering
 import DesignPIR.Proofs.lem_cycle_lift
 import DesignPIR.Proofs.lem_gap_one
 import DesignPIR.Proofs.lem_seed_design
@@ -9,10 +9,10 @@ import DesignPIR.Proofs.lem_seed_design
 
 namespace DesignPIR
 
-open Finset Lib.Lagrange
+open Finset DesignPIR.Lib.Lagrange DesignPIR.Lib.RTower
 
 theorem lem_tower : Statements.lem_tower := by
-  intro j
+  intro choices j
   induction j with
   | zero =>
     dsimp only
@@ -33,13 +33,13 @@ theorem lem_tower : Statements.lem_tower := by
     exact (hvne (mem_singleton.mp hv)).elim
   | succ j ih =>
     obtain ⟨hd, hq, ha, hm, _, _⟩ := ih
-    let F := lagrangeTower j
+    let F := lagrangeTowerWith choices j
     let G := rename (lagrangeLiftPosition j) (lift F)
     obtain ⟨hd', hq', ha', hm'⟩ := properties_cycle_lift lem_cycle_lift F hd hq ha hm
     obtain ⟨hdG, hqG, haG, hmG⟩ :=
       properties_rename_equiv (lagrangeLiftPosition j) (lift F) hd' hq' ha' hm'
     have hprefix (steps : ℕ) (hsteps : steps ≤ j) :=
-      properties_apply_lagrange_lowerings lem_gap_one G hdG hqG haG hmG steps hsteps
+      properties_apply_lagrange_lowerings lem_gap_one choices G hdG hqG haG hmG steps hsteps
     obtain ⟨hdH, hqH, haH, hmH⟩ := hprefix j le_rfl
     have hcap : lagrangeQueryCap j + j = lagrangeQueryCap (j + 1) := by
       unfold lagrangeQueryCap

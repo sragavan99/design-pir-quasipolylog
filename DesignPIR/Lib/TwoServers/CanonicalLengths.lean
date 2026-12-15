@@ -11,7 +11,7 @@ open Cslib.WordRAM DesignPIR.WordRAM
 
 /-- The fixed two-server scheme's full lengths take at most an absolute constant times the
 communication and query cap. The cutoff affects the program, width, and threshold. -/
-theorem two_server_lengths (truncation : Statements.prop_truncation) :
+theorem two_server_lengths (truncation : Legacy.Statements.prop_truncation) :
     ∃ Klengths : ℝ, ∀ (jStar : ℕ) (hjStar : 1 ≤ jStar),
       ∃ (rL : ℕ) (pL : Program Basis.standard rL) (kL n₀ : ℕ), ∀ n ≥ n₀,
         let P := TwoBuild.scheme truncation n jStar hjStar

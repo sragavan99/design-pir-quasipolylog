@@ -9,7 +9,7 @@ open Cslib.WordRAM DesignPIR.WordRAM Filter
 
 /-- Preprocessing work left to a region callback. The callback runs on an input containing
 the original database and advances the canonical padded storage by one candidate region. -/
-def CanonicalPrepEmitter (truncation : Statements.prop_truncation) (jStar : ℕ) (hjStar : 1 ≤ jStar)
+def CanonicalPrepEmitter (truncation : Legacy.Statements.prop_truncation) (jStar : ℕ) (hjStar : 1 ≤ jStar)
     (emit : Code Basis.standard 64) (cost : ℕ → ℕ) (k n₀ : ℕ) : Prop :=
   ∀ n ≥ n₀, ∀ hJ : jStar < firstTreeStage n, ∀ W, logWidth k n ≤ W →
     ∀ (b : Fin 2) (db : Bits n),
@@ -20,7 +20,7 @@ def CanonicalPrepEmitter (truncation : Statements.prop_truncation) (jStar : ℕ)
 set_option maxHeartbeats 1000000 in
 /-- Any region callback satisfying the canonical output and work specifications gives
 the preprocessing role of the fixed two-server scheme. -/
-theorem canonicalPrepWithin_of_emitter (truncation : Statements.prop_truncation)
+theorem canonicalPrepWithin_of_emitter (truncation : Legacy.Statements.prop_truncation)
     {jStar : ℕ} (hjStar : 1 ≤ jStar) {emit : Code Basis.standard 64}
     {cost : ℕ → ℕ} {k n₀ : ℕ} {K : ℝ}
     (hcallback : CanonicalPrepEmitter truncation jStar hjStar emit cost k n₀)

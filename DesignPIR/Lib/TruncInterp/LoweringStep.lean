@@ -1,5 +1,6 @@
 import DesignPIR.Lib.TruncInterp.LoweringTerm
 import DesignPIR.Statements.Tower
+import DesignPIR.Lib.Legacy.Statements.Tower
 
 /-! Summing the individual terms of a lowering step. -/
 
@@ -19,7 +20,7 @@ private theorem evalAnswerCoefficient_gap_of_not_ssubset {w : ℕ} {E : Type} [F
   obtain ⟨ht, hmb⟩ := mem_filter.mp hm
   exact (hb (hmb ▸ hterms m ht)).elim
 
-private theorem evalAnswerCoefficient_loweringStep (hGap : Statements.lem_gap_one)
+private theorem evalAnswerCoefficient_loweringStep (hGap : Legacy.Statements.lem_gap_one)
     (j ℓ : ℕ) (hlo : j + 1 ≤ ℓ) (nodes : Finset (StageField j))
     (hnodes : nodes.card = 1 + (2 ^ j + 1) * (ℓ - 1))
     (F : MLPoly (Fin (lagrangeWidth j)))
@@ -104,7 +105,7 @@ private theorem evalAnswerCoefficient_loweringStep (hGap : Statements.lem_gap_on
         intro s _
         rw [sum_comm]
 
-theorem lowering_data_expansion (hGap : Statements.lem_gap_one) (hTower : Statements.lem_tower)
+theorem lowering_data_expansion (hGap : Legacy.Statements.lem_gap_one) (hTower : Legacy.Statements.lem_tower)
     (j ℓ : ℕ) (hlo : j + 1 ≤ ℓ) (hhi : ℓ ≤ 2 * j - 1)
     (nodes : Finset (StageField j)) (hnodes : nodes.card = 1 + (2 ^ j + 1) * (ℓ - 1))
     (b : Finset (Fin (lagrangeWidth j))) (hb : b.card < ℓ) (y : StageEntries j) :

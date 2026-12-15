@@ -1,4 +1,5 @@
 import DesignPIR.Statements.Cds
+import DesignPIR.Lib.Legacy.Statements.Cds
 import DesignPIR.Lib.PrivateProduct.Branching
 
 namespace DesignPIR

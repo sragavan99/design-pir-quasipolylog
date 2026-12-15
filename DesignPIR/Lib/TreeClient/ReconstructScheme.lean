@@ -191,7 +191,7 @@ theorem treeReconstructCode_execWithin {W n t jStar : ℕ} (cfg : Configuration 
   exact ⟨y, hx.seq hy, hyHead, hyWords, hyFit⟩
 
 /-- The compiled TREE reconstruction runs within an absolute communication-time allowance. -/
-theorem reconstruct_for (htree : Statements.lem_depir_tree) (hcounts : Statements.lem_depir_counts)
+theorem reconstruct_for (htree : Legacy.Statements.lem_depir_tree) (hcounts : Statements.lem_depir_counts)
     {t jStar : ℕ} (cfg : Configuration jStar) (ht : 2 ≤ t) : ReconstructFor 800 cfg ht := by
   obtain ⟨nC, hComm⟩ := eventually_atTop.1 (eventually_comm_le_database htree hcounts cfg ht)
   let n₀ := max nC (max (2 ^ jStar + 2) (40 * (t + 1)))

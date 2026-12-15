@@ -577,4 +577,137 @@ example (hd : Statements.lem_doubling_compile) (hsc : Statements.lem_smooth_code
     (hsc n 4 Q hn (by decide) hQc hQp (hQl hlin) hQx).2 _ _ hcom (hunif hU)
   exact ⟨d, hd, hs⟩
 
+/-- Both original servers return the database. The target position is the coefficient
+of the first answer, and the second answer has coefficient zero. -/
+private abbrev doublingInput : PIRScheme 2 2 where
+  Seed := Unit
+  State := Fin 2
+  qlen := fun _ => 0
+  alen := fun _ => 2
+  query := fun i _ => (i, fun _ => 0)
+  answer := fun _ db _ => db
+  reconstruct := fun i ans => ans 0 i
+
+/-- Servers 0 and 2 receive the same mask. Only server 1's query is translated. -/
+private abbrev sharedDoubled : PIRScheme 2 4 where
+  Seed := Bits 2
+  State := Unit
+  qlen := fun _ => 2
+  alen := fun _ => 1
+  query := fun i m => ((), fun b => if b = 1 then m + Pi.single i 1 else m)
+  answer := fun _ db q _ => dotProduct q db
+  reconstruct := fun _ a => ∑ b, a b 0
+
+/-- A single two-bit mask cannot be relabeled as two independent two-bit masks. -/
+example : ¬ Nonempty (sharedDoubled.Seed ≃
+    doublingInput.Seed × ((b : Fin 2) → Bits (doublingInput.alen b))) := by
+  rintro ⟨seed⟩
+  have h := Fintype.card_congr seed
+  simp at h
+
+/-- A two-server scheme with no queries, whose one-bit answers are the first record. -/
+private abbrev oneBitInput : PIRScheme 2 2 where
+  Seed := Unit
+  State := Unit
+  qlen := fun _ => 0
+  alen := fun _ => 1
+  query := fun _ _ => ((), fun _ => 0)
+  answer := fun _ db _ => fun _ => db 0
+  reconstruct := fun _ x => x 0 0
+
+/-- The seed has the size of two independent one-bit masks, but all four servers receive
+the first mask only. -/
+private abbrev paddedShared : PIRScheme 2 4 where
+  Seed := Bits 1 × Bits 1
+  State := Unit
+  qlen := fun _ => 1
+  alen := fun _ => 1
+  query := fun _ ω => ((), fun _ => ω.1)
+  answer := fun _ _ _ _ => 0
+  reconstruct := fun _ a => ∑ b, a b 0
+
+/-- The seed count admits a relabeling as two independent masks, so the shared mask is
+excluded by the query equation of the independent-mask branch of `lem_doubling_compile` and not by the seed count. -/
+example : Nonempty (paddedShared.Seed ≃
+    oneBitInput.Seed × ((b : Fin 2) → Bits (oneBitInput.alen b))) :=
+  ⟨Fintype.equivOfCardEq (by simp)⟩
+
+/-- Whatever the server labels, reconstruction coefficients and seed relabeling, the query
+equation fails: on the seed whose masks are `1` at server `0` and `0` at server `1`, the
+servers `(0, 0)` and `(1, 0)` would have to receive different bits, but they receive the
+same mask. -/
+example : ¬ ∃ (party : Fin 2 × F2 ≃ Fin 4)
+    (c : oneBitInput.State → (b : Fin 2) → Bits (oneBitInput.alen b))
+    (hQ : ∀ b e, paddedShared.qlen (party (b, e)) = oneBitInput.qlen b + oneBitInput.alen b)
+    (seed : paddedShared.Seed ≃ oneBitInput.Seed × ((b : Fin 2) → Bits (oneBitInput.alen b))),
+    ∀ i ω b e,
+      let (st, q) := oneBitInput.query i (seed ω).1
+      (paddedShared.query i ω).2 (party (b, e)) ∘ Fin.cast (hQ b e).symm =
+        Fin.append (q b) ((seed ω).2 b + e • c st b) := by
+  rintro ⟨party, c, hQ, seed, h⟩
+  let ω := seed.symm ((), fun b _ => if b = 0 then 1 else 0)
+  have k0 := congrFun (h 0 ω 0 0) 0
+  have k1 := congrFun (h 0 ω 1 0) 0
+  have hω : (seed ω).2 = fun b _ => if b = 0 then 1 else 0 := by
+    simp [ω]
+  simp only [zero_smul, add_zero, Function.comp_apply] at k0 k1
+  rw [hω] at k0 k1
+  have app (q : Fin 0 → F2) (v : Fin 1 → F2) : Fin.append q v (0 : Fin (0 + 1)) = v 0 :=
+    Fin.append_right q v 0
+  change ω.1 _ = _ at k0
+  change ω.1 _ = _ at k1
+  rw [app] at k0 k1
+  simp only [ite_true, show ¬ ((1 : Fin 2) = 0) from by decide, ite_false] at k0 k1
+  exact one_ne_zero (k0.symm.trans k1)
+
+private abbrev cyclicInput : PIRScheme 2 3 where
+  Seed := Unit
+  State := Fin 2
+  qlen := fun _ => 0
+  alen := ![2, 0, 0]
+  query := fun i _ => (i, fun _ => 0)
+  answer := fun b db _ j => if hb : b = 0 then db (Fin.cast (by rw [hb]; rfl) j) else 0
+  reconstruct := fun i a => a 0 i
+
+/-- Translate the first query by a fixed nonzero vector and undo that translation in its
+answer. Server 2 still receives the unmodified mask. -/
+private abbrev translatedCyclic : PIRScheme 2 3 where
+  Seed := Bits 2
+  State := Unit
+  qlen b := cyclicInput.qlen b + cyclicInput.qlen (b + 1) +
+    cyclicInput.alen b + cyclicInput.alen (b + 1)
+  alen := fun _ => 1
+  query := fun i m => ((), fun b =>
+    if hb : b = 0 then (m + Pi.single i 1 + Pi.single 0 1) ∘ Fin.cast (by rw [hb]; rfl)
+    else if hb : b = 2 then m ∘ Fin.cast (by rw [hb]; rfl) else 0)
+  answer := fun b db q _ =>
+    if hb : b = 0 then dotProduct (q ∘ Fin.cast (by rw [hb]; rfl) + Pi.single 0 1) db
+    else if hb : b = 2 then dotProduct (q ∘ Fin.cast (by rw [hb]; rfl)) db else 0
+  reconstruct := fun _ a => ∑ b, a b 0
+
+/-- At target zero and zero mask, server 2 fixes the first mask to zero. The first
+reconstruction coefficient is one, so the required first query bit is one as well. -/
+example : ¬ ∃ (c : cyclicInput.State → (b : Fin 3) → Bits (cyclicInput.alen b))
+    (seed : translatedCyclic.Seed ≃ cyclicInput.Seed × ((b : Fin 3) → Bits (cyclicInput.alen b))),
+    (∀ st x, cyclicInput.reconstruct st x = ∑ b, dotProduct (c st b) (x b)) ∧
+    ∀ i ω b,
+      let (st, q) := cyclicInput.query i (seed ω).1
+      (translatedCyclic.query i ω).2 b =
+        Fin.append (Fin.append (Fin.append (q b) (q (b + 1))) (c st b + (seed ω).2 b))
+          ((seed ω).2 (b + 1)) := by
+  rintro ⟨c, seed, hRec, hQuery⟩
+  let x (b : Fin 3) : Bits (cyclicInput.alen b) :=
+    fun j => if hb : b = 0 then (Pi.single 0 (1 : F2) : Bits 2) (Fin.cast (by rw [hb]; rfl) j)
+      else 0
+  have hCoeff := hRec 0 x
+  rw [Fin.sum_univ_three] at hCoeff
+  change (1 : F2) = c 0 0 (0 : Fin 2) * 1 + c 0 0 (1 : Fin 2) * 0 + 0 + 0 at hCoeff
+  simp only [mul_one, mul_zero, add_zero] at hCoeff
+  have hMask := congrFun (hQuery 0 0 2) (0 : Fin 2)
+  change (0 : F2) = (seed 0).2 0 (0 : Fin 2) at hMask
+  have hFirst := congrFun (hQuery 0 0 0) (0 : Fin 2)
+  change (0 : F2) = c 0 0 (0 : Fin 2) + (seed 0).2 0 (0 : Fin 2) at hFirst
+  rw [← hCoeff, ← hMask, add_zero] at hFirst
+  exact zero_ne_one hFirst
+
 end DesignPIR.Sanity

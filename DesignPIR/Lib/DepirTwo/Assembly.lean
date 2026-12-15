@@ -1,5 +1,7 @@
 import DesignPIR.Statements.Tower
+import DesignPIR.Lib.Legacy.Statements.Tower
 import DesignPIR.Statements.Truncation
+import DesignPIR.Lib.Legacy.Statements.Truncation
 import DesignPIR.Lib.DepirTwo.Bounds
 import DesignPIR.Lib.DepirTwo.Scheme
 
@@ -9,7 +11,7 @@ namespace DesignPIR.Lib.DepirTwo
 
 /-- The tower gives a single eventual communication bound for every scheme with its query,
 answer and reconstruction equations. -/
-theorem lagrange_tower_bounds (lagrange : Statements.cor_lagrange_tower) :
+theorem lagrange_tower_bounds (lagrange : Legacy.Statements.cor_lagrange_tower) :
     ∃ (C : ℝ) (n₀ : ℕ), 0 < C ∧ 2 ≤ n₀ ∧
       ∀ n ≥ n₀, Real.logb 2 (n : ℝ) ≤ lagrangeWidth (firstTreeStage n) ∧
         (2 : ℝ) ^ firstTreeStage n < 1 + Real.logb 2 (n : ℝ) ∧
@@ -58,7 +60,7 @@ theorem recordEmbedding_nonempty {n j : ℕ} (hn : 0 < n)
 /-- A concrete scheme inherits the DE-PIR conclusion from the tabulation equations with any
 valid truncation data and block summaries. -/
 theorem TabulatedSchemeLayout.depirTwoConclusion
-    (tabulate : Statements.lem_tabulated_answer) {n jStar : ℕ} {ε C : ℝ}
+    (tabulate : Legacy.Statements.lem_tabulated_answer) {n jStar : ℕ} {ε C : ℝ}
     (hn : 0 < n) (hε : 0 ≤ ε) (hjStar : 1 ≤ jStar) (hj : jStar < firstTreeStage n)
     (hstage : (truncationConstant jStar : ℝ) + 2 * jStar + 3 ≤ ε * 2 ^ jStar)
     (hwidth : (2 : ℝ) ^ firstTreeStage n < 1 + Real.logb 2 (n : ℝ))
@@ -86,8 +88,8 @@ theorem TabulatedSchemeLayout.depirTwoConclusion
 /-- The DE-PIR conclusion for a specified scheme, with a fixed choice of nodes, truncation
 construction, summary layout and tabulation addresses. -/
 theorem depirTwoConclusion_of_valid_nodes
-    (truncation : Statements.prop_truncation) (block : Statements.lem_block_summary)
-    (tabulate : Statements.lem_tabulated_answer) {n jStar : ℕ} {ε C : ℝ}
+    (truncation : Legacy.Statements.prop_truncation) (block : Legacy.Statements.lem_block_summary)
+    (tabulate : Legacy.Statements.lem_tabulated_answer) {n jStar : ℕ} {ε C : ℝ}
     (hn : 0 < n) (hε : 0 ≤ ε) (hjStar : 1 ≤ jStar) (hj : jStar < firstTreeStage n)
     (hstage : (truncationConstant jStar : ℝ) + 2 * jStar + 3 ≤ ε * 2 ^ jStar)
     (hwidth : (2 : ℝ) ^ firstTreeStage n < 1 + Real.logb 2 (n : ℝ))
@@ -112,8 +114,8 @@ theorem depirTwoConclusion_of_valid_nodes
 
 /-- For any valid choice of nodes, construct a scheme in the padded storage layout. -/
 theorem exists_tabulatedScheme_conclusion
-    (truncation : Statements.prop_truncation) (block : Statements.lem_block_summary)
-    (tabulate : Statements.lem_tabulated_answer) {n jStar : ℕ} {ε C : ℝ}
+    (truncation : Legacy.Statements.prop_truncation) (block : Legacy.Statements.lem_block_summary)
+    (tabulate : Legacy.Statements.lem_tabulated_answer) {n jStar : ℕ} {ε C : ℝ}
     (hn : 0 < n) (hε : 0 ≤ ε) (hjStar : 1 ≤ jStar) (hj : jStar < firstTreeStage n)
     (hstage : (truncationConstant jStar : ℝ) + 2 * jStar + 3 ≤ ε * 2 ^ jStar)
     (hrecord : Real.logb 2 (n : ℝ) ≤ lagrangeWidth (firstTreeStage n))

@@ -39,7 +39,7 @@ set_option maxHeartbeats 3500000 in
 open Classical in
 theorem canonical_leaf_summaries_execBounded
     {n t jStar W j r lookupDepth : ℕ} {mode : ServerSetupMode} {b : Fin (t + 1)} (hMode : mode ≠ .prep)
-    (tower : Statements.lem_tower) (trunc : Statements.prop_truncation) (hStar : 1 ≤ jStar)
+    (tower : Legacy.Statements.lem_tower) (trunc : Legacy.Statements.prop_truncation) (hStar : 1 ≤ jStar)
     (u : TaskAt n (firstTreeStage n) jStar (serverLeafLevel t b) j) (hj : jStar < j)
     (hu : CanonicalTaskAncestry (configuration tower trunc hStar) u)
     (κ : u.I) (p : TabulationPair u.Alphabet ((configuration tower trunc hStar).stage j hj).labels)

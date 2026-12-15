@@ -143,7 +143,7 @@ theorem scheme_storageLength (b : Fin (t + 1)) (ℓ : ℕ)
   exact (congrArg DepirStoredServer.storedLength hs).trans (u.leaf_storage cfg h)
 
 /-- The frozen per-leaf budgets hold for this scheme, with equality for the padded storage. -/
-theorem scheme_leaf_bounds (htree : Statements.lem_depir_tree) (b : Fin (t + 1)) :
+theorem scheme_leaf_bounds (htree : Legacy.Statements.lem_depir_tree) (b : Fin (t + 1)) :
     let r := Nat.clog 2 (t + 1)
     let J := firstTreeStage n
     let P := scheme cfg n t hn ht hJ
@@ -165,7 +165,7 @@ theorem scheme_leaf_bounds (htree : Statements.lem_depir_tree) (b : Fin (t + 1))
 end BalancedScheme
 
 /-- The tree's correctness, privacy and numerical bounds all concern the one padded scheme. -/
-theorem scheme_conclusion (htree : Statements.lem_depir_tree) (hcounts : Statements.lem_depir_counts)
+theorem scheme_conclusion (htree : Legacy.Statements.lem_depir_tree) (hcounts : Statements.lem_depir_counts)
     {n t jStar : ℕ} (cfg : Configuration jStar) (hn : 4 ≤ n) (ht : 2 ≤ t)
     (hJ : Nat.clog 2 (t + 1) * jStar < firstTreeStage n) {ε : ℝ} (hε : 0 < ε)
     (hCut : stageCondition t ε jStar)

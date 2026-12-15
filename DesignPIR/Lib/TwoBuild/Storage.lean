@@ -154,7 +154,7 @@ theorem storageScheme_toPIRScheme {n : ℕ} (s : Storage n)
   rfl
 
 /-- Correct reading from the tabulation gives the composed answer of the Lagrange tower. -/
-theorem paddedStorage_answer (tabulate : Statements.lem_tabulated_answer) {n jStar : ℕ}
+theorem paddedStorage_answer (tabulate : Legacy.Statements.lem_tabulated_answer) {n jStar : ℕ}
     (hjStar : 1 ≤ jStar) (hj : jStar < firstTreeStage n) {labels : TruncationLabels (firstTreeStage n) jStar}
     {data : TruncationData labels} (hData : data.Valid (stageProjection (firstTreeStage n)))
     {S : BlockSummaryFamily F2 labels} (hS : S.Valid data)

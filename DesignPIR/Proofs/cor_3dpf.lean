@@ -1,6 +1,7 @@
 import DesignPIR.Proofs.thm_t_private
-import DesignPIR.Proofs.lem_cyclic_compile
+import DesignPIR.Lib.Legacy.Proofs.lem_cyclic_compile
 import DesignPIR.Statements.Codes
+import DesignPIR.Lib.Legacy.Statements.Codes
 import DesignPIR.Lib.CodeCors.Bounds
 import DesignPIR.Lib.CodeCors.DPF
 
@@ -17,7 +18,7 @@ theorem cor_3dpf : Statements.cor_3dpf := by
   obtain ⟨G, hG, hL, T, hT, hheight, leaves, e, P, hPc, hPp, hPl, hPr, hLeaves, hSeed, hComm⟩ :=
     h (n + 1) (by omega)
   obtain ⟨Q, hQc, hQp, hQx, _, _, hQlen⟩ :=
-    lem_cyclic_compile (n + 1) P (by omega) hPc hPp hPr
+    Legacy.lem_cyclic_compile (n + 1) P (by omega) hPc hPp hPr
   have hquery (b : Fin 3) : Q.qlen b ≤ P.comm := by
     rw [hQlen]
     unfold Scheme.comm

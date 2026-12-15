@@ -1,4 +1,5 @@
 import DesignPIR.Defs.Designs
+import DesignPIR.Defs.DesignSchemeMaps
 
 /-!
 # Statements of “Preliminaries” and “Designs” used in the proof of `thm:main`
@@ -56,14 +57,28 @@ def lem_diff_basic : Prop :=
 /-- `thm:design-to-pir`, the PIR case ("In particular"): for a design `F` on `[w]` with
 dictionaries `𝒰* ⊇ 𝒰(F)` and `𝒜* ⊇ 𝒜(F)` and every `n ≤ 2^w`, there is a correct, private and
 linear two-server PIR scheme for `n` records with `F_2`-linear reconstruction, in which each server
-receives `cost_2(𝒰*)` bits and sends `cost_2(𝒜*)` bits. Parts (1) and (2), about general product
-tasks and the explicit form of the scheme, are not used in the proof of `thm:main`. -/
+receives `cost_2(𝒰*)` bits and sends `cost_2(𝒜*)` bits. The database is extended by zero away
+from the embedded records. The queries are the uniform seed tables and their point-selector
+shift. Both answers are design answers, and reconstruction adds their selected coordinates. -/
 def thm_design_to_pir : Prop :=
   ∀ (w : ℕ) (F : MLPoly (Fin w)), IsDesign F →
     ∀ U A : Finset (Finset (Fin w)), F.querySets ⊆ U → F.answerSets ⊆ A →
     ∀ n : ℕ, n ≤ 2 ^ w → ∃ P : PIRScheme n 2,
       P.Correct (pirTask n) ∧ P.TPrivate 1 ∧ P.LinearAnswers ∧ P.LinearReconstruction ∧
-      ∀ b, P.qlen b = cost 2 U ∧ P.alen b = cost 2 A
+      (∀ b, P.qlen b = cost 2 U ∧ P.alen b = cost 2 A) ∧
+      ∃ (record : Fin n ↪ Bits w) (state : Fin n → P.State)
+        (seed : P.Seed ≃ (TableCoordinate F2 U → F2))
+        (queryCoord : (b : Fin 2) → TableCoordinate F2 U ≃ Fin (P.qlen b))
+        (answerCoord : (b : Fin 2) → TableCoordinate F2 A ≃ Fin (P.alen b)),
+        (∀ i ω, (P.query i ω).1 = state i) ∧
+        P.ShiftedTableQueries seed queryCoord (fun i => selectorVector (pointSelectors (record i))) ∧
+        (∀ b db (q : Bits (P.qlen b)) c,
+          P.answer b db q (answerCoord b c) = designAnswer F
+            (fun z => ∑ i : Fin n, if record i = z then db i else 0)
+            (fun u => q (queryCoord b u)) c) ∧
+        ∀ i (x : (b : Fin 2) → Bits (P.alen b)), P.reconstruct (state i) x =
+          ∑ b : Fin 2, ∑ c : TableCoordinate F2 A,
+            x b (answerCoord b c) * selectorVector (pointSelectors (record i)) c
 
 /-- `lem:seed-design`: for every set `X` of `k ≥ 1` positions, `y_X` is a design on `X` with query
 cap `k`, answer cap `0` and table degree `1`. Its only term is `y_X`: answer set `∅` and one entry,

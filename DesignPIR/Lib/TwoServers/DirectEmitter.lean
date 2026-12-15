@@ -38,7 +38,7 @@ private theorem directClientLengths_le {n : ℕ}
     Nat.pow_log_le_self _ (by omega)
 
 set_option maxHeartbeats 2100000 in
-theorem canonicalWideDirectArrays (truncation : Statements.prop_truncation)
+theorem canonicalWideDirectArrays (truncation : Legacy.Statements.prop_truncation)
     {jStar : ℕ} (hjStar : 1 ≤ jStar) :
     ∃ k n₀, CanonicalWideDirectArrays twoServerBank truncation jStar hjStar
       (wideDirectPrepareCode jStar) (fun n => canonicalDirectPrepareTime n jStar) k n₀ 5 := by

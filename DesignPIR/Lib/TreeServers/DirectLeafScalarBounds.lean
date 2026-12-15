@@ -233,7 +233,7 @@ theorem direct_leaf_callback_time_le {t jStar : ℕ} (C : ℝ) :
 open Filter in
 /-- A preparation scratch bound leaves the complete direct callback below a fitted
 linear frontier. The direct probe only reads the prepared buffers. -/
-theorem eventually_direct_leaf_scratch_fits (htree : Statements.lem_depir_tree)
+theorem eventually_direct_leaf_scratch_fits (htree : Legacy.Statements.lem_depir_tree)
     (hcounts : Statements.lem_depir_counts) {t jStar : ℕ} (cfg : Configuration jStar)
     (ht : 2 ≤ t) (C : ℝ) :
     ∀ᶠ n : ℕ in atTop,

@@ -1,4 +1,5 @@
 import DesignPIR.Statements.Cds
+import DesignPIR.Lib.Legacy.Statements.Cds
 import DesignPIR.Lib.ForbiddenGraph.Construction
 
 namespace DesignPIR

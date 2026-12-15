@@ -1,5 +1,7 @@
 import DesignPIR.Statements.DepirTree
+import DesignPIR.Lib.Legacy.Statements.DepirTree
 import DesignPIR.Statements.Tower
+import DesignPIR.Lib.Legacy.Statements.Tower
 import DesignPIR.Lib.EveryChoice.DepirTree
 
 /-! Propagation of the query, output, component, and storage bounds down the masked tree. -/
@@ -10,7 +12,7 @@ open Finset
 open Classical
 
 /-- Monomial masks are counted by capped subsets of the set of target coordinates. -/
-theorem mask_coordinate_card_le (hTower : Statements.cor_lagrange_tower)
+theorem mask_coordinate_card_le (hTower : Legacy.Statements.cor_lagrange_tower)
     (X : Type) [Fintype X] [DecidableEq X] (e k : ℕ) :
     Fintype.card (MaskCoordinate X e k) ≤ (1 + Fintype.card X) ^ (e * k) := by
   let g : MaskCoordinate X e k → cappedDictionary (X := Fin (Fintype.card X)) (e * k) :=
@@ -25,7 +27,7 @@ theorem mask_coordinate_card_le (hTower : Statements.cor_lagrange_tower)
   exact hCard.trans (by simpa only [Nat.add_comm] using hTower.1 (Fintype.card X) (e * k))
 
 /-- The mask at the current stage meets the uniform next-level bounds. -/
-theorem node_card_le (hTower : Statements.cor_lagrange_tower)
+theorem node_card_le (hTower : Legacy.Statements.cor_lagrange_tower)
     {J jStar depth j e : ℕ} {X O : Type} [Fintype X] [DecidableEq X] [Fintype O]
     (hj : j ≤ J) (he : e ≤ 2 ^ jStar)
     (hX : Fintype.card X ≤ (depirLevelBounds J jStar depth).targetLength)
@@ -125,8 +127,8 @@ theorem tabulated_leaf_budget {DB Alphabet X I O : Type} [Fintype Alphabet]
 
 /-- Each step uses the same stage data, counts the child components, and propagates the
 corresponding numerical bounds to both children. -/
-theorem execution_leaf_budget (hTower : Statements.cor_lagrange_tower)
-    (hChildTask : Statements.lem_child_task) {DB : Type} [Finite DB] {J jStar r : ℕ}
+theorem execution_leaf_budget (hTower : Legacy.Statements.cor_lagrange_tower)
+    (hChildTask : Legacy.Statements.lem_child_task) {DB : Type} [Finite DB] {J jStar r : ℕ}
     (stages : (j : ℕ) → Option (DepirStageData j jStar)) (T : ServerTree) :
     ∀ {level j e : ℕ} {Alphabet X I O : Type} [Fintype Alphabet] [Fintype X] [DecidableEq X]
       [Fintype I] [Fintype O] {D : ℕ} {servers : Fin T.numLeaves → DepirStoredServer DB}
@@ -213,8 +215,8 @@ theorem execution_leaf_budget (hTower : Statements.cor_lagrange_tower)
       omega
 
 /-- The root starts with a binary alphabet and one output and component. -/
-theorem follows_leaf_budget (hTower : Statements.cor_lagrange_tower)
-    (hChildTask : Statements.lem_child_task)
+theorem follows_leaf_budget (hTower : Legacy.Statements.cor_lagrange_tower)
+    (hChildTask : Legacy.Statements.lem_child_task)
     {n s J jStar r : ℕ} {P : PreprocessedPIRScheme n s} {T : ServerTree}
     {leaves : Fin s ≃ Fin T.numLeaves} (h : P.followsMaskedTree T leaves J jStar)
     (hHeight : T.height ≤ r) (b : Fin s) :

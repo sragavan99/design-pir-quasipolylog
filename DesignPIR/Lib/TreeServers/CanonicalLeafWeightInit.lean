@@ -289,7 +289,7 @@ private theorem CanonicalLeafWeightInitAt.reg_after {depth J jStar level H span 
 /-- Initialization also keeps every ancestor scalar in slice 2. -/
 theorem CanonicalLeafWeightInitAt.ancestorRows {depth n J jStar level H span answer slot : ℕ}
     {x y : Data (canonicalLeafCallbackRegisters depth)}
-    {tower : Statements.lem_tower} {trunc : Statements.prop_truncation} {hStar : 1 ≤ jStar}
+    {tower : Legacy.Statements.lem_tower} {trunc : Legacy.Statements.prop_truncation} {hStar : 1 ≤ jStar}
     (h : CanonicalLeafWeightInitAt depth J jStar level H span answer x y)
     (rows : CanonicalAncestorScalarRowsAt (n := n) (J := J) (level := level) tower trunc hStar H span slot x.mem)
     (hRoom : level * truncationBlocks J jStar ≤ span) :
@@ -302,7 +302,7 @@ theorem canonical_leaf_weight_init_preserving_execBounded
     {depth W L n jStar j level H span summaryBase : ℕ}
     {cfg : Configuration jStar} {u : TaskAt n (firstTreeStage n) jStar level j}
     (hj : jStar < j) (hLevel : level ≤ depth)
-    {trunc : Statements.prop_truncation} {hStar : 1 ≤ jStar}
+    {trunc : Legacy.Statements.prop_truncation} {hStar : 1 ≤ jStar}
     (κ : u.I) (p : TabulationPair u.Alphabet (cfg.stage j hj).labels)
     (query : Bits (targetLength (firstTreeStage n) jStar (level + 1)))
     {mode : ServerSetupMode} {input : List ℕ} {value : ℕ → Contribution (answerLeafLength n jStar level)}

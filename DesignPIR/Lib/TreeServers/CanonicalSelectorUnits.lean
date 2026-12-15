@@ -78,7 +78,7 @@ theorem canonical_recursive_selector_units
     (position : SelectorTarget X e j ≃ Fin N)
     {construction : TruncationConstruction labels} {data : TruncationData labels}
     {ψ : StageField j →ₗ[F2] F2} (hc : construction.Valid) (hd : construction.MatchesData data ψ)
-    (hs : IsSummaryLayout data S layout) (tower : Statements.lem_tower) (hjStar : 1 ≤ jStar)
+    (hs : IsSummaryLayout data S layout) (tower : Legacy.Statements.lem_tower) (hjStar : 1 ≤ jStar)
     (term : SelectorMatchingTerm jStar ((labels.path p.1).terminalAnswerSet ν))
     (regions : SelectorFactorRegions) (native : RecursiveSelectorProviderSlots header parent)
     (provider : Code Basis.standard parent) (words : Fin header → ℕ) (memory : ℕ → ℕ)

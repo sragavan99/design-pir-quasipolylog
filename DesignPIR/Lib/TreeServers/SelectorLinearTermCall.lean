@@ -179,7 +179,7 @@ theorem selector_matching_term_call_callback {Y : Type} [Fintype Y] [DecidableEq
     (writer : Fin 56 → Fin s) (termBank : Fin (r + 82) → Fin s)
     (masks stride : Fin s) (hTermBank : termBank.Injective)
     (hMaskSep : masks ≠ termBank 0) (hBankSep : ∀ i k, writer i ≠ termBank k)
-    (tower : Statements.lem_tower) (answer : Finset (Fin (lagrangeWidth j)))
+    (tower : Legacy.Statements.lem_tower) (answer : Finset (Fin (lagrangeWidth j)))
     (coord : Y ≃ Fin N)
     (entry : Finset (Fin (lagrangeWidth j)) → (Y → F2) →ₗ[F2] StageField j)
     (regions : ℕ → SelectorFactorRegions) (rowBase : ℕ) (hRows : ∀ i, (regions i).rows = rowBase)

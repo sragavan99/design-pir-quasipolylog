@@ -1,15 +1,14 @@
-import DesignPIR.Lib.Tasks.Scheme
+import DesignPIR.Lib.RDesign.Product
 import DesignPIR.Proofs.lem_shift_identity
-import DesignPIR.Statements.Tasks
 
 namespace DesignPIR
 
 theorem thm_design_to_pir_1 : Statements.thm_design_to_pir_1 := by
-  intro w F hF U A hU hA Alphabet _ hAlphabet DB I _ _ D hD h ξ
+  intro w F hF U A hU hA Alphabet _ diamond DB I _ _ D hD h ξ
   let _ : DecidableEq Alphabet := Classical.decEq Alphabet
-  obtain ⟨P, hCorrect, hUniform, hPrivate, hLengths, _⟩ :=
-    Lib.Tasks.exists_productScheme lem_shift_identity
-      w F hF U A hU hA Alphabet (Classical.choice hAlphabet) DB I D hD h ξ
-  exact ⟨P, hCorrect, hUniform, hPrivate, hLengths⟩
+  obtain ⟨hCorrect, hUniform, hPrivate, hLengths, _, _, _, hMaps⟩ :=
+    Lib.RDesign.product_scheme_spec F U A hD h diamond ξ lem_shift_identity hF hU hA
+  exact ⟨Lib.Tasks.productScheme F U A hD h diamond ξ, hCorrect, hUniform, hPrivate,
+    hLengths, hMaps⟩
 
 end DesignPIR

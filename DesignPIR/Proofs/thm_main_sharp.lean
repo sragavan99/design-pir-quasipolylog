@@ -1,7 +1,7 @@
 import DesignPIR.Lib.Main.CommunicationBound
 import DesignPIR.Lib.Sharp.Constants
 import DesignPIR.Proofs.prop_general_schedule
-import DesignPIR.Proofs.thm_design_to_pir
+import DesignPIR.Lib.Legacy.Proofs.thm_design_to_pir
 import DesignPIR.Proofs.thm_row_poly_finer
 
 /-! Proof of `thm:main-sharp` from the general schedule at slope `7 + finerLambda`. -/
@@ -25,7 +25,7 @@ theorem thm_main_sharp : Statements.thm_main_sharp := by
     rw [Real.rpow_natCast] at h
     exact_mod_cast h
   obtain ⟨P, hcorrect, hprivate, hanswers, hreconstruction, hlengths⟩ :=
-    thm_design_to_pir w G hG G.querySets G.answerSets (Finset.Subset.refl _)
+    Legacy.thm_design_to_pir w G hG G.querySets G.answerSets (Finset.Subset.refl _)
       (Finset.Subset.refl _) n hn_pow
   refine ⟨P, hcorrect, hprivate, hanswers, hreconstruction, ?_⟩
   have hcomm : P.comm = 2 * (cost 2 G.querySets + cost 2 G.answerSets) := by

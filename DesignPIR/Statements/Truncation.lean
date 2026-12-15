@@ -1,4 +1,5 @@
 import DesignPIR.Defs.Truncation
+import DesignPIR.Defs.TruncationWithGenerators
 
 /-! # Interpolation and truncation statements from “Doubly-efficient PIR” -/
 
@@ -19,68 +20,81 @@ def lem_interp_functional : Prop :=
       ∑ x : nodes, MvPolynomial.C (σ := σ) (interpolationWeight θ ψ nodes x) *
         g.eval₂ (MvPolynomial.map (algebraMap F2 E)) (MvPolynomial.C (x : E))
 
-/-- `lem:lowering-interp`. For every set of interpolation nodes of the given size, a lowering
-step has interpolation data on exactly these nodes, common to all resulting answer sets below
-`ℓ`, with the given coordinate support. The interpolation formulas identify the weights and
-maps. The paper's proof works for any such set ("let `Ξ_ℓ` be any set"), and the subsection
-"Running times" fixes one. The second part says the same of every data on a node set of this
-size that follows the formulas, so data computed from a fixed node set are valid as they stand. -/
+/-- `lem:lowering-interp`. For every choice of generators, there are interpolation
+data using the specified number of nodes. The same weights and maps work for all
+resulting answer sets of size below `ℓ`. The proof works for any node set of the
+required size. Every such data following the weight and map formulas satisfy the
+coefficient identity and coordinate support conditions. -/
 def lem_lowering_interp : Prop :=
-  ∀ (j ℓ : ℕ), 2 ≤ j → j + 1 ≤ ℓ → ℓ ≤ 2 * j - 1 →
+  ∀ (choices : LagrangeFieldChoices) (j ℓ : ℕ), 2 ≤ j → j + 1 ≤ ℓ → ℓ ≤ 2 * j - 1 →
+    (∃ data : LoweringInterpolationData j, data.ValidWith choices ℓ ∧ data.FollowsFormulaWith choices ℓ) ∧
     (∀ nodes : Finset (StageField j), nodes.card = 1 + (2 ^ j + 1) * (ℓ - 1) →
       ∃ data : LoweringInterpolationData j,
-        data.nodes = nodes ∧ data.Valid ℓ ∧ data.FollowsFormula ℓ) ∧
+        data.nodes = nodes ∧ data.ValidWith choices ℓ ∧ data.FollowsFormulaWith choices ℓ) ∧
     ∀ data : LoweringInterpolationData j, data.nodes.card = 1 + (2 ^ j + 1) * (ℓ - 1) →
-      data.FollowsFormula ℓ → data.Valid ℓ
+      data.FollowsFormulaWith choices ℓ → data.ValidWith choices ℓ
 
-/-- `lem:stage-expansion`. For every valid choice of interpolation nodes, every stage after
-the seed has a bounded family of labels expressing each coefficient through products of two
-coefficients of the preceding stage. The stage labels index the valid traces through the
-lowering steps, whose interpolation data use the chosen nodes. The second part says that
-every stage data recorded by a valid trace are valid, whatever the order of the stage labels
-and whatever node sets of the right sizes the lowering steps use. -/
+/-- `lem:stage-expansion`. For every choice of generators, every stage after the seed
+has a bounded family of labels expressing each coefficient through products of two
+coefficients of the preceding stage. The labels index the valid traces through the
+scheduled lowerings. The interpolation data can use any node sets of the required
+sizes for those steps. Every valid trace gives valid stage data. -/
 def lem_stage_expansion : Prop :=
-  (∀ ξ : NodeChoice, ξ.Valid → ∀ j : ℕ, ∃ data : StageExpansionData j, data.Valid ∧
-    ∃ trace : StageExpansionTrace data, trace.Valid ∧ trace.UsesNodes ξ) ∧
-  ∀ (j : ℕ) (data : StageExpansionData j) (trace : StageExpansionTrace data),
-    trace.Valid → data.Valid
+  ∀ (choices : LagrangeFieldChoices) (j : ℕ),
+    (∃ (data : StageExpansionData j) (trace : StageExpansionTrace data),
+      data.ValidWith choices ∧ trace.ValidWith choices) ∧
+    (∀ ξ : NodeChoice, ξ.ValidStageLowerings j →
+      ∃ (data : StageExpansionData j) (trace : StageExpansionTrace data),
+        data.ValidWith choices ∧ trace.ValidWith choices ∧ trace.UsesNodes ξ) ∧
+    ∀ (data : StageExpansionData j) (trace : StageExpansionTrace data),
+      trace.ValidWith choices → data.ValidWith choices
 
-/-- `lem:two-children`. Starting at stage two, for every set of child nodes of the given size,
-the label family can be fixed independently of the top functional, and the two factors of each
-summand can be evaluated over the preceding stage's field after applying the child maps and
-functionals determined by the basis index and two nodes of the label, taken from exactly this
-set. The second part says that, for every valid stage expansion (including one that does not
-come from lowering traces), every valid trace, whatever the order of its labels and its node set
-of the right size, gives, for every functional, valid data matching it (`MatchesData`). -/
+/-- `lem:two-children`. For every choice of generators and valid expansion at stage two
+or later, a label family exists independently of the top functional. The construction
+can use any supplied child node set of the required size. Each factor is evaluated over
+the preceding stage's field using the maps and functionals from the label's basis index
+and two nodes. Every valid trace gives valid data matching it for every top functional. -/
 def lem_two_children : Prop :=
-  ∀ (j : ℕ), 1 ≤ j →
+  ∀ (choices : LagrangeFieldChoices) (j : ℕ), 1 ≤ j →
+    (∀ stage : StageExpansionData j, stage.ValidWith choices →
+      ∃ (labels : TwoChildrenLabels stage) (trace : TwoChildrenTrace labels),
+        trace.Valid ∧ ∀ ψ : StageField (j + 1) →ₗ[F2] F2,
+          ∃ data : TwoChildrenData labels,
+            data.ValidWith choices ψ ∧ trace.MatchesDataWith choices data ψ) ∧
     (∀ nodes : Finset (StageField j),
       nodes.card = 1 + 2 ^ j * (stageFieldDegree (j + 1) - 1) →
-      ∀ stage : StageExpansionData j, stage.Valid →
+      ∀ stage : StageExpansionData j, stage.ValidWith choices →
       ∃ (labels : TwoChildrenLabels stage) (trace : TwoChildrenTrace labels),
         trace.nodes = nodes ∧ trace.Valid ∧
         ∀ ψ : StageField (j + 1) →ₗ[F2] F2,
-          ∃ data : TwoChildrenData labels, data.Valid ψ ∧ trace.MatchesData data ψ) ∧
-    ∀ stage : StageExpansionData j, stage.Valid →
+          ∃ data : TwoChildrenData labels,
+            data.ValidWith choices ψ ∧ trace.MatchesDataWith choices data ψ) ∧
+    ∀ stage : StageExpansionData j, stage.ValidWith choices →
       ∀ (labels : TwoChildrenLabels stage) (trace : TwoChildrenTrace labels), trace.Valid →
         ∀ (ψ : StageField (j + 1) →ₗ[F2] F2) (data : TwoChildrenData labels),
-          trace.MatchesData data ψ → data.Valid ψ
+          trace.MatchesDataWith choices data ψ → data.ValidWith choices ψ
 
-/-- `prop:truncation`. For every valid choice of interpolation nodes, between stages `j` and
-`jStar`, a bounded path-label family with disjoint terminal blocks works for every top
-functional. The labels and factors come from the binary recursion on the chosen nodes, and
-its coefficient expansion evaluates the original binary coefficient when the functional is
-`π_j`. The second part says that every valid construction, whatever the orders of its stage,
-child and path labels and whatever node sets of the right sizes its stages use, gives valid
-data for every functional. -/
+/-- `prop:truncation`. For every choice of generators and terminal-block numbering,
+a bounded family of path labels between stages `j` and `jStar` has disjoint terminal
+blocks and works for every top functional. The labels and factors come from a binary
+recursion using any supplied node sets of the required sizes between those stages.
+The expansion evaluates the original binary coefficient at the functional `π_j`.
+Every valid construction gives valid data for each functional, with any order of
+the stage, child and path labels. -/
 def prop_truncation : Prop :=
-  (∀ ξ : NodeChoice, ξ.Valid → ∀ (j jStar : ℕ), 1 ≤ jStar → jStar < j →
-    ∃ (labels : TruncationLabels j jStar) (construction : TruncationConstruction labels),
-      construction.Valid ∧ construction.UsesNodes ξ ∧ ∀ ψ : StageField j →ₗ[F2] F2,
-        ∃ data : TruncationData labels, data.Valid ψ ∧ construction.MatchesData data ψ) ∧
-  ∀ (j jStar : ℕ), 1 ≤ jStar → jStar < j →
-    ∀ (labels : TruncationLabels j jStar) (construction : TruncationConstruction labels),
-      construction.Valid → ∀ (ψ : StageField j →ₗ[F2] F2) (data : TruncationData labels),
-        construction.MatchesData data ψ → data.Valid ψ
+  ∀ (choices : LagrangeFieldChoices) (j jStar : ℕ), 1 ≤ jStar → jStar < j →
+    ∀ order : TruncationBlockOrder j jStar,
+      (∃ (labels : TruncationLabels j jStar) (construction : TruncationConstruction labels),
+        construction.ValidWith choices order ∧ ∀ ψ : StageField j →ₗ[F2] F2,
+          ∃ data : TruncationData labels,
+            data.ValidWith choices ψ ∧ construction.MatchesDataWith choices data ψ order) ∧
+      (∀ ξ : NodeChoice, ξ.ValidTruncation j jStar →
+        ∃ (labels : TruncationLabels j jStar) (construction : TruncationConstruction labels),
+          construction.ValidWith choices order ∧ construction.UsesNodes ξ ∧
+          ∀ ψ : StageField j →ₗ[F2] F2, ∃ data : TruncationData labels,
+            data.ValidWith choices ψ ∧ construction.MatchesDataWith choices data ψ order) ∧
+      ∀ (labels : TruncationLabels j jStar) (construction : TruncationConstruction labels),
+        construction.ValidWith choices order → ∀ (ψ : StageField j →ₗ[F2] F2) (data : TruncationData labels),
+          construction.MatchesDataWith choices data ψ order → data.ValidWith choices ψ
 
 end DesignPIR.Statements

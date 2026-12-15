@@ -112,7 +112,7 @@ theorem widePrepFoldProgram_executesList {r W n jStar T len : ℕ} {input : List
 
 /-- Preprocessing work left to a region callback. The callback runs on an input containing
 the original database and advances the canonical padded storage by one candidate region. -/
-def WideCanonicalPrepEmitter {r : ℕ} (bank : Fin 64 → Fin r) (truncation : Statements.prop_truncation) (jStar : ℕ) (hjStar : 1 ≤ jStar)
+def WideCanonicalPrepEmitter {r : ℕ} (bank : Fin 64 → Fin r) (truncation : Legacy.Statements.prop_truncation) (jStar : ℕ) (hjStar : 1 ≤ jStar)
     (emit : Code Basis.standard r) (cost : ℕ → ℕ) (k n₀ : ℕ) : Prop :=
   ∀ n ≥ n₀, ∀ hJ : jStar < firstTreeStage n, ∀ W, logWidth k n ≤ W →
     ∀ (b : Fin 2) (db : Bits n),
@@ -124,7 +124,7 @@ set_option maxHeartbeats 1000000 in
 /-- Any region callback satisfying the canonical output and work specifications gives
 the preprocessing role of the fixed two-server scheme. -/
 theorem canonicalPrepWithin_of_wide_emitter {r : ℕ} (bank : Fin 64 → Fin r)
-    (hbank : Function.Injective bank) (truncation : Statements.prop_truncation)
+    (hbank : Function.Injective bank) (truncation : Legacy.Statements.prop_truncation)
     {jStar : ℕ} (hjStar : 1 ≤ jStar) {emit : Code Basis.standard r}
     {cost : ℕ → ℕ} {k n₀ : ℕ} {K : ℝ}
     (hcallback : WideCanonicalPrepEmitter bank truncation jStar hjStar emit cost k n₀)

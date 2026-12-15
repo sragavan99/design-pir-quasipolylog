@@ -64,7 +64,7 @@ theorem recursive_genuine_selector_factor_execBounded
     (data : TruncationData labels) (κ : I) (p : TabulationPair Alphabet labels)
     (ν : Fin (truncationBlocks j jStar)) (σ : Fin (lagrangeWidth jStar) → Alphabet)
     (letter : Alphabet ≃ Fin (2 ^ m)) (position : SelectorTarget X e j ≃ Fin N)
-    (construction : TruncationConstruction labels) (hValid : construction.Valid) (tower : Statements.lem_tower)
+    (construction : TruncationConstruction labels) (hValid : construction.Valid) (tower : Legacy.Statements.lem_tower)
     (banks : RecursiveSelectorFactorBanks parent) (place : RecursiveSelectorFactorPlacement banks)
     (provider : Code Basis.standard parent) (ready : Data banks.size → Prop)
     (prepared : Data banks.size → Data banks.size → Prop) {x : Data banks.size}

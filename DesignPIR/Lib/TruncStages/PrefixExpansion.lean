@@ -171,7 +171,7 @@ theorem TracePrefix.Expands.succ {j n : ℕ}
       by_cases ht : t.1.answer.card = loweringSize j n ∧ b ⊂ t.1.answer <;> simp [ht]
 
 
-theorem tracePrefix_expands_zero (htower : Statements.lem_tower) (hcube : Statements.lem_boolean_cube)
+theorem tracePrefix_expands_zero (htower : Legacy.Statements.lem_tower) (hcube : Statements.lem_boolean_cube)
     {j : ℕ} (lowerings : Fin j → LoweringInterpolationData (j + 1)) :
     TracePrefix.Expands lowerings (Nat.zero_le j) := by
   classical
@@ -207,7 +207,7 @@ theorem tracePrefix_expands_zero (htower : Statements.lem_tower) (hcube : Statem
   · intro _
     rfl
 
-theorem tracePrefix_expands (htower : Statements.lem_tower) (hcube : Statements.lem_boolean_cube)
+theorem tracePrefix_expands (htower : Legacy.Statements.lem_tower) (hcube : Statements.lem_boolean_cube)
     {j n : ℕ} (lowerings : Fin j → LoweringInterpolationData (j + 1))
     (hL : ∀ k : Fin j, (lowerings k).Valid (loweringSize j k.val)) (hn : n ≤ j) :
     TracePrefix.Expands lowerings hn := by
@@ -216,7 +216,7 @@ theorem tracePrefix_expands (htower : Statements.lem_tower) (hcube : Statements.
   | succ n ih => exact TracePrefix.Expands.succ (hL _) (ih (Nat.le_of_succ_le hn))
 
 open Classical in
-theorem tracePrefix_expands_tower (htower : Statements.lem_tower) (hcube : Statements.lem_boolean_cube)
+theorem tracePrefix_expands_tower (htower : Legacy.Statements.lem_tower) (hcube : Statements.lem_boolean_cube)
     {j : ℕ} (lowerings : Fin j → LoweringInterpolationData (j + 1))
     (hL : ∀ k : Fin j, (lowerings k).Valid (loweringSize j k.val))
     (b : StageAnswer j) (y : StageEntries (j + 1)) :

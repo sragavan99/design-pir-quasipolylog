@@ -1,4 +1,5 @@
 import DesignPIR.Statements.Codes
+import DesignPIR.Lib.Legacy.Statements.Codes
 import DesignPIR.Proofs.thm_loglog_servers
 import DesignPIR.Proofs.thm_s_servers
 import DesignPIR.Proofs.cor_s_servers_tradeoff

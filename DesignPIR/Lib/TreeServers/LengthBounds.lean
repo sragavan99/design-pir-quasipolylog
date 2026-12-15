@@ -175,7 +175,7 @@ theorem level_lengths_le_comm {n t jStar level : ℕ} (cfg : Configuration jStar
     exact (Nat.le_add_left _ _).trans (le_comm_of_leaf P b)
 
 /-- The tree's communication eventually fits below the original database length. -/
-theorem eventually_comm_le_database (htree : Statements.lem_depir_tree)
+theorem eventually_comm_le_database (htree : Legacy.Statements.lem_depir_tree)
     (hcounts : Statements.lem_depir_counts) {t jStar : ℕ} (cfg : Configuration jStar) (ht : 2 ≤ t) :
     ∀ᶠ n : ℕ in atTop,
       ∀ (hn : 2 ≤ n) (hJ : Nat.clog 2 (t + 1) * jStar < firstTreeStage n),

@@ -1,91 +1,68 @@
-import DesignPIR.Proofs.lem_depir_two_time
-import DesignPIR.Lib.TreeMain.Assembly
-import DesignPIR.Lib.TwoServers.DirectEmitter
+import DesignPIR.Statements.ServerTime
+import DesignPIR.Proofs.lem_client_time_1
+import DesignPIR.Lib.RTwoTime.DirectGeneratorCompose
 
 namespace DesignPIR
 
-open Cslib.WordRAM DesignPIR.WordRAM Lib Filter
+open Cslib.WordRAM DesignPIR.WordRAM
+open DesignPIR.Lib DesignPIR.Lib.RTwoTime DesignPIR.Lib.RTimingFacts Filter
+open DesignPIR.Lib.TwoServers
 
-/-- Prepare the exact geometry, summaries and terminal multipliers for the current
-canonical pair while retaining the packed query, database and answer prefix. -/
-theorem two_server_direct_prepare_gap (jStar : ℕ) (hjStar : 1 ≤ jStar) :
-    ∃ (r : ℕ) (bank : Fin 64 → Fin r) (prepare : Code Basis.standard r)
-      (cost : ℕ → ℕ) (k n₀ frontier m : ℕ) (C : ℝ),
-      Function.Injective bank ∧
-      TwoServers.CanonicalWideDirectArrays bank prop_truncation jStar hjStar prepare cost k n₀ frontier ∧
-      ∀ᶠ n : ℕ in atTop,
-        (cost n : ℝ) ≤ (n : ℝ) * (2 : ℝ) ^ (C * (firstTreeStage n : ℝ) ^ m) := by
-  obtain ⟨k, n₀, hprep⟩ := TwoServers.canonicalWideDirectArrays prop_truncation hjStar
-  exact ⟨160, TwoServers.twoServerBank, TwoServers.wideDirectPrepareCode jStar,
-    fun n => TwoServers.canonicalDirectPrepareTime n jStar, k, n₀, 5, 3, 93,
-    TwoServers.twoServerBank_inj, hprep, TwoServers.eventually_canonicalDirectPrepareTime_le hjStar⟩
+set_option maxHeartbeats 800000 in
+/-- The direct server evaluates the composed answer on the original packed database
+with the linear memory bound of lem:depir-no-prep-time, including the finite branch. -/
+theorem twoDirectBounds (ε : ℝ) (hε : 0 < ε) (hε₁ : ε ≤ 1) (jStar : ℕ)
+    (hjStar : 1 ≤ jStar) (hLeast : IsLeast (twoTimingStages ε) jStar) :
+    ∃ (Kserver KdirectAddr : ℝ) (rS : ℕ) (pS : Program Basis.standard rS), ∀ n ≥ 2,
+      let P := commonTwoScheme n jStar hjStar
+      ServerFromDBWithinAddressBound pS P ⌊KdirectAddr * (n : ℝ)⌋₊
+        ⌊Kserver * (n : ℝ) ^ (1 + ε)⌋₊ := by
+  obtain ⟨r, bank, emit, cost, _, _, _, m, C, hbank, hEmit, hCost⟩ :=
+    twoDirectEmitterBounds ε hε hε₁ jStar hjStar hLeast.1.2
+  obtain ⟨Kspace, N, _, hTail⟩ := paddedDirectTail bank hbank
+    ε hε hε₁ jStar hjStar hLeast.1.2 (m := m) (C := C) hEmit hCost
+  let work (n : ℕ) := (n : ℝ) ^ (1 + ε)
+  have hspace : ∀ n ≥ 2, 1 ≤ n := fun n hn => by omega
+  have hwork : ∀ n ≥ 2, 1 ≤ work n := by
+    intro n hn
+    exact Real.one_le_rpow (by exact_mod_cast (show 1 ≤ n by omega)) (by linarith)
+  obtain ⟨Ks, Ka, p, hp⟩ := twoServer_of_tail true jStar hjStar
+    (N := N) (Kspace := Kspace) (Ktime := 1 + (2 : ℝ) ^ ε)
+    (tail := wideServerFoldCode bank true jStar emit) (bank 0) (bank 1) (bank 22)
+    (fun h => (by decide : (0 : Fin 64) ≠ 1) (hbank h))
+    id work hspace hwork hTail
+  refine ⟨Ks, Ka, r, p, fun n hn => ?_⟩
+  let P := commonTwoScheme n jStar hjStar
+  have hInput (b : Fin 2) :
+      twoServerInput true P b = serverDBInput P.toPreprocessedPIRScheme b := rfl
+  simpa only [ServerFromDBWithinAddressBound, ← hInput, id_eq, work] using! hp n hn
 
-/-- The prepared arrays supply the bounded database scan for each valid pair. -/
-theorem two_server_direct_emitter_gap (jStar : ℕ) (hjStar : 1 ≤ jStar) :
-    ∃ (r : ℕ) (bank : Fin 64 → Fin r) (emit : Code Basis.standard r)
-      (cost : ℕ → ℕ) (k n₀ frontier m : ℕ) (C : ℝ),
-      Function.Injective bank ∧
-      TwoServers.CanonicalWideDirectEmitter bank prop_truncation jStar hjStar emit cost k n₀ frontier ∧
-      ∀ᶠ n : ℕ in atTop,
-        (cost n + 11 : ℝ) ≤ (n : ℝ) * (2 : ℝ) ^ (C * (firstTreeStage n : ℝ) ^ m) := by
-  obtain ⟨r, bank, prepare, cost, k, n₀, frontier, m, C, hbank, hprep, hcost⟩ :=
-    two_server_direct_prepare_gap jStar hjStar
-  obtain ⟨k', n', hemit⟩ :=
-    TwoServers.canonicalWideDirectEmitter_of_arrays bank hbank prop_truncation hjStar hprep
-  obtain ⟨m', C', hsteps⟩ := TwoServers.eventually_wideDirectArrayContributionCost_bound jStar cost hcost
-  exact ⟨r, bank, TwoServers.wideDirectArrayContributionCode bank jStar prepare,
-    TwoServers.directPreparedCost jStar (fun n => cost n + 9), k', n', frontier, m', C', hbank, hemit, hsteps⟩
-
-/-- The direct server scans the original database for each valid pair and keeps
-the current pair's workspace within a linear address frontier. -/
-theorem two_server_direct_gap (ε : ℝ) (hε : 0 < ε) (_hε1 : ε ≤ 1)
-    (jStar : ℕ) (hjStar : 1 ≤ jStar)
-    (hleast : IsLeast {j : ℕ | 1 ≤ j ∧
-      (truncationConstant j : ℝ) + 2 * j + 3 ≤ ε * 2 ^ j} jStar) :
-    ∃ (Kserver Kaddr : ℝ) (rS : ℕ) (pS : Program Basis.standard rS) (kS n₀ : ℕ), ∀ n ≥ n₀,
-      ServerFromDBWithin pS kS (TwoBuild.scheme prop_truncation n jStar hjStar)
-        ⌊Kserver * (n : ℝ) ^ (1 + ε)⌋₊ ⌊Kaddr * (n : ℝ)⌋₊ := by
-  obtain ⟨r, bank, emit, cost, k, n₀, frontier, m, C, hbank, hem, hcost⟩ :=
-    two_server_direct_emitter_gap jStar hjStar
-  obtain ⟨k', n', hrun⟩ :=
-    TwoServers.canonicalWideDirectWithin_of_emitter bank hbank prop_truncation hjStar hε hleast.1.2 hem hcost
-  exact ⟨1 + (2 : ℝ) ^ ε, frontier, r, TwoServers.wideServerFoldProgram bank true jStar emit, k', n', hrun⟩
-
-set_option maxHeartbeats 300000 in
+set_option maxHeartbeats 800000 in
 theorem lem_depir_no_prep_time : Statements.lem_depir_no_prep_time := by
-  obtain ⟨Cα, Ccomm, hbuild⟩ := two_server_conclusion_on_scheme
-  obtain ⟨Klengths, hlengths⟩ := TwoServers.two_server_lengths prop_truncation
-  obtain ⟨Cclient, hclientTime⟩ := TwoMain.exists_client_time_exponent (Ccomm + 1) Klengths
-  refine ⟨Cα, Ccomm, Cclient, fun ε hε hε1 => ?_⟩
-  obtain ⟨jStar, hjStar, nB, hleast, hα, hP⟩ := hbuild ε hε hε1
-  obtain ⟨Ks, Ka, rS, pS, kS, nS, hS⟩ := two_server_direct_gap ε hε hε1 jStar hjStar hleast
-  obtain ⟨Kp, rP, pP, kP, nP, hprep⟩ := lem_client_time_1_prep_on_scheme jStar hjStar
-  obtain ⟨rL, pL, kL, nL, hL⟩ := hlengths jStar hjStar
+  obtain ⟨Cα, Ccomm, htail⟩ := commonTwoScheme_tail
+  obtain ⟨Cclient, Klengths, htime⟩ := exists_two_length_exponent 100
+  refine ⟨Cα, Ccomm, Cclient, ?_⟩
+  intro ε hε hε₁
+  obtain ⟨jStar, hjStar, n₀, hLeast, hn₀, hα, htail⟩ := htail ε hε hε₁
   let α := DepirTwo.storageExponent ε jStar
-  let k := max kS (max kP kL)
-  let n₀ := max (max 4 nB) (max nS (max nP nL))
-  refine ⟨α, (2 : ℝ) ^ α, (2 : ℝ) ^ ε, Ks, Ka, Kp, jStar, rS, rP, rL, pS, pP, pL, k, n₀,
-    hleast, hα, by dsimp [n₀]; omega, ?_⟩
+  obtain ⟨Ks, KdirectAddr, rS, pS, hs⟩ := twoDirectBounds ε hε hε₁ jStar hjStar hLeast
+  obtain ⟨Kp, KprepAddr, rP, pP, hp⟩ := twoPrepBounds jStar hjStar
+  obtain ⟨KL, hL⟩ := commonLengthsWithin_on_scheme jStar hjStar
+  let Kaddr := max KprepAddr KL
+  refine ⟨α, (2 : ℝ) ^ α, (2 : ℝ) ^ ε, Ks, KdirectAddr, Kp, Kaddr, Klengths, rS, rP, 16, n₀,
+    pS, pP, commonLengthsProgram jStar, hα, hn₀, ?_⟩
   intro n hn
-  have hn4 : 4 ≤ n := by dsimp [n₀] at hn; omega
-  have hB : nB ≤ n := by dsimp [n₀] at hn; omega
-  have hSn : nS ≤ n := by dsimp [n₀] at hn; omega
-  have hPn : nP ≤ n := by dsimp [n₀] at hn; omega
-  have hLn : nL ≤ n := by dsimp [n₀] at hn; omega
-  let P := TwoBuild.scheme prop_truncation n jStar hjStar
-  have hc : P.DepirTwoConclusion α ε Ccomm ((2 : ℝ) ^ α) ((2 : ℝ) ^ ε) := hP n hB
-  have hcomm := DepirTwo.comm_le_of_per_server (P := P.toPIRScheme) (C := Ccomm) hn4
-    (fun b => (hc.2.2 b).1)
-  refine ⟨P, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · exact hc
-  · exact TwoBuild.scheme_isLagrange prop_truncation lem_block_summary lem_tabulated_answer n jStar hjStar
-  · intro b
-    exact TwoBuild.scheme_dlen prop_truncation n jStar hjStar b
-  · exact TwoBuild.scheme_common_storage prop_truncation n jStar hjStar
-  · exact TreeMain.serverFromDBWithin_mono (hS n hSn) (le_max_left _ _) le_rfl le_rfl
-  · intro b
-    exact TwoMain.runsWithin_mono (hprep n hPn b) ((le_max_left _ _).trans (le_max_right _ _)) le_rfl
-  · exact TwoMain.runsWithin_mono (hL n hLn) ((le_max_right _ _).trans (le_max_right _ _))
-      (hclientTime n hn4 P.toPIRScheme.comm hcomm)
+  let P := commonTwoScheme n jStar hjStar
+  have hFollow : P.FollowsCanonicalTwo ε := commonTwoScheme_followsCanonicalTwo hLeast
+  obtain ⟨hCorrect, hPrivate, _⟩ := commonTwoScheme_properties hn hjStar
+  have hKp : KprepAddr ≤ Kaddr := le_max_left _ _
+  have hKL : KL ≤ Kaddr := le_max_right _ _
+  have hT : ⌊100 * (P.toPIRScheme.comm : ℝ) * lagrangeQueryCap (firstTreeStage n)⌋₊ ≤
+      ⌊Klengths * (2 : ℝ) ^ (Cclient * loglog n ^ 3)⌋₊ := by
+    rw [commonTwoScheme_toPIRScheme_eq n jStar hjStar]
+    exact htime n hn
+  exact ⟨P, hFollow, hCorrect, hPrivate, htail n, hs n hn,
+    RAddr.runsWithinAddressBound_mono (hp n hn) (storedAddressBound_mono hKp) le_rfl,
+    RAddr.runsWithinAddressBound_mono (hL n hn) (storedAddressBound_mono hKL) hT⟩
 
 end DesignPIR

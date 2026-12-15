@@ -9,8 +9,8 @@ open Finset
 noncomputable section
 
 set_option maxRecDepth 1500 in
-theorem truncation_valid_of_equivs (tower : Statements.lem_tower)
-    (children : Statements.lem_two_children) {j jStar d : ℕ} (hs : 1 ≤ jStar) (hd : 0 < d)
+theorem truncation_valid_of_equivs (tower : Legacy.Statements.lem_tower)
+    (children : Legacy.Statements.lem_two_children) {j jStar d : ℕ} (hs : 1 ≤ jStar) (hd : 0 < d)
     (he : jStar + d = j) {labels : TruncationLabels j jStar}
     (stages : TruncationStages jStar d) (hv : TruncationStages.Valid d stages)
     (label : Fin labels.count ≃ {t : TruncationTrace jStar d stages // TruncationTrace.Valid d t})
@@ -121,8 +121,8 @@ theorem truncation_valid_of_equivs (tower : Statements.lem_tower)
   · rintro rfl b y
     rw [evalAnswerCoefficient_ofBinary tower, stageProjection_algebraMap]
 
-theorem truncationConstruction_valid_data (tower : Statements.lem_tower)
-    (children : Statements.lem_two_children) {j jStar : ℕ} (hs : 1 ≤ jStar) (hj : jStar < j)
+theorem truncationConstruction_valid_data (tower : Legacy.Statements.lem_tower)
+    (children : Legacy.Statements.lem_two_children) {j jStar : ℕ} (hs : 1 ≤ jStar) (hj : jStar < j)
     {labels : TruncationLabels j jStar} (construction : TruncationConstruction labels)
     (hv : construction.Valid) (ψ : StageField j →ₗ[F2] F2) (data : TruncationData labels)
     (hm : construction.MatchesData data ψ) :
@@ -155,8 +155,8 @@ theorem truncationData_exists_of_construction {j jStar : ℕ} {labels : Truncati
   rw [LinearMap.comp_apply, stageEntriesTransport_apply]
   exact Classical.choose_spec (terminalFactors_linear d (t η) ν) _
 
-theorem truncationStages_exists (expansion : Statements.lem_stage_expansion)
-    (children : Statements.lem_two_children) (ξ : NodeChoice) (hξ : ξ.Valid)
+theorem truncationStages_exists (expansion : Legacy.Statements.lem_stage_expansion)
+    (children : Legacy.Statements.lem_two_children) (ξ : NodeChoice) (hξ : ξ.Valid)
     {jStar : ℕ} (hs : 1 ≤ jStar) :
     ∀ d, ∃ stages : TruncationStages jStar d,
       TruncationStages.Valid d stages ∧ TruncationStages.UsesNodes ξ d stages := by
@@ -172,8 +172,8 @@ theorem truncationStages_exists (expansion : Statements.lem_stage_expansion)
     exact ⟨(⟨stage, expansionTrace, labels, childTrace⟩, earlier), ⟨hs, ht, hc, hv⟩,
       ⟨hu, hn, hnodes⟩⟩
 
-theorem truncationConstruction_exists (expansion : Statements.lem_stage_expansion)
-    (children : Statements.lem_two_children) (ξ : NodeChoice) (hξ : ξ.Valid)
+theorem truncationConstruction_exists (expansion : Legacy.Statements.lem_stage_expansion)
+    (children : Legacy.Statements.lem_two_children) (ξ : NodeChoice) (hξ : ξ.Valid)
     {j jStar : ℕ} (hs : 1 ≤ jStar) (hj : jStar < j) :
     ∃ (labels : TruncationLabels j jStar) (construction : TruncationConstruction labels),
       construction.Valid ∧ construction.UsesNodes ξ := by

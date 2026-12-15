@@ -1,4 +1,5 @@
 import DesignPIR.Statements.Tower
+import DesignPIR.Lib.Legacy.Statements.Tower
 import DesignPIR.Statements.DesignsMore
 import DesignPIR.Lib.Compilers.Common
 import DesignPIR.Lib.DesignToPir.Shift
@@ -80,7 +81,7 @@ private theorem tPrivate_of_is_lagrange_scheme {n j : ℕ} (P : PIRScheme n 2)
   simp only [Pi.add_apply, Pi.sub_apply, add_assoc, sub_add_cancel]
 
 private theorem correct_of_is_lagrange_scheme (hShift : Statements.lem_shift_identity)
-    (hTower : Statements.lem_tower) {n j : ℕ} (P : PIRScheme n 2)
+    (hTower : Legacy.Statements.lem_tower) {n j : ℕ} (P : PIRScheme n 2)
     (h : IsLagrangePIRScheme j P) : P.Correct (pirTask n) := by
   obtain ⟨encode, seedTables, queryCoord, answerCoord, hq, ha, hr⟩ := h
   obtain ⟨hDesign, hQ, hA, _, _, _⟩ := hTower j
@@ -121,7 +122,7 @@ private theorem correct_of_is_lagrange_scheme (hShift : Statements.lem_shift_ide
 /-- The query, answer, and reconstruction identities imply correctness, one-server privacy,
 and the exact dictionary lengths for every choice of encoding and coordinate equivalences. -/
 theorem properties_of_is_lagrange_scheme (hShift : Statements.lem_shift_identity)
-    (hTower : Statements.lem_tower) {n j : ℕ} (P : PIRScheme n 2)
+    (hTower : Legacy.Statements.lem_tower) {n j : ℕ} (P : PIRScheme n 2)
     (h : IsLagrangePIRScheme j P) :
     P.Correct (pirTask n) ∧ P.TPrivate 1 ∧
       ∀ b : Fin 2, P.qlen b = cost 2 (lagrangeQueryDictionary j) ∧

@@ -1,16 +1,15 @@
-import DesignPIR.Lib.DesignToPir.Scheme
 import DesignPIR.Statements.Designs
-
-/-! Proof of the binary PIR case of `thm:design-to-pir` (paper, “The scheme of a design”). -/
+import DesignPIR.Lib.RDesign.Binary
 
 namespace DesignPIR
 
+open Lib.DesignToPir in
 theorem thm_design_to_pir : Statements.thm_design_to_pir := by
   intro w F hF U A hU hA n hn
-  obtain ⟨e⟩ : Nonempty (Fin n ↪ Bits w) := Function.Embedding.nonempty_of_card_le (by
+  obtain ⟨record⟩ : Nonempty (Fin n ↪ Bits w) := Function.Embedding.nonempty_of_card_le (by
     simpa only [Fintype.card_fin, Fintype.card_pi_const, ZMod.card] using hn)
-  open Lib.DesignToPir in
-  exact ⟨scheme F U A e, scheme_correct F hF U A hU hA e, scheme_tPrivate F U A e,
-    scheme_linearAnswers F U A e, scheme_linearReconstruction F U A e, fun _ => ⟨rfl, rfl⟩⟩
+  exact ⟨scheme F U A record, scheme_correct F hF U A hU hA record, scheme_tPrivate F U A record,
+    scheme_linearAnswers F U A record, scheme_linearReconstruction F U A record,
+    fun _ => ⟨rfl, rfl⟩, record, Lib.RDesign.binary_scheme_maps F U A record⟩
 
 end DesignPIR

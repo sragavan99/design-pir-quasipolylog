@@ -12,7 +12,7 @@ open Cslib.WordRAM DesignPIR.WordRAM Filter
 /-- The direct callback computes one pair's fiber sum from the original database, and
 all its accesses fit a linear address frontier that also contains the packed output. -/
 def CanonicalWideDirectEmitter {r : ℕ} (bank : Fin 64 → Fin r)
-    (truncation : Statements.prop_truncation) (jStar : ℕ) (hjStar : 1 ≤ jStar)
+    (truncation : Legacy.Statements.prop_truncation) (jStar : ℕ) (hjStar : 1 ≤ jStar)
     (emit : Code Basis.standard r) (cost : ℕ → ℕ) (k n₀ frontier : ℕ) : Prop :=
   ∀ n ≥ n₀, ∀ hJ : jStar < firstTreeStage n, ∀ W, logWidth k n ≤ W →
     (serverOutputHeader true W n jStar + 1 +
@@ -26,7 +26,7 @@ def CanonicalWideDirectEmitter {r : ℕ} (bank : Fin 64 → Fin r)
 /-- The array producer works uniformly in the database size and word width.
 Its single frontier encloses the answer and all per-pair input and scratch accesses. -/
 def CanonicalWideDirectArrays {r : ℕ} (bank : Fin 64 → Fin r)
-    (truncation : Statements.prop_truncation) (jStar : ℕ) (hjStar : 1 ≤ jStar)
+    (truncation : Legacy.Statements.prop_truncation) (jStar : ℕ) (hjStar : 1 ≤ jStar)
     (prepare : Code Basis.standard r) (cost : ℕ → ℕ) (k n₀ frontier : ℕ) : Prop :=
   ∀ n ≥ n₀, ∀ hJ : jStar < firstTreeStage n, ∀ W, logWidth k n ≤ W →
     (serverOutputHeader true W n jStar + 1 +
@@ -38,7 +38,7 @@ def CanonicalWideDirectArrays {r : ℕ} (bank : Fin 64 → Fin r)
 /-- The width for the wide array producer can be enlarged once to accommodate the
 bounded scan and the server metadata. The frontier and canonical output stay the same. -/
 theorem canonicalWideDirectEmitter_of_arrays {r : ℕ} (bank : Fin 64 → Fin r)
-    (hbank : Function.Injective bank) (truncation : Statements.prop_truncation)
+    (hbank : Function.Injective bank) (truncation : Legacy.Statements.prop_truncation)
     {jStar : ℕ} (hjStar : 1 ≤ jStar) {prepare : Code Basis.standard r}
     {cost : ℕ → ℕ} {k n₀ frontier : ℕ}
     (hprep : CanonicalWideDirectArrays bank truncation jStar hjStar prepare cost k n₀ frontier) :
@@ -109,7 +109,7 @@ set_option maxHeartbeats 1000000 in
 /-- Any direct callback with the canonical pair sum and a linear address frontier suffices
 for the direct role of the same padded two-server scheme. -/
 theorem canonicalWideDirectWithin_of_emitter {r : ℕ} (bank : Fin 64 → Fin r)
-    (hbank : Function.Injective bank) (truncation : Statements.prop_truncation)
+    (hbank : Function.Injective bank) (truncation : Legacy.Statements.prop_truncation)
     {jStar : ℕ} (hjStar : 1 ≤ jStar) {ε : ℝ} (hε : 0 < ε)
     (hcut : (truncationConstant jStar : ℝ) + 2 * jStar + 3 ≤ ε * 2 ^ jStar)
     {emit : Code Basis.standard r} {cost : ℕ → ℕ} {k n₀ frontier m : ℕ} {C : ℝ}

@@ -1,16 +1,14 @@
 import DesignPIR.Proofs.thm_depir_two_probes
-import DesignPIR.Lib.DepirTwo.Intro
+import DesignPIR.Lib.RProbes.Two
 
 namespace DesignPIR
 
 theorem thm_intro_depir_probes : Statements.thm_intro_depir_probes := by
-  obtain ⟨Cα, Ccomm, h⟩ := thm_depir_two_probes
-  refine ⟨Cα, Ccomm + 1, ?_⟩
-  intro ε hε hε1
-  obtain ⟨α, Kstorage, Kanswer, n₀, hα, _, hn⟩ := h ε hε hε1
-  refine ⟨α, Kstorage, max 4 n₀, hα, by omega, ?_⟩
-  intro n hN
-  obtain ⟨P, hP⟩ := hn n (le_trans (le_max_right _ _) hN)
-  exact ⟨P, Lib.DepirTwo.intro_conclusion_of_depir_two (le_trans (le_max_left _ _) hN) hP⟩
+  obtain ⟨Cα, Ccomm, hTwo⟩ := thm_depir_two_probes
+  refine ⟨Cα, Ccomm + 1, fun ε hε hε₁ => ?_⟩
+  obtain ⟨α, Ks, _, n₀, hα, hn₀, hTwo⟩ := hTwo ε hε hε₁
+  refine ⟨α, Ks, max n₀ 4, hα, hn₀.trans (le_max_left _ _), fun n hn => ?_⟩
+  obtain ⟨P, hP⟩ := hTwo n (le_of_max_le_left hn)
+  exact ⟨P, Lib.RProbes.introConclusion_of_two (le_of_max_le_right hn) hP⟩
 
 end DesignPIR

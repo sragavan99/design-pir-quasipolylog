@@ -1,5 +1,5 @@
 import DesignPIR.Proofs.thm_main_design
-import DesignPIR.Proofs.lem_doubling_compile
+import DesignPIR.Lib.Legacy.Proofs.lem_doubling_compile
 import DesignPIR.Proofs.lem_smooth_code_compile
 import DesignPIR.Lib.CodeCors.Affine
 import DesignPIR.Lib.CodeCors.MainDesign
@@ -63,7 +63,7 @@ theorem cor_4ldc_doubling : Statements.cor_4ldc_doubling := by
       P.reconstruct st x = ∑ b, ∑ j, c st (Fin.cast (rfl : P.alen b = A) j) * x b j :=
     design_reconstruct G record st x
   obtain ⟨Q, party, hQL, seed, hQc, hQp, hQx, hQl, hQueries, hAnswer⟩ :=
-    (lem_doubling_compile n P hn₂ hc hp).2 A (fun _ => rfl) c hR
+    (Legacy.lem_doubling_compile n P hn₂ hc hp).2 A (fun _ => rfl) c hR
   let answer (db : Bits n) (q : Bits M) : F2 :=
     let p := (Fin.appendEquiv U A).symm q
     dotProduct p.2 (designReply G record db p.1)

@@ -1,5 +1,6 @@
 import DesignPIR.Statements.MainMore
 import DesignPIR.Statements.Designs
+import DesignPIR.Lib.Legacy.Statements.Designs
 import DesignPIR.Lib.TPrivate.Communication
 import DesignPIR.Lib.CodeCors.Bounds
 

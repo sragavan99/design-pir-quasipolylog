@@ -354,6 +354,17 @@ theorem depirTwo_to_intro {n : ℕ} (hn : 4 ≤ n) {P : PreprocessedPIRScheme n 
     _ ≤ (2 : ℝ) ^ ((C + 1) * loglog n ^ 3) :=
         Real.rpow_le_rpow_of_exponent_le (by norm_num) (by nlinarith)
 
+/-- The per-server communication bound gives the introductory total bound for a common
+preprocessed string. -/
+theorem common_depir_two_to_intro {n : ℕ} (hn : 4 ≤ n) {P : CommonPreprocessedPIRScheme n 2}
+    {α ε C Ks Ka : ℝ} (h : P.DepirTwoConclusion α ε C Ks Ka) :
+    P.IntroDepirConclusion α (C + 1) Ks := by
+  obtain ⟨hc, hp, hstore, hb⟩ := h
+  have hTwo : P.toPreprocessedPIRScheme.DepirTwoConclusion α ε C Ks Ka :=
+    ⟨hc, hp, fun b => ⟨(hb b).1, hstore, (hb b).2⟩⟩
+  obtain ⟨hc, hp, hcomm, hstore⟩ := depirTwo_to_intro hn hTwo
+  exact ⟨hc, hp, hcomm, hstore 0⟩
+
 /-- The statement of `thm:depir-two` implies that of `thm:intro-depir` (`Ccomm + 1`, `n₀ ⊔ 4`). -/
 theorem depirTwo_implies_intro :
     Statements.thm_depir_two_probes → Statements.thm_intro_depir_probes := by
@@ -362,7 +373,7 @@ theorem depirTwo_implies_intro :
   obtain ⟨α, Ks, Ka, n₀, hα, hn₀, hP⟩ := h ε hε hε1
   refine ⟨α, Ks, max n₀ 4, hα, le_max_of_le_left hn₀, fun n hn => ?_⟩
   obtain ⟨P, hP'⟩ := hP n (le_of_max_le_left hn)
-  exact ⟨P, depirTwo_to_intro (le_of_max_le_right hn) hP'⟩
+  exact ⟨P, common_depir_two_to_intro (le_of_max_le_right hn) hP'⟩
 
 /-! ## The gate clause, and the conclusion at `t + 1` servers
 

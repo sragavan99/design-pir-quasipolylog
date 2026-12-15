@@ -1,4 +1,5 @@
 import DesignPIR.Statements.TimeTables
+import DesignPIR.Lib.Legacy.Statements.TimeTables
 
 /-! Correctness of accumulating a tabulated probe directly from database occurrences. -/
 

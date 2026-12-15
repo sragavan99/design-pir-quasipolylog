@@ -1,5 +1,7 @@
 import DesignPIR.Statements.Truncation
+import DesignPIR.Lib.Legacy.Statements.Truncation
 import DesignPIR.Statements.Tower
+import DesignPIR.Lib.Legacy.Statements.Tower
 import DesignPIR.Lib.CycleLift.Blocks
 
 /-! # Stage-field and cycle-block facts for truncation -/
@@ -27,7 +29,7 @@ theorem stageProjection_algebraMap (j : ℕ) (x : F2) :
   rw [Algebra.algebraMap_eq_smul_one, map_smul, stageProjection_one, smul_eq_mul,
     mul_one]
 
-theorem evalAnswerCoefficient_ofBinary (ht : Statements.lem_tower) {j : ℕ}
+theorem evalAnswerCoefficient_ofBinary (ht : Legacy.Statements.lem_tower) {j : ℕ}
     (a : Finset (Fin (lagrangeWidth j))) (y : EntryVector F2 (Fin (lagrangeWidth j))) :
     (lagrangeTower j).evalAnswerCoefficient a (y.ofBinary (R := StageField j)) =
       algebraMap F2 (StageField j) ((lagrangeTower j).answerCoefficient a y) := by

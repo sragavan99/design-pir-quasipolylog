@@ -22,7 +22,7 @@ structure Truncation (j jStar : ℕ) where
 /-- Interpret the canonical trace data via the existing every-choice truncation theorem.
 The ordering of the trace witnesses is immaterial to the numeric address, which uses
 the trace's code. -/
-noncomputable def canonicalTruncation (truncation : Statements.prop_truncation)
+noncomputable def canonicalTruncation (truncation : Legacy.Statements.prop_truncation)
     {j jStar : ℕ} (hjStar : 1 ≤ jStar) (hj : jStar < j) : Truncation j jStar :=
   Classical.choice (by
     obtain ⟨labels, construction, hv, hn, hex⟩ :=
@@ -39,7 +39,7 @@ theorem summaries_hasEntryLayout {j jStar : ℕ} (T : Truncation j jStar) :
     (summaries T).HasEntryLayout T.data :=
   Block.summaryFamily_hasEntryLayout T.dataValid (binarySummaryLayout jStar)
 
-theorem summaries_valid (block : Statements.lem_block_summary) {j jStar : ℕ}
+theorem summaries_valid (block : Legacy.Statements.lem_block_summary) {j jStar : ℕ}
     (hjStar : 1 ≤ jStar) (hj : jStar < j) (T : Truncation j jStar) :
     (summaries T).Valid T.data :=
   (block j jStar hjStar hj F2 (by simp) T.labels T.data T.dataValid).2 (summaries T)
@@ -54,7 +54,7 @@ noncomputable def canonicalAddress {j jStar : ℕ} (hjStar : 1 ≤ jStar)
       (finCongr (by simp [paddedLength])).toEmbedding
 
 /-- For large stages, the scheme uses the padded tabulation with trace and shared-word codes. -/
-noncomputable def canonicalPaddedStorage (truncation : Statements.prop_truncation)
+noncomputable def canonicalPaddedStorage (truncation : Legacy.Statements.prop_truncation)
     (n jStar : ℕ) (hjStar : 1 ≤ jStar) (hj : jStar < firstTreeStage n) :
     {s : Storage n // s.length = paddedLength (firstTreeStage n) jStar} :=
   let T := canonicalTruncation truncation hjStar hj
@@ -62,16 +62,16 @@ noncomputable def canonicalPaddedStorage (truncation : Statements.prop_truncatio
 
 /-- The canonical scheme stores the dense answers through the cutoff and the padded
 tabulation at larger stages. Both branches have the same client. -/
-noncomputable def scheme (truncation : Statements.prop_truncation) (n jStar : ℕ) (hjStar : 1 ≤ jStar) :
+noncomputable def scheme (truncation : Legacy.Statements.prop_truncation) (n jStar : ℕ) (hjStar : 1 ≤ jStar) :
     PreprocessedPIRScheme n 2 :=
   schemeOf n jStar (canonicalPaddedStorage truncation n jStar hjStar)
 
-theorem scheme_eq_dense (truncation : Statements.prop_truncation) (n jStar : ℕ)
+theorem scheme_eq_dense (truncation : Legacy.Statements.prop_truncation) (n jStar : ℕ)
     (hjStar : 1 ≤ jStar) (h : firstTreeStage n ≤ jStar) :
     scheme truncation n jStar hjStar = storageScheme (denseStorage n) :=
   schemeOf_eq_dense n jStar h _
 
-theorem scheme_eq_padded (truncation : Statements.prop_truncation) (n jStar : ℕ)
+theorem scheme_eq_padded (truncation : Legacy.Statements.prop_truncation) (n jStar : ℕ)
     (hjStar : 1 ≤ jStar) (hj : jStar < firstTreeStage n) :
     let T := canonicalTruncation truncation hjStar hj
     scheme truncation n jStar hjStar =
@@ -79,7 +79,7 @@ theorem scheme_eq_padded (truncation : Statements.prop_truncation) (n jStar : �
         (canonicalAddress hjStar hj T)) :=
   schemeOf_eq_padded n jStar hj _
 
-theorem scheme_dlen (truncation : Statements.prop_truncation) (n jStar : ℕ)
+theorem scheme_dlen (truncation : Legacy.Statements.prop_truncation) (n jStar : ℕ)
     (hjStar : 1 ≤ jStar) (b : Fin 2) :
     (scheme truncation n jStar hjStar).dlen b =
       if firstTreeStage n ≤ jStar then
@@ -87,7 +87,7 @@ theorem scheme_dlen (truncation : Statements.prop_truncation) (n jStar : ℕ)
       else paddedLength (firstTreeStage n) jStar :=
   schemeOf_dlen n jStar _ b
 
-theorem scheme_common_storage (truncation : Statements.prop_truncation) (n jStar : ℕ)
+theorem scheme_common_storage (truncation : Legacy.Statements.prop_truncation) (n jStar : ℕ)
     (hjStar : 1 ≤ jStar) :
     let P := scheme truncation n jStar hjStar
     ∃ hlen : ∀ b, P.dlen b = P.dlen 0,

@@ -1,6 +1,7 @@
 import DesignPIR.Lib.SummariesAlt.TraceDecodeAgreement
 import DesignPIR.Lib.SummariesAlt.SelectorRowWriter
 import DesignPIR.Statements.Tower
+import DesignPIR.Lib.Legacy.Statements.Tower
 import CslibFrontier.Computability.WordRAM.SymbolicExec
 
 /-! Emit the matching fixed-stage tower terms as packed subset masks. -/
@@ -197,14 +198,14 @@ noncomputable def terminalMatchingTermEquiv (j : ℕ) (answer : Finset (Fin (lag
   orderedFinsetEquiv _ (terminalMatchingTerms j answer)
     ((Finset.nodup_toList _).filter _) (fun _ => terminal_matching_term_mem)
 
-private theorem terminal_term_factor_count (tower : Statements.lem_tower)
+private theorem terminal_term_factor_count (tower : Legacy.Statements.lem_tower)
     {j : ℕ} {answer : TerminalSet j} (term : SelectorMatchingTerm j answer) :
     term.val.2.card = 2 ^ j :=
   ((tower j).2.2.2.1 _ (Finset.mem_filter.mp term.property).1).1
 
 /-- The scanner orders one term's query sets by their fixed list order. The tower
 certificate gives the same factor count for every term at this stage. -/
-noncomputable def terminalTermFactorEquiv (tower : Statements.lem_tower)
+noncomputable def terminalTermFactorEquiv (tower : Legacy.Statements.lem_tower)
     {j : ℕ} {answer : Finset (Fin (lagrangeWidth j))} (term : SelectorMatchingTerm j answer) :
     Fin (2 ^ j) ≃ term.val.2 :=
   (finCongr ((Finset.length_toList _).trans (terminal_term_factor_count tower term)).symm).trans
@@ -284,7 +285,7 @@ theorem terminal_term_masks_execBounded {W L j : ℕ} {x : Data 7}
     hy0, hy1, hy2, ?_, hyRows, hyFrame⟩
   simpa only [List.length_map, show c.regs 3 = 0 from rfl, Nat.zero_add] using hy3
 
-private theorem terminalTermMaskWords_fixed {j : ℕ} (tower : Statements.lem_tower)
+private theorem terminalTermMaskWords_fixed {j : ℕ} (tower : Legacy.Statements.lem_tower)
     (answer : Finset (Fin (lagrangeWidth j))) :
     terminalTermMaskWords j answer =
       List.ofFn (fun k : Fin (terminalMatchingTermCount j answer * 2 ^ j) =>
@@ -319,7 +320,7 @@ private theorem terminalTermMaskWords_fixed {j : ℕ} (tower : Statements.lem_to
 /-- Read the factor masks for the selected term at its fixed stride. This is
 the source row required by `selector_linear_factors_execBounded`. -/
 theorem terminal_term_masks_row_at {j base : ℕ} {mem : ℕ → ℕ}
-    (tower : Statements.lem_tower) (answer : Finset (Fin (lagrangeWidth j)))
+    (tower : Legacy.Statements.lem_tower) (answer : Finset (Fin (lagrangeWidth j)))
     (hRows : Block.HoldsList base (terminalTermMaskWords j answer) mem)
     (i : Fin (terminalMatchingTermCount j answer)) :
     Block.HoldsList (base + i.val * 2 ^ j)
@@ -345,7 +346,7 @@ theorem terminal_term_masks_row_at {j base : ℕ} {mem : ℕ → ℕ}
   exact ha
 
 /-- Every emitted term has exactly the fixed factor stride of its tower stage. -/
-theorem terminal_term_mask_words_length {j : ℕ} (tower : Statements.lem_tower)
+theorem terminal_term_mask_words_length {j : ℕ} (tower : Legacy.Statements.lem_tower)
     (answer : Finset (Fin (lagrangeWidth j))) :
     (terminalTermMaskWords j answer).length = terminalMatchingTermCount j answer * 2 ^ j := by
   rw [terminalTermMaskWords_fixed tower answer, List.length_ofFn]

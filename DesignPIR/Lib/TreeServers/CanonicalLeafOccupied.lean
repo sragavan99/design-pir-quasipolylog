@@ -31,7 +31,7 @@ set_option maxHeartbeats 3200000 in
 open Classical in
 /-- Each occupied component uses the canonical summary words and decoding coefficient. -/
 theorem canonical_leaf_occupied_execBounded {n t jStar W j : ℕ}
-    (tower : Statements.lem_tower) (trunc : Statements.prop_truncation) (hStar : 1 ≤ jStar) (ht : 2 ≤ t)
+    (tower : Legacy.Statements.lem_tower) (trunc : Legacy.Statements.prop_truncation) (hStar : 1 ≤ jStar) (ht : 2 ≤ t)
     (_hcounts : Statements.lem_depir_counts) (hn : 2 ≤ n)
     (hTree : Nat.clog 2 (t + 1) * jStar < firstTreeStage n)
     (mode : ServerSetupMode) (hMode : mode ≠ .prep) (b : Fin (t + 1))

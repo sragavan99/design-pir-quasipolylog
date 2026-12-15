@@ -102,7 +102,7 @@ private theorem prep_component_moduli_le_workspace {H J jStar count : ℕ} :
 
 /-- Preserve the decoded words and all normalized records across an independent scratch call. -/
 theorem PrepComponentResult.frame_below_workspace
-    {H J jStar count slot : ℕ} {trunc : Statements.prop_truncation} {hStar : 1 ≤ jStar}
+    {H J jStar count slot : ℕ} {trunc : Legacy.Statements.prop_truncation} {hStar : 1 ≤ jStar}
     {origin x y : Data 144} (h : PrepComponentResult H J jStar count slot trunc hStar origin x)
     (hLayout : PrepComponentLayoutRegisters H J jStar count slot y)
     (hValid : y.regs 94 = x.regs 94)
@@ -144,7 +144,7 @@ open Classical in
 RAM state, and retain the coefficient and packed summaries. -/
 theorem canonical_leaf_weight_execBounded
     {n t jStar W j : ℕ} {mode : ServerSetupMode} {b : Fin (t + 1)}
-    (tower : Statements.lem_tower) (trunc : Statements.prop_truncation) (hStar : 1 ≤ jStar)
+    (tower : Legacy.Statements.lem_tower) (trunc : Legacy.Statements.prop_truncation) (hStar : 1 ≤ jStar)
     (u : TaskAt n (firstTreeStage n) jStar (serverLeafLevel t b) j) (hj : jStar < j)
     (hu : CanonicalTaskAncestry (configuration tower trunc hStar) u)
     (κ : u.I) (p : TabulationPair u.Alphabet ((configuration tower trunc hStar).stage j hj).labels)

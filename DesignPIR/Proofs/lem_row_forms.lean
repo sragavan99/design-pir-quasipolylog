@@ -1,4 +1,5 @@
 import DesignPIR.Statements.Tower
+import DesignPIR.Lib.Legacy.Statements.Tower
 
 namespace DesignPIR
 

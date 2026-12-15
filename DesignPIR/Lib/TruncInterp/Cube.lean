@@ -1,4 +1,5 @@
 import DesignPIR.Statements.Truncation
+import DesignPIR.Lib.Legacy.Statements.Truncation
 import DesignPIR.Lib.BooleanCube.Designs
 
 /-! Evaluating the multilinear extension of a function on the binary cube. -/

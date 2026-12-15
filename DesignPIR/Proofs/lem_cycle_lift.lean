@@ -1,4 +1,5 @@
 import DesignPIR.Statements.Designs
+import DesignPIR.Lib.Legacy.Statements.Designs
 import DesignPIR.Lib.CycleLift.Difference
 import DesignPIR.Lib.CycleLift.Terms
 

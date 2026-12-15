@@ -1,4 +1,5 @@
 import DesignPIR.Statements.Tower
+import DesignPIR.Lib.Legacy.Statements.Tower
 import DesignPIR.Lib.BooleanCube.Designs
 import DesignPIR.Lib.Pass.FiniteSum
 
@@ -23,7 +24,7 @@ private theorem lowering_step_eq_sum {w : ℕ} (ℓ : ℕ) (F : MLPoly (Fin w)) 
   · rw [loweringSummand, dite_eq_left h, dite_eq_left h]
   · rw [loweringSummand, dite_eq_right h, dite_eq_right h]
 
-private theorem gap_one_at_step (hGap : Statements.lem_gap_one) {w j ℓ : ℕ}
+private theorem gap_one_at_step (hGap : Legacy.Statements.lem_gap_one) {w j ℓ : ℕ}
     {m : Finset (Fin w) × Finset (Finset (Fin w))}
     (h : m.1.card = ℓ ∧ 0 < ℓ) (hj : j < ℓ)
     (hcard : m.2.card = 2 ^ j) (hi : HasIsolatedPositions m.1 m.2) :
@@ -58,7 +59,7 @@ private theorem has_isolated_positions_of_gap_one {w : ℕ}
 
 /-- One simultaneous lowering preserves the design and term shape, decreases the answer cap
 at the size being lowered, and increases the query cap by at most one. -/
-theorem properties_lowering_step (hGap : Statements.lem_gap_one) {w j ℓ k : ℕ}
+theorem properties_lowering_step (hGap : Legacy.Statements.lem_gap_one) {w j ℓ k : ℕ}
     (F : MLPoly (Fin w)) (hF : IsDesign F) (hq : F.HasQueryCap k)
     (ha : F.HasAnswerCap ℓ) (hj : j < ℓ)
     (hm : ∀ m ∈ F.terms, m.2.card = 2 ^ j ∧ HasIsolatedPositions m.1 m.2) :
@@ -138,7 +139,7 @@ theorem apply_lagrange_lowerings_succ {w j steps : ℕ}
   omega
 
 /-- The caps and term shape after every prefix of the scheduled lowerings. -/
-theorem properties_apply_lagrange_lowerings (hGap : Statements.lem_gap_one) {w j k : ℕ}
+theorem properties_apply_lagrange_lowerings (hGap : Legacy.Statements.lem_gap_one) {w j k : ℕ}
     (F : MLPoly (Fin w)) (hF : IsDesign F)
     (hq : F.HasQueryCap k) (ha : F.HasAnswerCap (2 * j + 1))
     (hm : ∀ m ∈ F.terms, m.2.card = 2 ^ (j + 1) ∧ HasIsolatedPositions m.1 m.2)

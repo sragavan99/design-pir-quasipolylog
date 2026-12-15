@@ -12,7 +12,7 @@ open Cslib.WordRAM DesignPIR.WordRAM Filter
 
 /-- Online work left to one callback. It reads the canonical packed query and stored string and
 returns the contribution for the candidate pair code and current query. -/
-def CanonicalWideOnlineEmitter {r : ℕ} (bank : Fin 64 → Fin r) (truncation : Statements.prop_truncation) (jStar : ℕ) (hjStar : 1 ≤ jStar)
+def CanonicalWideOnlineEmitter {r : ℕ} (bank : Fin 64 → Fin r) (truncation : Legacy.Statements.prop_truncation) (jStar : ℕ) (hjStar : 1 ≤ jStar)
     (emit : Code Basis.standard r) (cost : ℕ → ℕ) (k n₀ : ℕ) : Prop :=
   ∀ n ≥ n₀, ∀ hJ : jStar < firstTreeStage n, ∀ W, logWidth k n ≤ W →
     ∀ (b : Fin 2) (db : Bits n) (q : Bits (Fintype.card (TwoBuild.QueryCoord (firstTreeStage n)))),
@@ -26,7 +26,7 @@ def CanonicalWideOnlineEmitter {r : ℕ} (bank : Fin 64 → Fin r) (truncation :
 set_option maxHeartbeats 1000000 in
 /-- A callback with the canonical per-pair specification suffices for the full online role. -/
 theorem canonicalWideOnlineWithin_of_emitter {r : ℕ} (bank : Fin 64 → Fin r)
-    (hbank : Function.Injective bank) (truncation : Statements.prop_truncation)
+    (hbank : Function.Injective bank) (truncation : Legacy.Statements.prop_truncation)
     {jStar : ℕ} (hjStar : 1 ≤ jStar) {ε : ℝ} (hε : 0 < ε)
     (hcut : (truncationConstant jStar : ℝ) + 2 * jStar + 3 ≤ ε * 2 ^ jStar)
     {emit : Code Basis.standard r} {cost : ℕ → ℕ} {k n₀ m : ℕ} {C : ℝ}

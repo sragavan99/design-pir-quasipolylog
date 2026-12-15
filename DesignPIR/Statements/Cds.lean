@@ -1,4 +1,5 @@
 import DesignPIR.Defs.Cds
+import DesignPIR.Defs.CdsDesignMaps
 import DesignPIR.Defs.Designs
 import DesignPIR.Defs.RowPoly
 
@@ -34,8 +35,10 @@ def def_cds_claim : Prop :=
           (P.Correct f → R.Correct (indexPredicate n)) ∧
           (P.Private f → R.Private (indexPredicate n))
 
-/-- `thm:cds-2party`. Every design gives a correct and private two-party CDS protocol for
-the index predicate on alphabet words. Alice sends `A` bits and Bob sends `Q + 1` bits. -/
+open Classical in
+/-- `thm:cds-2party`. The masked-answer protocol of a design is correct and private for
+the index predicate on alphabet words. Alice sends `A` bits and Bob sends `Q + 1` bits.
+The independent seed masks, messages and referee are as in the protocol, on all inputs. -/
 def thm_cds_2party : Prop :=
   ∀ (w : ℕ) (hw : 1 ≤ w), ∀ (F : MLPoly (Fin w)) (Us As : Finset (Finset (Fin w))),
     IsDesign F → F.querySets ⊆ Us → F.answerSets ⊆ As →
@@ -45,16 +48,20 @@ def thm_cds_2party : Prop :=
         ∃ P : SplitIndexCDS Alphabet hw le_rfl part,
           P.Correct f ∧ P.Private f ∧
           P.len none = cost (Fintype.card Alphabet) As ∧
-          P.len (some 0) = cost (Fintype.card Alphabet) Us + 1
+          P.len (some 0) = cost (Fintype.card Alphabet) Us + 1 ∧
+          IsDesignTwoPartyCDS hw F Us As P
 
 /-- `lem:private-product`. For each positive number of parties there is a correct private
 product protocol of total length at most `6p³` bits. -/
 def lem_private_product : Prop :=
   ∀ p ≥ 1, ∃ P : PrivateProductProtocol p, P.Correct ∧ P.Private ∧ P.comm ≤ 6 * p ^ 3
 
-/-- `thm:cds-split`. A design gives a correct and private split-index CDS protocol for every
-partition of the positions. Alice sends `A` bits, the holders send `K_p(Q + A)` bits together,
-and the total is at most `7p³(Q + A)`, where `K_p` is the private-product message length. -/
+open Classical in
+/-- `thm:cds-split`. For each number of holders one private-product protocol supplies the
+independent runs at all query and answer coordinates, with the zero-sum answer mask.
+The resulting protocol is correct and private for every partition. Alice sends `A` bits,
+the holders send `K_p(Q + A)` bits together, and the total is at most `7p³(Q + A)`, where
+`K_p` is the total message length of the chosen private-product protocol. -/
 def thm_cds_split : Prop :=
   ∀ (p : ℕ) (hp : 1 ≤ p),
     ∃ G : PrivateProductProtocol p, G.Correct ∧ G.Private ∧ G.comm ≤ 6 * p ^ 3 ∧
@@ -68,7 +75,8 @@ def thm_cds_split : Prop :=
               ∃ P : SplitIndexCDS Alphabet hw hp part,
                 P.Correct f ∧ P.Private f ∧ P.len none = A ∧
                 (∑ j : Fin p, P.len (some j)) = G.comm * (Q + A) ∧
-                P.comm ≤ 7 * p ^ 3 * (Q + A)
+                P.comm ≤ 7 * p ^ 3 * (Q + A) ∧
+                IsDesignSplitIndexCDS G hw hp part F Us As P
 
 /-- `lem:graph-from-cds`. If an index CDS protocol on `v + 1` records uses at most `B` bits
 per message, every forbidden graph on `v` vertices admits sharing with share size at most

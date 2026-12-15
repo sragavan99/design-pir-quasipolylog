@@ -148,7 +148,7 @@ theorem eventually_direct_answer_tree_time (hcounts : Statements.lem_depir_count
 
 /-- The direct input, packed output and all subpolynomial scratch fit below a
 fixed linear address at every positive machine word width. -/
-theorem eventually_direct_answer_frontier (htree : Statements.lem_depir_tree)
+theorem eventually_direct_answer_frontier (htree : Legacy.Statements.lem_depir_tree)
     (hcounts : Statements.lem_depir_counts) {t jStar : ℕ} (cfg : Configuration jStar)
     (ht : 2 ≤ t) (C : ℝ) :
     ∀ᶠ n : ℕ in atTop,
@@ -487,7 +487,7 @@ def AnswerScalarsFor {t jStar : ℕ} (cfg : Configuration jStar) (ht : 2 ≤ t)
           (n :: b.val :: answerTreeInputTail mode P b W a) value (emit b) ∧
         pack W (contributionPrefix value (B * A)) = pack W (P.answer b (P.prep b a.1) a.2)
 
-private theorem eventually_answer_setup_bounds (htree : Statements.lem_depir_tree)
+private theorem eventually_answer_setup_bounds (htree : Legacy.Statements.lem_depir_tree)
     (hcounts : Statements.lem_depir_counts) {t jStar : ℕ} (cfg : Configuration jStar)
     (ht : 2 ≤ t) :
     ∀ᶠ n : ℕ in atTop, 4 ≤ n ∧ t ≤ n ∧ 2 ^ jStar + 2 ≤ n ∧
@@ -498,7 +498,7 @@ private theorem eventually_answer_setup_bounds (htree : Statements.lem_depir_tre
   exact ⟨by omega, by omega, by omega, hcomm⟩
 
 /-- The online answer allowance pays for the scalar emitter and all shared routines. -/
-theorem online_callbacks_of_scalars (htree : Statements.lem_depir_tree)
+theorem online_callbacks_of_scalars (htree : Legacy.Statements.lem_depir_tree)
     (hcounts : Statements.lem_depir_counts) {t jStar : ℕ} (cfg : Configuration jStar) (ht : 2 ≤ t)
     (source : AnswerScalarsFor cfg ht .online (fun _ => 1) (fun _ _ => True)) :
     OnlineCallbacksFor cfg ht := by
@@ -521,7 +521,7 @@ theorem online_callbacks_of_scalars (htree : Statements.lem_depir_tree)
 
 /-- At the cutoff of the final theorem, the direct emitter shares the linear
 frontier of the whole answer and the remaining work has subpolynomial overhead. -/
-theorem direct_callbacks_of_scalars (htree : Statements.lem_depir_tree)
+theorem direct_callbacks_of_scalars (htree : Legacy.Statements.lem_depir_tree)
     (hcounts : Statements.lem_depir_counts) {t : ℕ} (ht : 2 ≤ t) {ε : ℝ} (hε : 0 < ε)
     (cfg : Configuration (leastStage t ε hε))
     (source : AnswerScalarsFor cfg ht .direct (fun n => n) (fun n L => L ≤ 6 * n)) :

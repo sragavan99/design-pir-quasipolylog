@@ -27,7 +27,7 @@ theorem canonical_matching_term_stable {parent base stride level j N maskBase ou
     {answer : Finset (Fin (lagrangeWidth j))}
     {unitReady : Data (banks.oracle.size + 82) → Prop}
     {keep : Data banks.size → Prop}
-    (place : RecursiveSelectorFactorPlacement banks) (tower : Statements.lem_tower)
+    (place : RecursiveSelectorFactorPlacement banks) (tower : Legacy.Statements.lem_tower)
     (hStride : ∀ i, banks.writer i ≠ banks.stride)
     (hMasks : DisjointWords out (maskLength N (2 ^ j)) maskBase
       (terminalMatchingTermCount j answer * 2 ^ j))
@@ -65,7 +65,7 @@ theorem canonical_matching_term_callback {Y : Type} [Fintype Y] [DecidableEq Y]
     {banks : RecursiveSelectorFactorBanks parent} (place : RecursiveSelectorFactorPlacement banks)
     (provider : Code Basis.standard parent)
     (hStride : ∀ i, banks.term i ≠ banks.stride)
-    (tower : Statements.lem_tower) (answer : Finset (Fin (lagrangeWidth j)))
+    (tower : Legacy.Statements.lem_tower) (answer : Finset (Fin (lagrangeWidth j)))
     (coord : Y ≃ Fin N)
     (entry : Finset (Fin (lagrangeWidth j)) → (Y → F2) →ₗ[F2] StageField j)
     (origin : Data banks.size)

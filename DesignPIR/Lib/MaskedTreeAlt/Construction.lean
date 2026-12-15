@@ -1,6 +1,8 @@
 import DesignPIR.Lib.MaskedTreeAlt.Bounds
 import DesignPIR.Statements.BlockSummary
+import DesignPIR.Lib.Legacy.Statements.BlockSummary
 import DesignPIR.Statements.Truncation
+import DesignPIR.Lib.Legacy.Statements.Truncation
 import DesignPIR.Lib.TPrivate.PIR
 
 /-! The masked tree built from a common choice of interpolation nodes. -/
@@ -52,7 +54,7 @@ private theorem transport_follows {DB : Type} [Finite DB] {jStar j e : ℕ}
   exact h
 
 /-- A valid interpolation choice gives stage data for every stage above the cutoff. -/
-theorem stage_choice (hTrunc : Statements.prop_truncation) (jStar : ℕ) (hStar : 1 ≤ jStar)
+theorem stage_choice (hTrunc : Legacy.Statements.prop_truncation) (jStar : ℕ) (hStar : 1 ≤ jStar)
     (nodes : NodeChoice) (hNodes : nodes.Valid) :
     ∃ stages : (j : ℕ) → Option (DepirStageData j jStar),
       ∀ j, jStar < j → ∃ data, stages j = some data := by
@@ -65,8 +67,8 @@ theorem stage_choice (hTrunc : Statements.prop_truncation) (jStar : ℕ) (hStar 
   exact ⟨stages, fun j h => ⟨Classical.choice (hExists j h), dite_eq_left h⟩⟩
 
 /-- Build each child execution recursively and store only the selected tabulation at a leaf. -/
-theorem execution_exists (hSummary : Statements.lem_block_summary)
-    (hChildTask : Statements.lem_child_task) (hLeafTable : Statements.lem_leaf_table)
+theorem execution_exists (hSummary : Legacy.Statements.lem_block_summary)
+    (hChildTask : Legacy.Statements.lem_child_task) (hLeafTable : Legacy.Statements.lem_leaf_table)
     {DB : Type} [Finite DB] {J jStar r : ℕ} (hStar : 1 ≤ jStar) (hJ : r * jStar < J)
     (stages : (j : ℕ) → Option (DepirStageData j jStar))
     (hStages : ∀ j, jStar < j → ∃ data, stages j = some data) (T : ServerTree) :
@@ -244,9 +246,9 @@ private theorem cubeDeg_le_one_of_coord {S : Type} [Fintype S] [DecidableEq S]
   simp only [heq, ZModModule.add_self]
 
 /-- Specialize the subtree construction to the root PIR task and its leaf-indexed servers. -/
-theorem root_execution_exists (hTower : Statements.cor_lagrange_tower)
-    (hTrunc : Statements.prop_truncation) (hSummary : Statements.lem_block_summary)
-    (hChildTask : Statements.lem_child_task) (hLeafTable : Statements.lem_leaf_table)
+theorem root_execution_exists (hTower : Legacy.Statements.cor_lagrange_tower)
+    (hTrunc : Legacy.Statements.prop_truncation) (hSummary : Legacy.Statements.lem_block_summary)
+    (hChildTask : Legacy.Statements.lem_child_task) (hLeafTable : Legacy.Statements.lem_leaf_table)
     (nodes : NodeChoice) (hNodes : nodes.Valid) {n jStar r : ℕ}
     (hn : 2 ≤ n) (hStar : 1 ≤ jStar) (hJ : r * jStar < firstTreeStage n)
     (T : ServerTree) (hT : T ≠ .nil) (hHeight : T.height ≤ r) :

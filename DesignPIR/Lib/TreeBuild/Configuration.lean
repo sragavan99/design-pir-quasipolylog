@@ -3,6 +3,7 @@ import DesignPIR.Lib.TwoBuild.Address
 import DesignPIR.Lib.TwoBuild.Summary
 import DesignPIR.Lib.Summaries.TraceInjective
 import DesignPIR.Statements.Truncation
+import DesignPIR.Lib.Legacy.Statements.Truncation
 
 /-! Fix the node, path and summary layouts used by the tree construction. -/
 
@@ -18,7 +19,7 @@ structure CertifiedStage (j jStar : ℕ) where
 
 /-- Take the canonical-node specialization of the truncation construction. Labels are
 indexed by their path codes in memory, independently of their finite enumeration. -/
-noncomputable def certifiedStage (trunc : Statements.prop_truncation) {jStar j : ℕ}
+noncomputable def certifiedStage (trunc : Legacy.Statements.prop_truncation) {jStar j : ℕ}
     (hStar : 1 ≤ jStar) (hj : jStar < j) : CertifiedStage j jStar :=
   Classical.choice (show Nonempty (CertifiedStage j jStar) from by
     obtain ⟨labels, trace, hValid, hNodes, hData⟩ :=
@@ -27,7 +28,7 @@ noncomputable def certifiedStage (trunc : Statements.prop_truncation) {jStar j :
     exact ⟨⟨⟨labels, data, hData, trace, hValid, hMatch⟩, trace, hValid, hNodes, hMatch⟩⟩)
 
 /-- Use the same ordered block summaries and padded path addresses at every level. -/
-noncomputable def configuration (tower : Statements.lem_tower) (trunc : Statements.prop_truncation)
+noncomputable def configuration (tower : Legacy.Statements.lem_tower) (trunc : Legacy.Statements.prop_truncation)
     {jStar : ℕ} (hStar : 1 ≤ jStar) : Configuration jStar where
   cutoff_pos := hStar
   tower_valid := tower

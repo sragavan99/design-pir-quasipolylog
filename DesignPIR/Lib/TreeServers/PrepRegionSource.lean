@@ -483,15 +483,15 @@ theorem prep_region_source_addresses_fit {W n jStar level reserve : ℕ} (hn : 2
   exact (hSize.trans_lt hPart).trans_le (Nat.mul_le_mul_right _ Nat.lt_two_pow_self.le)
 
 /-- The terminal factor oracle for a fixed encoded alphabet is independent of the database size. -/
-noncomputable def canonicalPrepTerminalOracle (tower : Statements.lem_tower)
-    (trunc : Statements.prop_truncation) {jStar : ℕ} (hStar : 1 ≤ jStar) (letterBits : ℕ) :
+noncomputable def canonicalPrepTerminalOracle (tower : Legacy.Statements.lem_tower)
+    (trunc : Legacy.Statements.prop_truncation) {jStar : ℕ} (hStar : 1 ≤ jStar) (letterBits : ℕ) :
     Code Basis.standard 18 :=
   let letter := Equiv.refl (Fin (2 ^ letterBits))
   prepTerminalFactorOracle ((configuration tower trunc hStar).summaryLayout letter)
     (childLetterCoord letter)
 
 theorem canonical_prep_terminal_oracle_eq {Alphabet : Type} [Fintype Alphabet]
-    {jStar letterBits : ℕ} (tower : Statements.lem_tower) (trunc : Statements.prop_truncation)
+    {jStar letterBits : ℕ} (tower : Legacy.Statements.lem_tower) (trunc : Legacy.Statements.prop_truncation)
     (hStar : 1 ≤ jStar) (letter : Alphabet ≃ Fin (2 ^ letterBits)) :
     canonicalPrepTerminalOracle tower trunc hStar letterBits =
       prepTerminalFactorOracle ((configuration tower trunc hStar).summaryLayout letter) (childLetterCoord letter) := by
@@ -983,12 +983,12 @@ def prepComponentDriverCode (jStar : ℕ) : Code Basis.standard 128 :=
 
 /-- The fixed row validation preserves addresses outside the candidate, decoder
 workspace, stack, geometry, ancestry and header buffers. -/
-structure PrepComponentDriverResult (J jStar level digit : ℕ) (trunc : Statements.prop_truncation)
+structure PrepComponentDriverResult (J jStar level digit : ℕ) (trunc : Legacy.Statements.prop_truncation)
     (hStar : 1 ≤ jStar) (x y : Data 128) : Prop where
   valid : y.regs 94 = 1 ↔ ComponentDigitAccepted J jStar level digit trunc hStar
   headerAccepted : y.regs 94 = 1 → y.mem (x.regs 109) = 1
   occupied : ∀ {n j : ℕ} (u : TaskAt n J jStar level j)
-    (tower : Statements.lem_tower) (hj : jStar < j)
+    (tower : Legacy.Statements.lem_tower) (hj : jStar < j)
     (p : TabulationPair u.Alphabet ((configuration tower trunc hStar).stage j hj).labels),
     ((configuration tower trunc hStar).pairCoord hj u.letterCoord p).val = digit →
     let stage := certifiedStage trunc hStar hj
@@ -1004,7 +1004,7 @@ structure PrepComponentDriverResult (J jStar level digit : ℕ) (trunc : Stateme
     (a < x.regs 108 ∨ x.regs 108 + 2 * depth ≤ a) →
     (a < x.regs 109 ∨ x.regs 109 + 5 ≤ a) → y.mem a = x.mem a
 
-private theorem path_digit_fits_of_accepted {J jStar level digit : ℕ} (trunc : Statements.prop_truncation)
+private theorem path_digit_fits_of_accepted {J jStar level digit : ℕ} (trunc : Legacy.Statements.prop_truncation)
     (hStar : 1 ≤ jStar) (h : ComponentDigitAccepted J jStar level digit trunc hStar) :
     digit / componentSharedRadix J jStar level < 2 ^ pathCodeLength (J - level * jStar) jStar := by
   obtain ⟨hj, η, hCode, _⟩ := h
@@ -1019,7 +1019,7 @@ private theorem path_digit_fits_of_accepted {J jStar level digit : ℕ} (trunc :
 set_option maxHeartbeats 1000000 in
 /-- The packed path, header, and both padding checks implement the canonical digit predicate. -/
 private theorem prep_component_driver_execution {W L J jStar level digit : ℕ} {x : Data 128}
-    (trunc : Statements.prop_truncation) (hStar : 1 ≤ jStar)
+    (trunc : Legacy.Statements.prop_truncation) (hStar : 1 ≤ jStar)
     (hj : jStar < J - level * jStar)
     (hWidth : lagrangeWidth (J - level * jStar) < W)
     (hPathWidth : pathCodeLength (J - level * jStar) jStar ≤ W)
@@ -1153,7 +1153,7 @@ private theorem prep_component_driver_execution {W L J jStar level digit : ℕ} 
 set_option maxHeartbeats 1000000 in
 /-- The packed path, header, and both padding checks implement the canonical digit predicate. -/
 theorem prep_component_driver_code_execWithin {W L J jStar level digit : ℕ} {x : Data 128}
-    (trunc : Statements.prop_truncation) (hStar : 1 ≤ jStar)
+    (trunc : Legacy.Statements.prop_truncation) (hStar : 1 ≤ jStar)
     (hj : jStar < J - level * jStar)
     (hWidth : lagrangeWidth (J - level * jStar) < W)
     (hPathWidth : pathCodeLength (J - level * jStar) jStar ≤ W)
@@ -1176,7 +1176,7 @@ theorem prep_component_driver_code_execWithin {W L J jStar level digit : ℕ} {x
 set_option maxHeartbeats 1000000 in
 /-- The packed path, header, and both padding checks implement the canonical digit predicate. -/
 theorem prep_component_driver_code_execBounded {W L J jStar level digit : ℕ} {x : Data 128}
-    (trunc : Statements.prop_truncation) (hStar : 1 ≤ jStar)
+    (trunc : Legacy.Statements.prop_truncation) (hStar : 1 ≤ jStar)
     (hj : jStar < J - level * jStar)
     (hWidth : lagrangeWidth (J - level * jStar) < W)
     (hPathWidth : pathCodeLength (J - level * jStar) jStar ≤ W)
@@ -1972,7 +1972,7 @@ open Cslib.WordRAM TreeBuild Summaries
 
 /-- The row driver’s writes lie in its path slice and its five-word header. -/
 theorem prep_component_step_execBounded {W L H J jStar count slot : ℕ} (i : Fin count)
-    {x : Data 144} (trunc : Statements.prop_truncation) (hStar : 1 ≤ jStar)
+    {x : Data 144} (trunc : Legacy.Statements.prop_truncation) (hStar : 1 ≤ jStar)
     (hRegs : PrepComponentLayoutRegisters H J jStar count slot x)
     (hTop : jStar < J - i.val * jStar)
     (hWidth : lagrangeWidth (J - i.val * jStar) < W) (hField : 2 * (J - i.val * jStar) + 2 < W)
@@ -1989,7 +1989,7 @@ theorem prep_component_step_execBounded {W L H J jStar count slot : ℕ} (i : Fi
       (∀ j : Fin 144, 128 ≤ j.val → y.regs j = x.regs j) ∧
       (y.regs 94 = 1 ↔ ComponentDigitAccepted J jStar i.val digit trunc hStar) ∧
       (y.regs 94 = 1 → y.mem (prepComponentHeaderBase H count + 5 * i.val) = 1) ∧
-      (∀ {n j : ℕ} (u : TaskAt n J jStar i.val j) (tower : Statements.lem_tower) (hj : jStar < j)
+      (∀ {n j : ℕ} (u : TaskAt n J jStar i.val j) (tower : Legacy.Statements.lem_tower) (hj : jStar < j)
         (p : TabulationPair u.Alphabet ((configuration tower trunc hStar).stage j hj).labels),
         ((configuration tower trunc hStar).pairCoord hj u.letterCoord p).val = digit →
         let stage := certifiedStage trunc hStar hj
@@ -2105,7 +2105,7 @@ theorem prep_component_step_execBounded {W L H J jStar count slot : ℕ} (i : Fi
 
 /-- The row driver’s writes lie in its path slice and its five-word header. -/
 theorem prep_component_step_execWithin {W L H J jStar count slot : ℕ} (i : Fin count)
-    {x : Data 144} (trunc : Statements.prop_truncation) (hStar : 1 ≤ jStar)
+    {x : Data 144} (trunc : Legacy.Statements.prop_truncation) (hStar : 1 ≤ jStar)
     (hRegs : PrepComponentLayoutRegisters H J jStar count slot x)
     (hTop : jStar < J - i.val * jStar)
     (hWidth : lagrangeWidth (J - i.val * jStar) < W) (hField : 2 * (J - i.val * jStar) + 2 < W)
@@ -2122,7 +2122,7 @@ theorem prep_component_step_execWithin {W L H J jStar count slot : ℕ} (i : Fin
       (∀ j : Fin 144, 128 ≤ j.val → y.regs j = x.regs j) ∧
       (y.regs 94 = 1 ↔ ComponentDigitAccepted J jStar i.val digit trunc hStar) ∧
       (y.regs 94 = 1 → y.mem (prepComponentHeaderBase H count + 5 * i.val) = 1) ∧
-      (∀ {n j : ℕ} (u : TaskAt n J jStar i.val j) (tower : Statements.lem_tower) (hj : jStar < j)
+      (∀ {n j : ℕ} (u : TaskAt n J jStar i.val j) (tower : Legacy.Statements.lem_tower) (hj : jStar < j)
         (p : TabulationPair u.Alphabet ((configuration tower trunc hStar).stage j hj).labels),
         ((configuration tower trunc hStar).pairCoord hj u.letterCoord p).val = digit →
         let stage := certifiedStage trunc hStar hj
@@ -2143,10 +2143,10 @@ theorem prep_component_step_execWithin {W L H J jStar count slot : ℕ} (i : Fin
 /-- A decoded row retains the canonical preorder, the geometry words and the
 normalizer header for the pair at that component digit. -/
 structure PrepComponentRowAt (H J jStar count slot : ℕ) (i : Fin count)
-    (trunc : Statements.prop_truncation) (hStar : 1 ≤ jStar) (mem : ℕ → ℕ) : Prop where
+    (trunc : Legacy.Statements.prop_truncation) (hStar : 1 ≤ jStar) (mem : ℕ → ℕ) : Prop where
   header : mem (prepComponentHeaderBase H count + 5 * i.val) = 1
   occupied : ∀ {n j : ℕ} (u : TaskAt n J jStar i.val j)
-    (tower : Statements.lem_tower) (hj : jStar < j)
+    (tower : Legacy.Statements.lem_tower) (hj : jStar < j)
     (p : TabulationPair u.Alphabet ((configuration tower trunc hStar).stage j hj).labels),
     ((configuration tower trunc hStar).pairCoord hj u.letterCoord p).val = componentPairDigit J jStar count slot i →
     let stage := certifiedStage trunc hStar hj
@@ -2174,7 +2174,7 @@ private theorem PrepComponentLayoutRegisters.frame {H J jStar count slot : ℕ} 
     (hr _ (by decide)).trans h141⟩
 
 private theorem PrepComponentRowAt.frame {H J jStar count slot : ℕ} {i : Fin count}
-    {trunc : Statements.prop_truncation} {hStar : 1 ≤ jStar} {m m' : ℕ → ℕ}
+    {trunc : Legacy.Statements.prop_truncation} {hStar : 1 ≤ jStar} {m m' : ℕ → ℕ}
     (h : PrepComponentRowAt H J jStar count slot i trunc hStar m)
     (hPath : ∀ a, prepComponentCandidateBase H J jStar count i.val ≤ a →
       a < prepComponentCandidateBase H J jStar count (i.val + 1) → m' a = m a)
@@ -2215,7 +2215,7 @@ private theorem PrepComponentRowAt.frame {H J jStar count slot : ℕ} {i : Fin c
 /-- Later scratch writes can preserve a decoded ancestor by keeping the
 memory preceding its modulus table. -/
 theorem PrepComponentRowAt.frame_before_moduli {H J jStar count slot : ℕ} {i : Fin count}
-    {trunc : Statements.prop_truncation} {hStar : 1 ≤ jStar} {m m' : ℕ → ℕ}
+    {trunc : Legacy.Statements.prop_truncation} {hStar : 1 ≤ jStar} {m m' : ℕ → ℕ}
     (h : PrepComponentRowAt H J jStar count slot i trunc hStar m)
     (hMem : ∀ a < prepComponentModuliBase H J jStar count, m' a = m a) :
     PrepComponentRowAt H J jStar count slot i trunc hStar m' := by
@@ -2233,7 +2233,7 @@ theorem PrepComponentRowAt.frame_before_moduli {H J jStar count slot : ℕ} {i :
 
 /-- The guarded ancestor sweep retains every successful row and identifies the
 conjunction of validity checks for the selected padded component slot. -/
-structure PrepComponentAncestorsResult (H J jStar count slot done : ℕ) (trunc : Statements.prop_truncation)
+structure PrepComponentAncestorsResult (H J jStar count slot done : ℕ) (trunc : Legacy.Statements.prop_truncation)
     (hStar : 1 ≤ jStar) (origin x : Data 144) : Prop where
   layout : PrepComponentLayoutRegisters H J jStar count slot x
   valid : x.regs 94 = 1 ↔ ∀ i : Fin count, i.val < done →
@@ -2246,7 +2246,7 @@ structure PrepComponentAncestorsResult (H J jStar count slot done : ℕ) (trunc 
 
 set_option maxHeartbeats 1150000 in
 theorem prep_component_ancestors_ready_execBounded {W L H J jStar count slot T : ℕ} {x : Data 144}
-    (trunc : Statements.prop_truncation) (hStar : 1 ≤ jStar)
+    (trunc : Legacy.Statements.prop_truncation) (hStar : 1 ≤ jStar)
     (hLayout : PrepComponentLayoutRegisters H J jStar count slot x) (hValid : x.regs 94 = 1)
     (hStage : count * jStar < J)
     (hWidth : lagrangeWidth J < W) (hField : 2 * J + 2 < W)
@@ -2329,7 +2329,7 @@ theorem prep_component_ancestors_ready_execBounded {W L H J jStar count slot T :
 
 set_option maxHeartbeats 1150000 in
 theorem prep_component_ancestors_ready_execWithin {W L H J jStar count slot T : ℕ} {x : Data 144}
-    (trunc : Statements.prop_truncation) (hStar : 1 ≤ jStar)
+    (trunc : Legacy.Statements.prop_truncation) (hStar : 1 ≤ jStar)
     (hLayout : PrepComponentLayoutRegisters H J jStar count slot x) (hValid : x.regs 94 = 1)
     (hStage : count * jStar < J)
     (hWidth : lagrangeWidth J < W) (hField : 2 * J + 2 < W)
@@ -2370,13 +2370,13 @@ private theorem prep_component_header_eq {mem : ℕ → ℕ} {base : ℕ} {row :
 
 /-- The decoder leaves a preorder, geometry and exact inverse descriptor at
 each occupied ancestor. The validity register describes the whole component. -/
-structure PrepComponentResult (H J jStar count slot : ℕ) (trunc : Statements.prop_truncation)
+structure PrepComponentResult (H J jStar count slot : ℕ) (trunc : Legacy.Statements.prop_truncation)
     (hStar : 1 ≤ jStar) (origin x : Data 144) : Prop where
   layout : PrepComponentLayoutRegisters H J jStar count slot x
   valid : x.regs 94 = 1 ↔ ∀ i : Fin count,
     ComponentDigitAccepted J jStar i.val (componentPairDigit J jStar count slot i) trunc hStar
   occupied : ∀ i : Fin count, x.regs 94 = 1 → ∀ {n j : ℕ} (u : TaskAt n J jStar i.val j)
-    (tower : Statements.lem_tower) (hj : jStar < j)
+    (tower : Legacy.Statements.lem_tower) (hj : jStar < j)
     (p : TabulationPair u.Alphabet ((configuration tower trunc hStar).stage j hj).labels),
     ((configuration tower trunc hStar).pairCoord hj u.letterCoord p).val = componentPairDigit J jStar count slot i →
     let cfg := configuration tower trunc hStar
@@ -2407,7 +2407,7 @@ set_option maxHeartbeats 1100000 in
 /-- The exact accepted headers normalize to the inverse descriptors of the same
 canonical pairs, while the preorders and position data remain available. -/
 theorem prep_component_normalize_execWithin {W L H J jStar count slot : ℕ} {origin x : Data 144}
-    {trunc : Statements.prop_truncation} {hStar : 1 ≤ jStar}
+    {trunc : Legacy.Statements.prop_truncation} {hStar : 1 ≤ jStar}
     (h : PrepComponentAncestorsResult H J jStar count slot count trunc hStar origin x)
     (hFit : Fits W L) (hBound : prepComponentPathBase H count ≤ L) :
     ∃ y, ExecWithin W (.branch (.eq (94 : Fin 144) 131)
@@ -2553,7 +2553,7 @@ theorem prep_component_rows_code_execBounded {W L H J jStar count slot : ℕ} {x
 /-- The packed component index is decoded, checked root to leaf and normalized
 with all original database and output words framed below the component buffer. -/
 theorem prep_component_code_execWithin {W L H J jStar count slot T : ℕ} {x : Data 144}
-    (trunc : Statements.prop_truncation) (hStar : 1 ≤ jStar)
+    (trunc : Legacy.Statements.prop_truncation) (hStar : 1 ≤ jStar)
     (hStage : count * jStar < J) (hCount : 0 < count)
     (hBase : x.regs 128 = H) (hJ : x.regs 129 = J) (hSlot : x.regs 130 = slot) (hOne : x.regs 131 = 1)
     (hJFit : Fits W J) (hSlotBound : slot < 2 ^ componentBits J jStar count)
@@ -2860,7 +2860,7 @@ private theorem canonical_prep_terminal_args_execWithin {W H J jStar level : ℕ
       prepRegionExtraBank] at h <;> omega
 
 private theorem canonical_prep_component_slot_valid_iff {H n J jStar level j slot : ℕ}
-    {tower : Statements.lem_tower} {trunc : Statements.prop_truncation} {hStar : 1 ≤ jStar}
+    {tower : Legacy.Statements.lem_tower} {trunc : Legacy.Statements.prop_truncation} {hStar : 1 ≤ jStar}
     {u : TaskAt n J jStar level j} {origin x : Data 144}
     (h : PrepComponentResult H J jStar (level + 1) slot trunc hStar origin x)
     (hu : CanonicalTaskAncestry (configuration tower trunc hStar) u) (hj : jStar < j)
@@ -2920,7 +2920,7 @@ private theorem canonical_prep_descriptor_end {H J jStar count : ℕ} (i : Fin c
 /-- Normalized descriptors point past the terminal masks to the flattened
 position embeddings in the retained component geometry. -/
 private theorem canonical_prep_retained_inverse_rows
-    {H n J jStar count slot : ℕ} {tower : Statements.lem_tower} {trunc : Statements.prop_truncation}
+    {H n J jStar count slot : ℕ} {tower : Legacy.Statements.lem_tower} {trunc : Legacy.Statements.prop_truncation}
     {hStar : 1 ≤ jStar} {origin x : Data 144} {mem : ℕ → ℕ}
     (h : PrepComponentResult H J jStar count slot trunc hStar origin x)
     (hValid : x.regs 94 = 1) (hMem : ∀ a < prepComponentModuliBase H J jStar count, mem a = x.mem a)
@@ -3210,7 +3210,7 @@ private theorem prep_region_geometry_ready_mono {r oracleRegs W d q μ outEnd ds
 open Classical in
 set_option maxHeartbeats 1600000 in
 private theorem canonical_prep_region_geometry_execWithin {n t jStar W evalCost : ℕ}
-    (tower : Statements.lem_tower) (trunc : Statements.prop_truncation) (hStar : 1 ≤ jStar)
+    (tower : Legacy.Statements.lem_tower) (trunc : Legacy.Statements.prop_truncation) (hStar : 1 ≤ jStar)
     (ht : 2 ≤ t) (hn : 2 ≤ n) (hJ : Nat.clog 2 (t + 1) * jStar < firstTreeStage n)
     (b : Fin (t + 1)) (db : Bits n)
     (hW : 2 ≤ W) (hFitN : Fits W n) (hJFit : Fits W (firstTreeStage n))
@@ -3651,7 +3651,7 @@ set_option maxHeartbeats 900000 in
 /-- The fixed code prepares the exact padded component, with enough scratch for
 its validated ancestor paths and the terminal weights of the occupied region. -/
 theorem canonical_prep_region_geometry_for {t jStar : ℕ}
-    (tower : Statements.lem_tower) (trunc : Statements.prop_truncation) (hStar : 1 ≤ jStar) (ht : 2 ≤ t) :
+    (tower : Legacy.Statements.lem_tower) (trunc : Legacy.Statements.prop_truncation) (hStar : 1 ≤ jStar) (ht : 2 ≤ t) :
     PrepRegionGeometryFor (configuration tower trunc hStar) ht := by
   let r := Nat.clog 2 (t + 1)
   let K := r * (80 * 2 ^ (r * jStar + 1) + 58) + 49

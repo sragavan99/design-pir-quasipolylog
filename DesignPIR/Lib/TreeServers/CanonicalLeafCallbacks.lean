@@ -109,8 +109,8 @@ def canonicalLeafWeightReg (mode : ServerSetupMode) (depth : ℕ) :
 
 /-- A uniform common program runs within the leaf's slice window and returns
 its summary rows and exact decoding weight on every occupied component. -/
-def CanonicalLeafOccupiedFor {t jStar : ℕ} (tower : Statements.lem_tower)
-    (trunc : Statements.prop_truncation) (hStar : 1 ≤ jStar) (ht : 2 ≤ t)
+def CanonicalLeafOccupiedFor {t jStar : ℕ} (tower : Legacy.Statements.lem_tower)
+    (trunc : Legacy.Statements.prop_truncation) (hStar : 1 ≤ jStar) (ht : 2 ≤ t)
     (common : ServerSetupMode → Fin (t + 1) → Code Basis.standard
       (canonicalLeafCallbackRegisters (Nat.clog 2 (t + 1)))) : Prop :=
   let depth := Nat.clog 2 (t + 1)
@@ -161,9 +161,9 @@ private theorem canonical_online_setup_time_le {J level : ℕ} (hJ : 1 ≤ J) :
 set_option maxHeartbeats 1200000 in
 open Classical in
 /-- Finish the online witness by appending the stored-bit probe setup. -/
-theorem online_leaf_preparation_for_of_occupied {t jStar : ℕ} (tower : Statements.lem_tower)
-    (trunc : Statements.prop_truncation) (hStar : 1 ≤ jStar) (ht : 2 ≤ t)
-    (htree : Statements.lem_depir_tree) (hcounts : Statements.lem_depir_counts)
+theorem online_leaf_preparation_for_of_occupied {t jStar : ℕ} (tower : Legacy.Statements.lem_tower)
+    (trunc : Legacy.Statements.prop_truncation) (hStar : 1 ≤ jStar) (ht : 2 ≤ t)
+    (htree : Legacy.Statements.lem_depir_tree) (hcounts : Statements.lem_depir_counts)
     (common : ServerSetupMode → Fin (t + 1) → Code Basis.standard
       (canonicalLeafCallbackRegisters (Nat.clog 2 (t + 1))))
     (hCommon : CanonicalLeafOccupiedFor tower trunc hStar ht common) :
@@ -227,9 +227,9 @@ set_option maxHeartbeats 1200000 in
 open Classical in
 /-- Finish the direct witness by appending the scanner setup and using the same
 slice window for its linear address bound. -/
-theorem direct_leaf_preparation_for_of_occupied {t jStar : ℕ} (tower : Statements.lem_tower)
-    (trunc : Statements.prop_truncation) (hStar : 1 ≤ jStar) (ht : 2 ≤ t)
-    (htree : Statements.lem_depir_tree) (hcounts : Statements.lem_depir_counts)
+theorem direct_leaf_preparation_for_of_occupied {t jStar : ℕ} (tower : Legacy.Statements.lem_tower)
+    (trunc : Legacy.Statements.prop_truncation) (hStar : 1 ≤ jStar) (ht : 2 ≤ t)
+    (htree : Legacy.Statements.lem_depir_tree) (hcounts : Statements.lem_depir_counts)
     (common : ServerSetupMode → Fin (t + 1) → Code Basis.standard
       (canonicalLeafCallbackRegisters (Nat.clog 2 (t + 1))))
     (hCommon : CanonicalLeafOccupiedFor tower trunc hStar ht common) :

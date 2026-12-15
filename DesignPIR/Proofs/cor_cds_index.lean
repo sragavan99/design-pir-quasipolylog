@@ -1,5 +1,5 @@
 import DesignPIR.Proofs.def_cds_claim
-import DesignPIR.Proofs.thm_cds_2party
+import DesignPIR.Lib.Legacy.Proofs.thm_cds_2party
 import DesignPIR.Proofs.thm_main_design
 import DesignPIR.Lib.Main.CommunicationBound
 
@@ -29,7 +29,7 @@ theorem cor_cds_index : Statements.cor_cds_index := by
     simp [hw_zero] at hpow
     omega
   have hcard : Fintype.card F2 = 2 := ZMod.card 2
-  obtain ⟨P, hc, hp, ha, hq⟩ := thm_cds_2party w hw_pos F F.querySets F.answerSets
+  obtain ⟨P, hc, hp, ha, hq⟩ := Legacy.thm_cds_2party w hw_pos F F.querySets F.answerSets
     hF (Finset.Subset.refl _) (Finset.Subset.refl _) F2 hcard.ge
   obtain ⟨_, hpad⟩ := def_cds_claim F2 w n hw_pos (by simpa only [hcard] using hpow)
   obtain ⟨R, _, hlen, _, _, hRc, hRp⟩ := hpad P

@@ -1,5 +1,6 @@
 import DesignPIR.Lib.DepirT.Stage
 import DesignPIR.Statements.DepirTree
+import DesignPIR.Lib.Legacy.Statements.DepirTree
 
 /-! Turn the masked tree's level bounds into the estimates in the main theorem. -/
 

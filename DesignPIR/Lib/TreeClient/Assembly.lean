@@ -1,5 +1,6 @@
 import DesignPIR.Lib.TreeServers.Contracts
 import DesignPIR.Statements.ClientTime
+import DesignPIR.Lib.Legacy.Statements.ClientTime
 
 namespace DesignPIR.Lib.TreeClient
 
@@ -45,13 +46,13 @@ private theorem runsWithin_mono {A : Type} {r n k k' T T' : ℕ} {p : Program Ba
 /-- Assemble the timed routines and the structural conclusions for the same tree scheme
 at any positive cutoff. -/
 theorem lem_client_time_2_of_programs (hMask : Statements.lem_joint_mask)
-    (hTree : Statements.lem_depir_tree) (KQ KR KL : ℝ)
+    (hTree : Legacy.Statements.lem_depir_tree) (KQ KR KL : ℝ)
     (cfg : ∀ {jStar : ℕ}, 1 ≤ jStar → Configuration jStar)
     (hquery : ∀ {t jStar : ℕ} (ht : 2 ≤ t) (hj : 1 ≤ jStar), QueryFor KQ (cfg hj) ht)
     (hreconstruct : ∀ {t jStar : ℕ} (ht : 2 ≤ t) (hj : 1 ≤ jStar), ReconstructFor KR (cfg hj) ht)
     (hprep : ∀ {t jStar : ℕ} (ht : 2 ≤ t) (hj : 1 ≤ jStar), PrepFor (cfg hj) ht)
     (hlengths : ∀ {t jStar : ℕ} (ht : 2 ≤ t) (hj : 1 ≤ jStar), LengthsFor KL (cfg hj) ht) :
-    Statements.lem_client_time_2 := by
+    Legacy.Statements.lem_client_time_2 := by
   let K := max KQ (max KR KL)
   refine ⟨K, ?_⟩
   intro t jStar ht hj

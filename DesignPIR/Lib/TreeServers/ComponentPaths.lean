@@ -295,7 +295,7 @@ theorem component_paths_forward_stream_execBounded {W L J jStar : ℕ} {x : Data
 /-- A decoded canonical pair has precisely the two component fields used by the
 normalized descriptor. The path field is consumed by the geometry decoder. -/
 theorem descriptor_words_canonical_pair {n J jStar level j : ℕ} (u : TreeBuild.TaskAt n J jStar level j)
-    (tower : Statements.lem_tower) (trunc : Statements.prop_truncation)
+    (tower : Legacy.Statements.lem_tower) (trunc : Legacy.Statements.prop_truncation)
     (hStar : 1 ≤ jStar) (hj : jStar < j)
     (p : TabulationPair u.Alphabet ((TreeBuild.configuration tower trunc hStar).stage j hj).labels)
     (base : ℕ) :
@@ -589,8 +589,8 @@ private theorem path_code_length_pos {j jStar : ℕ} (h : jStar < j) : 0 < pathC
 /-- The high field of a canonical padded pair is a complete packed path code at
 bit offset zero, provided the path code occupies at most one machine word. -/
 theorem decode_component_path_word {W base n J jStar level j : ℕ} {mem : ℕ → ℕ}
-    (u : TreeBuild.TaskAt n J jStar level j) (tower : Statements.lem_tower)
-    (trunc : Statements.prop_truncation) (hStar : 1 ≤ jStar) (hj : jStar < j)
+    (u : TreeBuild.TaskAt n J jStar level j) (tower : Legacy.Statements.lem_tower)
+    (trunc : Legacy.Statements.prop_truncation) (hStar : 1 ≤ jStar) (hj : jStar < j)
     (p : TabulationPair u.Alphabet ((TreeBuild.configuration tower trunc hStar).stage j hj).labels)
     (hSize : pathCodeLength j jStar ≤ W)
     (hWord : mem base = componentRow J jStar level
@@ -674,8 +674,8 @@ theorem fitted_record_descriptor_of_decoded_geometry {W L j jStar m base : ℕ}
 /-- The header written by the geometry emitter and the decoded pair fields agree
 with the six descriptor words read by the direct server. -/
 theorem component_geometry_header_canonical {n J jStar level j : ℕ}
-    (u : TreeBuild.TaskAt n J jStar level j) (tower : Statements.lem_tower)
-    (trunc : Statements.prop_truncation) (hStar : 1 ≤ jStar) (hj : jStar < j)
+    (u : TreeBuild.TaskAt n J jStar level j) (tower : Legacy.Statements.lem_tower)
+    (trunc : Legacy.Statements.prop_truncation) (hStar : 1 ≤ jStar) (hj : jStar < j)
     (p : TabulationPair u.Alphabet ((TreeBuild.configuration tower trunc hStar).stage j hj).labels)
     (base : ℕ) :
     let cfg := TreeBuild.configuration tower trunc hStar
@@ -696,8 +696,8 @@ header and fitted terminal positions. The caller can retain the preorder for con
 the terminal functional. -/
 theorem ReadComponentGeometryResult.canonical_pair {W L n J jStar level j : ℕ}
     {x y : Data 104} (result : ReadComponentGeometryResult W jStar (j - jStar) x y)
-    (u : TreeBuild.TaskAt n J jStar level j) (tower : Statements.lem_tower)
-    (trunc : Statements.prop_truncation) (hStar : 1 ≤ jStar) (hj : jStar < j)
+    (u : TreeBuild.TaskAt n J jStar level j) (tower : Legacy.Statements.lem_tower)
+    (trunc : Legacy.Statements.prop_truncation) (hStar : 1 ≤ jStar) (hj : jStar < j)
     (p : TabulationPair u.Alphabet ((TreeBuild.configuration tower trunc hStar).stage j hj).labels)
     (space : ReadComponentGeometrySpace W L jStar (j - jStar) x)
     (hSize : pathCodeLength j jStar ≤ W) (hCursor : x.regs 90 = 0)
@@ -735,7 +735,7 @@ open TreeBuild Summaries
 
 /-- A radix digit has an exact path code and no padding bits above the letters
 actually shared by that path. -/
-def ComponentDigitAccepted (J jStar level digit : ℕ) (trunc : Statements.prop_truncation)
+def ComponentDigitAccepted (J jStar level digit : ℕ) (trunc : Legacy.Statements.prop_truncation)
     (hStar : 1 ≤ jStar) : Prop :=
   ∃ h : jStar < J - level * jStar,
     let stage := certifiedStage trunc hStar h
@@ -745,7 +745,7 @@ def ComponentDigitAccepted (J jStar level digit : ℕ) (trunc : Statements.prop_
         2 ^ (alphabetBits jStar level * (stage.truncation.labels.path η).sharedPositions.card)
 
 private theorem component_digit_accepted_iff {n J jStar level j digit : ℕ} (u : TaskAt n J jStar level j)
-    (tower : Statements.lem_tower) (trunc : Statements.prop_truncation) (hStar : 1 ≤ jStar)
+    (tower : Legacy.Statements.lem_tower) (trunc : Legacy.Statements.prop_truncation) (hStar : 1 ≤ jStar)
     (hj : jStar < j) (hDigit : digit < componentPairRadix J jStar level) :
     ComponentDigitAccepted J jStar level digit trunc hStar ↔
       ∃ p : TabulationPair u.Alphabet ((configuration tower trunc hStar).stage j hj).labels,
@@ -777,7 +777,7 @@ private theorem component_digit_accepted_iff {n J jStar level j digit : ℕ} (u 
 accepted. The final digit is the current pair and earlier digits are inherited
 from the parent. -/
 theorem canonical_component_slot_accepted_iff {n J jStar level j : ℕ}
-    (tower : Statements.lem_tower) (trunc : Statements.prop_truncation) (hStar : 1 ≤ jStar)
+    (tower : Legacy.Statements.lem_tower) (trunc : Legacy.Statements.prop_truncation) (hStar : 1 ≤ jStar)
     {u : TaskAt n J jStar level j}
     (hu : TreeMain.CanonicalTaskAncestry (configuration tower trunc hStar) u) (slot : ℕ) :
     (∃ κ : u.I, (u.componentCoord κ).val = slot) ↔
@@ -851,7 +851,7 @@ private theorem listCode_injective_of_length {a b : List Bool} (hl : a.length = 
 /-- After the high-field width check, the native path flag and the shared-word
 padding test accept exactly the occupied canonical pair digits. -/
 theorem ReadComponentGeometryResult.digit_accepted_iff {W J jStar level digit : ℕ} {x y : Data 104}
-    (trunc : Statements.prop_truncation) (hStar : 1 ≤ jStar)
+    (trunc : Legacy.Statements.prop_truncation) (hStar : 1 ≤ jStar)
     (hj : jStar < J - level * jStar)
     (result : ReadComponentGeometryResult W jStar (J - level * jStar - jStar) x y)
     (hSize : pathCodeLength (J - level * jStar) jStar ≤ W) (hCursor : x.regs 90 = 0)

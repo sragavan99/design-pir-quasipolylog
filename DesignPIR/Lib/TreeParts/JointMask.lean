@@ -1,4 +1,5 @@
 import DesignPIR.Statements.DepirTree
+import DesignPIR.Lib.Legacy.Statements.DepirTree
 import DesignPIR.Lib.TreeParts.MaskDegree
 import DesignPIR.Lib.Tasks.Padding
 import DesignPIR.Lib.Tasks.Shift

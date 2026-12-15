@@ -1,5 +1,7 @@
 import DesignPIR.Statements.Tower
+import DesignPIR.Lib.Legacy.Statements.Tower
 import DesignPIR.Statements.Designs
+import DesignPIR.Lib.Legacy.Statements.Designs
 import DesignPIR.Lib.CycleLift.Blocks
 import DesignPIR.Lib.DiffBasic.Renaming
 

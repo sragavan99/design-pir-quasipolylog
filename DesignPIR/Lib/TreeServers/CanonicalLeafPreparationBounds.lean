@@ -31,7 +31,7 @@ structure CanonicalLeafPreparationBounds (mode : ServerSetupMode) (n t jStar W :
   direct_frontier : mode = .direct →
     answerLeafScratchBase mode W n jStar (serverLeafLevel t b) + n ≤ 6 * n
 
-theorem canonical_leaf_preparation_bounds (htree : Statements.lem_depir_tree)
+theorem canonical_leaf_preparation_bounds (htree : Legacy.Statements.lem_depir_tree)
     (hcounts : Statements.lem_depir_counts) {t jStar : ℕ} (cfg : Configuration jStar) (ht : 2 ≤ t) :
     ∃ n₀ : ℕ, ∀ n ≥ n₀, ∀ (_hn : 2 ≤ n) (_hJ : Nat.clog 2 (t + 1) * jStar < firstTreeStage n)
       (mode : ServerSetupMode) (b : Fin (t + 1)) (W : ℕ),

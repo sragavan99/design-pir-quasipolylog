@@ -207,7 +207,7 @@ theorem prepDecodedRegionCode_spec {W n jStar time : ℕ}
   simp only [prepDecodedRegionSteps, zero_add, le_refl]
 
 /-- Width-uniform decoding for the canonical two-server preprocessing role. -/
-def CanonicalRegionDecode (truncation : Statements.prop_truncation)
+def CanonicalRegionDecode (truncation : Legacy.Statements.prop_truncation)
     (jStar : ℕ) (hjStar : 1 ≤ jStar) (decode : Code Basis.standard 64)
     (cost : ℕ → ℕ) (k n₀ : ℕ) : Prop :=
   ∀ n ≥ n₀, ∀ hJ : jStar < firstTreeStage n, ∀ W, logWidth k n ≤ W →
@@ -215,7 +215,7 @@ def CanonicalRegionDecode (truncation : Statements.prop_truncation)
       let T := TwoBuild.canonicalTruncation truncation hjStar hJ
       RegionDecodeSpec W (cost n) hjStar hJ T db ([n, b.val] ++ pack W db) decode
 
-theorem canonicalPrepEmitter_of_decode (truncation : Statements.prop_truncation)
+theorem canonicalPrepEmitter_of_decode (truncation : Legacy.Statements.prop_truncation)
     {jStar : ℕ} (hjStar : 1 ≤ jStar) {decode : Code Basis.standard 64}
     {cost : ℕ → ℕ} {k n₀ : ℕ}
     (hdecode : CanonicalRegionDecode truncation jStar hjStar decode cost k n₀) :

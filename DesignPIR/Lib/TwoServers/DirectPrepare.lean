@@ -9,7 +9,7 @@ open Cslib.WordRAM DesignPIR.WordRAM Filter
 
 /-- The direct callback needs only the data for the current pair. The subsequent scan
 reads the original records and computes the contribution within the same address frontier. -/
-def CanonicalDirectPrepare (truncation : Statements.prop_truncation) (jStar : ℕ) (hjStar : 1 ≤ jStar)
+def CanonicalDirectPrepare (truncation : Legacy.Statements.prop_truncation) (jStar : ℕ) (hjStar : 1 ≤ jStar)
     (prepare : Code Basis.standard 64) (cost : ℕ → ℕ) (k n₀ frontier : ℕ) : Prop :=
   ∀ n ≥ n₀, ∀ hJ : jStar < firstTreeStage n, ∀ W, logWidth k n ≤ W →
     (serverOutputHeader true W n jStar + 1 +
@@ -24,7 +24,7 @@ def CanonicalDirectPrepare (truncation : Statements.prop_truncation) (jStar : �
 def directPreparedCost (jStar : ℕ) (cost : ℕ → ℕ) (n : ℕ) : ℕ :=
   cost n + (directPairScanSteps jStar n (truncationBlocks (firstTreeStage n) jStar) + 2)
 
-theorem canonicalDirectEmitter_of_prepare (truncation : Statements.prop_truncation)
+theorem canonicalDirectEmitter_of_prepare (truncation : Legacy.Statements.prop_truncation)
     {jStar : ℕ} (hjStar : 1 ≤ jStar) {prepare : Code Basis.standard 64}
     {cost : ℕ → ℕ} {k n₀ frontier : ℕ}
     (hprep : CanonicalDirectPrepare truncation jStar hjStar prepare cost k n₀ frontier) :

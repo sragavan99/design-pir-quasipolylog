@@ -408,7 +408,7 @@ theorem componentSharedRadix_eq {n J jStar level j : ℕ} (u : TaskAt n J jStar 
 /-- In the canonical construction, the path is the high field and the shared letters
 form a low-first word in the parent alphabet. -/
 theorem canonicalComponentPair_val {n J jStar level j : ℕ} (u : TaskAt n J jStar level j)
-    (tower : Statements.lem_tower) (trunc : Statements.prop_truncation) (hStar : 1 ≤ jStar)
+    (tower : Legacy.Statements.lem_tower) (trunc : Legacy.Statements.prop_truncation) (hStar : 1 ≤ jStar)
     (h : jStar < j)
     (p : TabulationPair u.Alphabet ((configuration tower trunc hStar).stage j h).labels) :
     let stage := certifiedStage trunc hStar h
@@ -419,7 +419,7 @@ theorem canonicalComponentPair_val {n J jStar level j : ℕ} (u : TaskAt n J jSt
   rfl
 
 theorem canonicalComponentShared_lt {n J jStar level j : ℕ} (u : TaskAt n J jStar level j)
-    (tower : Statements.lem_tower) (trunc : Statements.prop_truncation) (hStar : 1 ≤ jStar)
+    (tower : Legacy.Statements.lem_tower) (trunc : Legacy.Statements.prop_truncation) (hStar : 1 ≤ jStar)
     (h : jStar < j)
     (p : TabulationPair u.Alphabet ((configuration tower trunc hStar).stage j h).labels) :
     let m := (depirLevelBounds J jStar level).alphabetLog
@@ -431,7 +431,7 @@ theorem canonicalComponentShared_lt {n J jStar level j : ℕ} (u : TaskAt n J jS
 
 /-- The padded shared field is large enough for the used shared-word digits of each path. -/
 theorem canonicalComponentShared_bound {n J jStar level j : ℕ} (u : TaskAt n J jStar level j)
-    (tower : Statements.lem_tower) (trunc : Statements.prop_truncation) (hStar : 1 ≤ jStar)
+    (tower : Legacy.Statements.lem_tower) (trunc : Legacy.Statements.prop_truncation) (hStar : 1 ≤ jStar)
     (h : jStar < j)
     (η : Fin ((configuration tower trunc hStar).stage j h).labels.count) :
     let m := (depirLevelBounds J jStar level).alphabetLog
@@ -443,7 +443,7 @@ theorem canonicalComponentShared_bound {n J jStar level j : ℕ} (u : TaskAt n J
     (((configuration tower trunc hStar).stage j h).valid.labels_valid.path_valid η).shared_card_le
 
 theorem canonicalComponentPair_split {n J jStar level j : ℕ} (u : TaskAt n J jStar level j)
-    (tower : Statements.lem_tower) (trunc : Statements.prop_truncation) (hStar : 1 ≤ jStar)
+    (tower : Legacy.Statements.lem_tower) (trunc : Legacy.Statements.prop_truncation) (hStar : 1 ≤ jStar)
     (h : jStar < j)
     (p : TabulationPair u.Alphabet ((configuration tower trunc hStar).stage j h).labels) :
     let stage := certifiedStage trunc hStar h
@@ -462,7 +462,7 @@ theorem canonicalComponentPair_split {n J jStar level j : ℕ} (u : TaskAt n J j
 /-- A pair slot is valid precisely when its path field names a label and its shared field
 fits the actual number of letters for that label. -/
 theorem canonicalComponentPair_mem_range_iff {n J jStar level j : ℕ} (u : TaskAt n J jStar level j)
-    (tower : Statements.lem_tower) (trunc : Statements.prop_truncation) (hStar : 1 ≤ jStar)
+    (tower : Legacy.Statements.lem_tower) (trunc : Legacy.Statements.prop_truncation) (hStar : 1 ≤ jStar)
     (h : jStar < j)
     (word : Fin (tabulationPairBound j jStar (2 ^ (depirLevelBounds J jStar level).alphabetLog))) :
     let stage := certifiedStage trunc hStar h
@@ -680,7 +680,7 @@ theorem shared_rank_eq_card {width mask : ℕ} (S : Finset (Fin width))
 /-- Once the path-code decoder identifies a label, the padded slot is
 occupied exactly when the shared word passes the numeric padding test. -/
 theorem canonicalComponentPair_mem_range_iff_shared_padding {n J jStar level j mask : ℕ}
-    (u : TaskAt n J jStar level j) (tower : Statements.lem_tower) (trunc : Statements.prop_truncation)
+    (u : TaskAt n J jStar level j) (tower : Legacy.Statements.lem_tower) (trunc : Legacy.Statements.prop_truncation)
     (hStar : 1 ≤ jStar) (h : jStar < j)
     (word : Fin (tabulationPairBound j jStar (2 ^ (depirLevelBounds J jStar level).alphabetLog)))
     (η : Fin (certifiedStage trunc hStar h).truncation.labels.count)

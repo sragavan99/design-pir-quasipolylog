@@ -59,7 +59,7 @@ theorem canonical_active_selector_execBounded
     (letter : Alphabet ≃ Fin (2 ^ m)) (position : SelectorTarget X e j ≃ Fin N)
     (construction : TruncationConstruction labels) (hValid : construction.Valid)
     {ψ : StageField j →ₗ[F2] F2} (hData : construction.MatchesData data ψ) (hLayout : IsSummaryLayout data S layout)
-    (tower : Statements.lem_tower) (hStar : 1 ≤ jStar) (hStage : jStar ≤ j)
+    (tower : Legacy.Statements.lem_tower) (hStar : 1 ≤ jStar) (hStage : jStar ≤ j)
     (memory : ℕ → ℕ)
     (provider : Code Basis.standard (recursiveSelectorRegisters 7 d))
     (ζ : StageField jStar)

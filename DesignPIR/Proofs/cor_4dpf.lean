@@ -1,5 +1,6 @@
 import DesignPIR.Proofs.thm_main_design
 import DesignPIR.Statements.Codes
+import DesignPIR.Lib.Legacy.Statements.Codes
 import DesignPIR.Lib.CodeCors.MainDesign
 import DesignPIR.Lib.CodeCors.FourDPF
 

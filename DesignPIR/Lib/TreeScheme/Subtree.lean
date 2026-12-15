@@ -1,4 +1,5 @@
 import DesignPIR.Statements.Tasks
+import DesignPIR.Lib.Legacy.Statements.Tasks
 import DesignPIR.Statements.TPrivate
 import DesignPIR.Lib.TreeScheme.RepeatOrdering
 import DesignPIR.Lib.TreeScheme.Schemes
@@ -199,7 +200,7 @@ private theorem child_scheme {Array Tgt Val : Type} [Finite Array]
       exact ⟨j, hj, adaptScheme_leafAnswers L id Q id τ value k j hLeaf⟩
 
 private theorem build_subtree {Array : Type} [Finite Array] [AddCommGroup Array] [Module F2 Array]
-    (hDesign : Statements.thm_design_to_pir_2) (hFork : Statements.prop_fork)
+    (hDesign : Legacy.Statements.thm_design_to_pir_2) (hFork : Statements.prop_fork)
     (L : LevelData r) (hL : L.Valid) (counts : Fin r → ℕ) (start : ℕ)
     (hCounts : ∀ (ℓ : Fin r) (h : ℓ.val + 1 < r), start ≤ ℓ.val →
       counts ⟨ℓ.val + 1, h⟩ = counts ℓ * L.answerCount ℓ)
@@ -321,7 +322,7 @@ private theorem subtreeComponentCount_succ (L : LevelData r) (i : Fin r) (m : �
 /-- lem:subtree-scheme. At each internal node, use the design scheme for that level and
 retrieve its answers through the two child subtrees. The task starts with |I| components at
 level i. At level j it has |I| times the ratio M_j / M_i components. -/
-theorem lem_subtree_scheme (hDesign : Statements.thm_design_to_pir_2)
+theorem lem_subtree_scheme (hDesign : Legacy.Statements.thm_design_to_pir_2)
     (hFork : Statements.prop_fork) (L : LevelData r) (hL : L.Valid) (T : ServerTree)
     (i : Fin r) (hT : T ≠ .nil) (hHeight : i.val + T.height ≤ r)
     {DB I : Type} [Finite DB] [Fintype I] (D : ℕ) (hD : 1 ≤ D) (hWidth : D ≤ L.width i)
@@ -361,7 +362,7 @@ theorem lem_subtree_scheme (hDesign : Statements.thm_design_to_pir_2)
     exact ⟨j, hj, adaptScheme_leafAnswers L id Q ξ τ project b j hLeaf⟩
 
 /-- Apply the subtree construction at the root to a one-component task. -/
-theorem tree_scheme (hDesign : Statements.thm_design_to_pir_2)
+theorem tree_scheme (hDesign : Legacy.Statements.thm_design_to_pir_2)
     (hFork : Statements.prop_fork) : Statements.prop_tree_scheme := by
   classical
   intro r L hL T hT hHeight DB _ D hD hWidth ξ

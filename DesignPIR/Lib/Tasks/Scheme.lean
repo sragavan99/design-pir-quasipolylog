@@ -1,4 +1,5 @@
 import DesignPIR.Statements.Tasks
+import DesignPIR.Lib.Legacy.Statements.Tasks
 import DesignPIR.Statements.DesignsMore
 import DesignPIR.Lib.Tasks.Padding
 
@@ -172,7 +173,7 @@ private theorem productScheme_linearReconstructionVector :
   exact (reconstructLinear A h diamond τ).isLinear
 
 /-- The padded product scheme has all properties of the two parts of the design compiler. -/
-theorem exists_productScheme (hShift : Statements.lem_shift_identity) : Statements.thm_design_to_pir_2 := by
+theorem exists_productScheme (hShift : Statements.lem_shift_identity) : Legacy.Statements.thm_design_to_pir_2 := by
   intro w F hF U A hU hA Alphabet _ _ diamond DB I _ _ D hD h ξ
   let P := productScheme F U A hD h diamond ξ
   refine ⟨P, productScheme_correct F U A hD h diamond ξ hShift hF hU hA,

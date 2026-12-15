@@ -1,6 +1,6 @@
 import DesignPIR.Lib.Main.CommunicationBound
 import DesignPIR.Proofs.thm_main_design
-import DesignPIR.Proofs.thm_design_to_pir
+import DesignPIR.Lib.Legacy.Proofs.thm_design_to_pir
 
 /-! Proof of `thm:main`, two-server PIR (stated in “Two-server PIR”, proved at the end of “A schedule for any slope”). -/
 
@@ -21,7 +21,7 @@ theorem thm_main : Statements.thm_main := by
     rw [Real.rpow_natCast] at h
     exact_mod_cast h
   obtain ⟨P, hcorrect, hprivate, hanswers, hreconstruction, hlengths⟩ :=
-    thm_design_to_pir w G hG G.querySets G.answerSets (Finset.Subset.refl _)
+    Legacy.thm_design_to_pir w G hG G.querySets G.answerSets (Finset.Subset.refl _)
       (Finset.Subset.refl _) n hn_pow
   refine ⟨P, hcorrect, hprivate, hanswers, hreconstruction, ?_⟩
   have hcomm : P.comm = 2 * (cost 2 G.querySets + cost 2 G.answerSets) := by

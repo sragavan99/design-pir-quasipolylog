@@ -1,4 +1,5 @@
 import DesignPIR.Statements.Truncation
+import DesignPIR.Lib.Legacy.Statements.Truncation
 
 /-! Interpolation followed by a binary-linear functional. -/
 

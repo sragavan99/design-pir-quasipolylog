@@ -15,8 +15,8 @@ set_option maxHeartbeats 1200000 in
 open Classical in
 /-- Take one threshold for the finite leaf family and charge all occupied calls
 to their fixed leaf exponent. -/
-theorem canonical_leaf_occupied_for {t jStar : ℕ} (tower : Statements.lem_tower)
-    (trunc : Statements.prop_truncation) (hStar : 1 ≤ jStar) (ht : 2 ≤ t)
+theorem canonical_leaf_occupied_for {t jStar : ℕ} (tower : Legacy.Statements.lem_tower)
+    (trunc : Legacy.Statements.prop_truncation) (hStar : 1 ≤ jStar) (ht : 2 ≤ t)
     (hcounts : Statements.lem_depir_counts) :
     CanonicalLeafOccupiedFor tower trunc hStar ht (canonicalLeafOccupiedCode ht jStar) := by
   let depth := Nat.clog 2 (t + 1)

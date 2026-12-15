@@ -10,7 +10,7 @@ open Finset
 noncomputable section
 
 private theorem stageExpansion_valid_of_trace
-    (htower : Statements.lem_tower) (hcube : Statements.lem_boolean_cube)
+    (htower : Legacy.Statements.lem_tower) (hcube : Statements.lem_boolean_cube)
     (hdict : ∀ w k : ℕ, (cappedDictionary (X := Fin w) k).card ≤ (w + 1) ^ k)
     {j : ℕ} {data : StageExpansionData j} {trace : StageExpansionTrace data} (ht : trace.Valid) :
     data.Valid := by
@@ -67,10 +67,10 @@ private theorem stageLowering_size_range {j : ℕ} (k : Fin j) :
   omega
 
 theorem stage_expansion
-    (htower : Statements.lem_tower) (hcube : Statements.lem_boolean_cube)
-    (hlowering : Statements.lem_lowering_interp)
+    (htower : Legacy.Statements.lem_tower) (hcube : Statements.lem_boolean_cube)
+    (hlowering : Legacy.Statements.lem_lowering_interp)
     (hdict : ∀ w k : ℕ, (cappedDictionary (X := Fin w) k).card ≤ (w + 1) ^ k) :
-    Statements.lem_stage_expansion := by
+    Legacy.Statements.lem_stage_expansion := by
   classical
   refine ⟨?_, fun _ _ _ h => stageExpansion_valid_of_trace htower hcube hdict h⟩
   intro ξ hξ j

@@ -1,18 +1,19 @@
 import DesignPIR.Statements.Tower
+import DesignPIR.Lib.RTower.GapOne
 import DesignPIR.Lib.TowerRows.GapOne
 
 namespace DesignPIR
 
-open Finset Lib.TowerRows
+open Finset DesignPIR.Lib.RTower DesignPIR.Lib.TowerRows
 
 theorem lem_gap_one : Statements.lem_gap_one := by
-  intro w a S ha _ hcard hiso
+  intro w a S ha B _ hcard hiso
   dsimp only
-  refine ⟨diff_gapOneLowering a ha S, fun u hu v hv hne =>
+  refine ⟨diff_gapOneLoweringWith a ha B S, fun u hu v hv hne =>
     disjoint_loweringRow_one hiso hu hv hne, ?_⟩
   intro m hm
-  have hproper := ssubset_of_mem_gapOneLowering_terms hcard hm
-  obtain ⟨v, hv, hvrow⟩ := exists_image_of_mem_gapOneLowering_terms hm
+  have hproper := ssubset_of_mem_gapOneLoweringWith_terms hcard hm
+  obtain ⟨v, hv, hvrow⟩ := exists_image_of_mem_gapOneLoweringWith_terms hm
   have hvInj : Set.InjOn v (↑S : Set (Finset (Fin w))) := by
     intro u hu u' hu' h
     by_contra hne

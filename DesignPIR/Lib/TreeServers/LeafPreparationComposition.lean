@@ -27,7 +27,7 @@ def leafPreparationCode {r : ℕ} (banks : LeafPreparationBanks r) (jStar level 
 typed component index is available to the continuation. -/
 theorem leaf_preparation_execBounded
     {r W L n jStar level j maxDepth T : ℕ} (banks : LeafPreparationBanks r)
-    (tower : Statements.lem_tower) (trunc : Statements.prop_truncation) (hStar : 1 ≤ jStar)
+    (tower : Legacy.Statements.lem_tower) (trunc : Legacy.Statements.prop_truncation) (hStar : 1 ≤ jStar)
     {u : TaskAt n (firstTreeStage n) jStar level j} (hj : jStar < j)
     (hu : CanonicalTaskAncestry (configuration tower trunc hStar) u)
     {mode : ServerSetupMode} {input : List ℕ} {value : ℕ → Contribution (answerLeafLength n jStar level)}
@@ -91,7 +91,7 @@ open Summaries SummariesAlt Tables
 both retained modulus tables. -/
 theorem LeafPreparedComponent.frame_slices {r H J jStar count slot span : ℕ}
     {decoder : Fin 144 → Fin r} {header : Fin 7 → Fin r}
-    {trunc : Statements.prop_truncation} {hStar : 1 ≤ jStar} {origin x y : Data r}
+    {trunc : Legacy.Statements.prop_truncation} {hStar : 1 ≤ jStar} {origin x y : Data r}
     (hx : LeafPreparedComponent decoder header H J jStar count slot span trunc hStar origin x)
     (hWorkspace : prepComponentWorkspaceEnd H J jStar count ≤ H + span) (hTableRoom : J + 1 ≤ span)
     (hRegs : ∀ i, y.regs (decoder i) = x.regs (decoder i))
@@ -173,7 +173,7 @@ set_option maxHeartbeats 600000 in
 open Classical in
 /-- The configured block summaries use the concrete field-coordinate layout. -/
 theorem canonical_leaf_summary_layout {n J jStar level j : ℕ}
-    (tower : Statements.lem_tower) (trunc : Statements.prop_truncation) (hStar : 1 ≤ jStar)
+    (tower : Legacy.Statements.lem_tower) (trunc : Legacy.Statements.prop_truncation) (hStar : 1 ≤ jStar)
     (u : TaskAt n J jStar level j) (hj : jStar < j) :
     let cfg := configuration tower trunc hStar
     IsSummaryLayout (cfg.stage j hj).data (u.summaries cfg hj) (cfg.summaryLayout u.letterCoord) := by
@@ -243,7 +243,7 @@ theorem canonical_leaf_terminal_summaries_execBounded
     (hNative : native.Injective) (hSep : ∀ k i, native k ≠ banks.fold i)
     (hWork : ∀ k i, native k ≠ banks.work i) (hComponent : ∀ k, native k ≠ banks.component)
     (regs : FinalPackedEntryOracleRegs pr) (provider : Code Basis.standard pr)
-    (tower : Statements.lem_tower) (trunc : Statements.prop_truncation) (hStar : 1 ≤ jStar)
+    (tower : Legacy.Statements.lem_tower) (trunc : Legacy.Statements.prop_truncation) (hStar : 1 ≤ jStar)
     (u : TaskAt n (firstTreeStage n) jStar level j) (hj : jStar < j)
     (query : Bits (targetLength (firstTreeStage n) jStar (level + 1))) :
     let cfg := configuration tower trunc hStar
@@ -325,7 +325,7 @@ open Classical in
 coefficient to either probe, and keeps the prefix available for the direct setup. -/
 def LeafOccupiedPreparation {n jStar level j r W L T H span base : ℕ}
     (banks : LeafPreparationBanks r) (u : TaskAt n (firstTreeStage n) jStar level j)
-    (tower : Statements.lem_tower) (trunc : Statements.prop_truncation) (hStar : 1 ≤ jStar)
+    (tower : Legacy.Statements.lem_tower) (trunc : Legacy.Statements.prop_truncation) (hStar : 1 ≤ jStar)
     (hj : jStar < j) (query : Bits (targetLength (firstTreeStage n) jStar (level + 1)))
     (mode : ServerSetupMode) (input : List ℕ) (value : ℕ → Contribution (answerLeafLength n jStar level))
     (baseReg countReg weightReg : Fin r) (code : Code Basis.standard r) : Prop :=
@@ -357,7 +357,7 @@ theorem online_leaf_preparation_of_shared {n jStar level j b r W L T maxDepth ba
     (hNative : native.Injective) (hSep : ∀ i k, native k ≠ banks.fold i)
     (hInputs : ∀ k, native k ≠ banks.component ∧ native k ≠ baseReg ∧ native k ≠ countReg)
     (hValidSep : ∀ k, native k ≠ leafPreparationValidityReg banks)
-    (tower : Statements.lem_tower) (trunc : Statements.prop_truncation) (hStar : 1 ≤ jStar)
+    (tower : Legacy.Statements.lem_tower) (trunc : Legacy.Statements.prop_truncation) (hStar : 1 ≤ jStar)
     (u : TaskAt n (firstTreeStage n) jStar level j) (hj : jStar < j)
     (hu : CanonicalTaskAncestry (configuration tower trunc hStar) u)
     (stored : Bits (u.leaf (configuration tower trunc hStar) hj).storedLength)
@@ -462,7 +462,7 @@ pair chosen by the canonical padded component coordinate. -/
 theorem LeafPreparedComponent.terminal_geometry
     {n J jStar level j r H slot span : ℕ}
     {decoder : Fin 144 → Fin r} {header : Fin 7 → Fin r} {origin x : Data r}
-    (tower : Statements.lem_tower) (trunc : Statements.prop_truncation) (hStar : 1 ≤ jStar)
+    (tower : Legacy.Statements.lem_tower) (trunc : Legacy.Statements.prop_truncation) (hStar : 1 ≤ jStar)
     (u : TaskAt n J jStar level j) (hj : jStar < j) :
     let cfg := configuration tower trunc hStar
     ∀ (κ : u.I) (p : TabulationPair u.Alphabet (cfg.stage j hj).labels),
@@ -507,7 +507,7 @@ theorem direct_leaf_preparation_of_shared {n jStar level j b r W L T maxDepth ba
     (baseReg countReg : Fin r)
     (hSep : (⟨banks.fold, leafPreparationDecoderBank banks, multiplier, native, baseReg, countReg⟩ :
       DirectLeafSetupBanks r).Separate)
-    (tower : Statements.lem_tower) (trunc : Statements.prop_truncation) (hStar : 1 ≤ jStar)
+    (tower : Legacy.Statements.lem_tower) (trunc : Legacy.Statements.prop_truncation) (hStar : 1 ≤ jStar)
     (u : TaskAt n (firstTreeStage n) jStar level j) (hj : jStar < j)
     (hu : CanonicalTaskAncestry (configuration tower trunc hStar) u)
     (db : Bits n) (query : Bits (targetLength (firstTreeStage n) jStar (level + 1)))
@@ -571,7 +571,7 @@ theorem direct_leaf_preparation_of_shared {n jStar level j b r W L T maxDepth ba
 /-- Evidence retained while the occupied continuation installs its probe. -/
 structure LeafOccupiedFrame {r n jStar level W H span : ℕ}
     {mode : ServerSetupMode} {input : List ℕ} {value : ℕ → Contribution (answerLeafLength n jStar level)}
-    (banks : LeafPreparationBanks r) (trunc : Statements.prop_truncation) (hStar : 1 ≤ jStar)
+    (banks : LeafPreparationBanks r) (trunc : Legacy.Statements.prop_truncation) (hStar : 1 ≤ jStar)
     (i : Fin (answerLeafComponents n jStar level * answerLeafLength n jStar level)) (origin x : Data r) : Prop where
   fold : LeafScalarFrame (W := W) banks.fold mode input value i x
   component : x.regs banks.component = i.divNat.val
@@ -587,7 +587,7 @@ theorem leaf_occupied_preparation_of_sweeps {r W L n jStar level j H span base s
     (banks : LeafPreparationBanks r) (scalarBank : Fin 89 → Fin r)
     (hScalarBank : scalarBank.Injective) (hScalarWork : ∀ k i, scalarBank k ≠ banks.work i)
     (hScalarFold : ∀ k i, scalarBank k ≠ banks.fold i) (hScalarComp : ∀ k, scalarBank k ≠ banks.component)
-    (tower : Statements.lem_tower) (trunc : Statements.prop_truncation) (hStar : 1 ≤ jStar)
+    (tower : Legacy.Statements.lem_tower) (trunc : Legacy.Statements.prop_truncation) (hStar : 1 ≤ jStar)
     (u : TaskAt n (firstTreeStage n) jStar level j) (hj : jStar < j)
     (hu : CanonicalTaskAncestry (configuration tower trunc hStar) u)
     (query : Bits (targetLength (firstTreeStage n) jStar (level + 1)))
@@ -927,8 +927,8 @@ theorem answer_monomial_digit_lt {J jStar count answer : ℕ}
 
 /-- Framing the scalar slice retains every ancestor scalar seen by the provider. -/
 theorem CanonicalAncestorScalarRowsAt.frame_slice
-    {n J jStar level H span slot : ℕ} {tower : Statements.lem_tower}
-    {trunc : Statements.prop_truncation} {hStar : 1 ≤ jStar} {before after : ℕ → ℕ}
+    {n J jStar level H span slot : ℕ} {tower : Legacy.Statements.lem_tower}
+    {trunc : Legacy.Statements.prop_truncation} {hStar : 1 ≤ jStar} {before after : ℕ → ℕ}
     (h : CanonicalAncestorScalarRowsAt (n := n) (J := J) (level := level) tower trunc hStar H span slot before)
     (hRoom : level * truncationBlocks J jStar ≤ span)
     (hMem : ∀ a, H + 2 * span ≤ a → a < H + 3 * span → after a = before a) :
@@ -949,7 +949,7 @@ theorem leaf_weight_preserving_summaries_execBounded
     {r W L n jStar j level H span T left right initialFrontier rowBudget limit summaryBase : ℕ}
     {cfg : Configuration jStar} {u : TaskAt n (firstTreeStage n) jStar level j}
     (hu : CanonicalTaskAncestry cfg u) (hj : jStar < j)
-    {trunc : Statements.prop_truncation} {hStar : 1 ≤ jStar}
+    {trunc : Legacy.Statements.prop_truncation} {hStar : 1 ≤ jStar}
     (κ : u.I) (p : TabulationPair u.Alphabet (cfg.stage j hj).labels)
     (query : Bits (targetLength (firstTreeStage n) jStar (level + 1)))
     {mode : ServerSetupMode} {input : List ℕ} {value : ℕ → Contribution (answerLeafLength n jStar level)}

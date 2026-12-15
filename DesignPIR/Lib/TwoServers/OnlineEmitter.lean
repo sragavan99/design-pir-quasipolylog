@@ -13,7 +13,7 @@ def canonicalOnlineContributionTime (n jStar : ℕ) : ℕ :=
   wideOnlineContributionTime J jStar (entryGeneratorCost jStar (J - jStar))
 
 set_option maxHeartbeats 1600000 in
-theorem canonicalWideOnlineEmitter (truncation : Statements.prop_truncation)
+theorem canonicalWideOnlineEmitter (truncation : Legacy.Statements.prop_truncation)
     {jStar : ℕ} (hjStar : 1 ≤ jStar) :
     ∃ k n₀, CanonicalWideOnlineEmitter twoServerBank truncation jStar hjStar
       (wideOnlineContributionCode jStar) (fun n => canonicalOnlineContributionTime n jStar) k n₀ := by

@@ -12,11 +12,11 @@ def directLeafPositionBase (H J jStar count index : ℕ) : ℕ :=
   prepComponentGeometryBase H J jStar count index + truncationBlocks (J - index * jStar) jStar
 
 /-- Accepted component rows with their contiguous normalized descriptors. -/
-structure DirectLeafNormalizedRows (H J jStar count slot : ℕ) (trunc : Statements.prop_truncation)
+structure DirectLeafNormalizedRows (H J jStar count slot : ℕ) (trunc : Legacy.Statements.prop_truncation)
     (hj : 1 ≤ jStar) (mem : ℕ → ℕ) : Prop where
   retained : ∀ i : Fin count, PrepComponentRowAt H J jStar count slot i trunc hj mem
   descriptor : ∀ (i : Fin count) {n j : ℕ} (u : TaskAt n J jStar i.val j)
-    (tower : Statements.lem_tower) (h : jStar < j)
+    (tower : Legacy.Statements.lem_tower) (h : jStar < j)
     (p : TabulationPair u.Alphabet ((configuration tower trunc hj).stage j h).labels),
     ((configuration tower trunc hj).pairCoord h u.letterCoord p).val = componentPairDigit J jStar count slot i →
     Block.HoldsList (prepComponentDescriptorBase H count + 6 * i.val)
@@ -53,7 +53,7 @@ private theorem direct_descriptor_end_eq (H count : ℕ) :
 /-- The normalizer writes only the reserved descriptor block. The preorders,
 position words, immutable input and the decoder's high registers stay available. -/
 theorem direct_leaf_normalize_execBounded {W L H J jStar count slot : ℕ}
-    {trunc : Statements.prop_truncation} {hj : 1 ≤ jStar} {origin x : Data 144}
+    {trunc : Legacy.Statements.prop_truncation} {hj : 1 ≤ jStar} {origin x : Data 144}
     (h : PrepComponentAncestorsResult H J jStar count slot count trunc hj origin x)
     (hv : x.regs 94 = 1) (hFit : Fits W L) (hBound : prepComponentModuliBase H J jStar count ≤ L) :
     ∃ y, ExecBounded W L (directLeafNormalizeCode count) x y (4 + normalizeComponentPathsTime count) ∧
@@ -148,7 +148,7 @@ theorem direct_leaf_normalize_execBounded {W L H J jStar count slot : ℕ}
       omega
 
 private theorem direct_leaf_row_fitted {W L H J jStar count slot : ℕ}
-    {tower : Statements.lem_tower} {trunc : Statements.prop_truncation}
+    {tower : Legacy.Statements.lem_tower} {trunc : Legacy.Statements.prop_truncation}
     {hj : 1 ≤ jStar} {mem : ℕ → ℕ} (rows : DirectLeafNormalizedRows H J jStar count slot trunc hj mem)
     (i : Fin count) {n j : ℕ} (u : TaskAt n J jStar i.val j) (h : jStar < j)
     (p : TabulationPair u.Alphabet ((configuration tower trunc hj).stage j h).labels)
@@ -224,7 +224,7 @@ private theorem canonical_forward_stream_of_exact_rows {n J jStar level j W L de
 /-- Interpret the prepared descriptors as the canonical forward stream and the
 terminal record descriptor for the occupied slot. -/
 theorem direct_leaf_path_of_normalized_rows {n J jStar level j W L H slot : ℕ}
-    {tower : Statements.lem_tower} {trunc : Statements.prop_truncation}
+    {tower : Legacy.Statements.lem_tower} {trunc : Legacy.Statements.prop_truncation}
     {hj : 1 ≤ jStar} {mem : ℕ → ℕ}
     (rows : DirectLeafNormalizedRows H J jStar (level + 1) slot trunc hj mem)
     (u : TaskAt n J jStar level j) (hu : CanonicalTaskAncestry (configuration tower trunc hj) u)
@@ -315,7 +315,7 @@ open Classical in
 /-- Canonical normalization, the stored terminal multipliers and the common
 query and weight results give the exact input for the direct scanner. -/
 theorem direct_leaf_probe_ready_of_rows {n J jStar level j W L H slot summaryBase scalarBase : ℕ}
-    {tower : Statements.lem_tower} {trunc : Statements.prop_truncation}
+    {tower : Legacy.Statements.lem_tower} {trunc : Legacy.Statements.prop_truncation}
     {hj : 1 ≤ jStar} {x : Data 76}
     (rows : DirectLeafNormalizedRows H J jStar (level + 1) slot trunc hj x.mem)
     (u : TaskAt n J jStar level j) (hu : CanonicalTaskAncestry (configuration tower trunc hj) u)
@@ -461,7 +461,7 @@ private theorem direct_leaf_terminal_end_le {H J jStar count j : ℕ} (hTop : j 
 /-- The selected retained preorder and shared modulus table supply the direct probe's
 terminal scalars. All memory outside the scalar and arithmetic rows is retained. -/
 theorem direct_leaf_terminal_multiplier_execBounded {n J jStar level j W L H slot : ℕ}
-    {tower : Statements.lem_tower} {trunc : Statements.prop_truncation} {hj : 1 ≤ jStar}
+    {tower : Legacy.Statements.lem_tower} {trunc : Legacy.Statements.prop_truncation} {hj : 1 ≤ jStar}
     (u : TaskAt n J jStar level j) (h : jStar < j)
     (p : TabulationPair u.Alphabet ((configuration tower trunc hj).stage j h).labels)
     {x : Data 89} (hRow : PrepComponentRowAt H J jStar (level + 1) slot (Fin.last level) trunc hj x.mem)
@@ -617,7 +617,7 @@ private theorem direct_leaf_select_registers {W level : ℕ} {x y : Data 144}
     hn 108 (by decide) (by decide), hn 109 (by decide) (by decide)]
 
 private theorem DirectLeafNormalizedRows.frame_before_moduli {H J jStar count slot : ℕ}
-    {trunc : Statements.prop_truncation} {hj : 1 ≤ jStar} {mem mem' : ℕ → ℕ}
+    {trunc : Legacy.Statements.prop_truncation} {hj : 1 ≤ jStar} {mem mem' : ℕ → ℕ}
     (rows : DirectLeafNormalizedRows H J jStar count slot trunc hj mem)
     (he : ∀ addr < prepComponentModuliBase H J jStar count, mem' addr = mem addr) :
     DirectLeafNormalizedRows H J jStar count slot trunc hj mem' := by
@@ -639,7 +639,7 @@ open Classical in
 the direct scanner, preserving the exact folded answer and original input. -/
 theorem direct_leaf_probe_setup_execBounded {n jStar level j W L H r : ℕ}
     (banks : DirectLeafSetupBanks r) (hBanks : banks.Separate)
-    {tower : Statements.lem_tower} {trunc : Statements.prop_truncation} {hj : 1 ≤ jStar}
+    {tower : Legacy.Statements.lem_tower} {trunc : Legacy.Statements.prop_truncation} {hj : 1 ≤ jStar}
     (u : TaskAt n (firstTreeStage n) jStar level j)
     (hu : CanonicalTaskAncestry (configuration tower trunc hj) u)
     (h : jStar < j) (κ : u.I) (p : TabulationPair u.Alphabet ((configuration tower trunc hj).stage j h).labels)

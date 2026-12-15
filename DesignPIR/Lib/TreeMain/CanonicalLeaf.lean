@@ -451,7 +451,7 @@ open Summaries in
 /-- The computed component and geometry rows normalize to the descriptor of the
 same occupied canonical pair, including its packed shared word. -/
 theorem inverse_task_descriptor_normalized {n J jStar level j geomBase : ℕ}
-    (u : TaskAt n J jStar level j) (tower : Statements.lem_tower) (trunc : Statements.prop_truncation)
+    (u : TaskAt n J jStar level j) (tower : Legacy.Statements.lem_tower) (trunc : Legacy.Statements.prop_truncation)
     (hStar : 1 ≤ jStar) (h : jStar < j)
     (p : TabulationPair u.Alphabet ((configuration tower trunc hStar).stage j h).labels) :
     let cfg := configuration tower trunc hStar

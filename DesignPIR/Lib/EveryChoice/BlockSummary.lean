@@ -1,5 +1,7 @@
 import DesignPIR.Statements.BlockSummary
+import DesignPIR.Lib.Legacy.Statements.BlockSummary
 import DesignPIR.Statements.Tower
+import DesignPIR.Lib.Legacy.Statements.Tower
 
 /-! Given `lem:tower`, the second part of `lem:block-summary` follows from its first part: every
 summary family with an entry layout is valid. -/
@@ -10,7 +12,7 @@ open DesignPIR DesignPIR.Statements Finset
 
 /-- Clauses (1) and (2) of `BlockSummary.Valid` follow from `HasEntryLayout`, for every data
 and every layout, given only that the query sets of `H_{jStar}` lie in its capped dictionary
-(`lem_tower`'s query cap). `data.Valid` is not used. -/
+(`Legacy.Statements.lem_tower`'s query cap). `data.Valid` is not used. -/
 theorem block_part2_clauses12 {j jStar : ℕ} {Alphabet : Type} [Fintype Alphabet]
     [DecidableEq Alphabet]
     {labels : TruncationLabels j jStar} (data : TruncationData labels)
@@ -92,14 +94,14 @@ theorem block_part2_of_witness {j jStar : ℕ} {Alphabet : Type} [Fintype Alphab
       rw [hzero]
       simp [cubeDeg, cubeCoeff]
 
-/-- Hence `lem_block_summary` is equivalent to its first conjunct, given `lem_tower`. -/
-theorem lem_block_summary_of_part1 (htower : lem_tower)
+/-- Hence `Legacy.Statements.lem_block_summary` is equivalent to its first conjunct, given `Legacy.Statements.lem_tower`. -/
+theorem lem_block_summary_of_part1 (htower : Legacy.Statements.lem_tower)
     (part1 : ∀ (j jStar : ℕ), 1 ≤ jStar → jStar < j →
       ∀ (Alphabet : Type) [Fintype Alphabet] [DecidableEq Alphabet], 2 ≤ Fintype.card Alphabet →
       ∀ (labels : TruncationLabels j jStar) (data : TruncationData labels),
         data.Valid (stageProjection j) →
         ∃ S : BlockSummaryFamily Alphabet labels, S.Valid data ∧ S.HasEntryLayout data) :
-    lem_block_summary := by
+    Legacy.Statements.lem_block_summary := by
   intro j jStar h1 h2 Alphabet _ _ hq labels data hd
   refine ⟨part1 j jStar h1 h2 Alphabet hq labels data hd, fun S hS => ?_⟩
   obtain ⟨S₀, hS₀, -⟩ := part1 j jStar h1 h2 Alphabet hq labels data hd

@@ -1,6 +1,7 @@
 import DesignPIR.Lib.Tables.TabulateExec
 import DesignPIR.Lib.Tables.TabulateInput
 import DesignPIR.Statements.TimeTables
+import DesignPIR.Lib.Legacy.Statements.TimeTables
 
 /-! # Tabulation using the frozen list input and output conventions -/
 
@@ -240,7 +241,7 @@ private theorem runsWithin_iff {α : Type} {r : ℕ} {p : Program Basis.standard
     exact (h a w hW).2
 
 /-- A uniform program meeting the frozen step and word-width bounds. -/
-theorem tabulate : Statements.lem_tabulate := by
+theorem tabulate : Legacy.Statements.lem_tabulate := by
   refine ⟨151, 5, 32, tabulateListCode.program zero, ?_⟩
   intro μ q d hq hqs hd n
   refine runsWithin_iff.2 fun tables W hW => ?_

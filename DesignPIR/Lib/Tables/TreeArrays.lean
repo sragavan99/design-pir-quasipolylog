@@ -1,4 +1,5 @@
 import DesignPIR.Statements.TimeTables
+import DesignPIR.Lib.Legacy.Statements.TimeTables
 
 /-!
 # The parity identity of `lem:tree-arrays`

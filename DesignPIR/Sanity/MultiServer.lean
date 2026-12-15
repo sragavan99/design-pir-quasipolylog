@@ -1,4 +1,8 @@
 import DesignPIR.Defs.MultiServer
+import DesignPIR.Defs.TwoStepRecursion
+import DesignPIR.Defs.TPrivate
+import DesignPIR.Lib.BooleanCube.Designs
+import DesignPIR.Proofs.thm_stages
 
 /-! # Sanity checks for table recursion and XOR reconstruction (“More servers”) -/
 
@@ -286,5 +290,132 @@ example : ¬ ∃ answer, differentAnswerScheme.HasCommonBitAnswer 1 answer := by
   have h₀ : (1 : F2) = answer 0 0 := h 0 0 0
   have h₁ : (0 : F2) = answer 0 0 := h 1 0 0
   exact one_ne_zero (h₀.trans h₁.symm)
+
+private def twoRecords : Fin 2 ↪ Bits 1 :=
+  ⟨fun i _ => i, fun _ _ h => congrFun h 0⟩
+
+/-- With both records equal to one, the two seed-design steps return one on the all-one
+tables. Replacing the second table with zero makes the returned constant zero. -/
+example : twoStepRecursionAnswer twoRecords (fun _ y => y univ) placeOnSelf placeOnSelf
+    (fun _ => 1) (fun _ _ => 1) = 1 ∧
+    twoStepRecursionAnswer twoRecords (fun _ y => y univ) placeOnSelf placeOnSelf
+      (fun _ => 1) (fun r _ => if r = 0 then 1 else 0) = 0 := by decide
+
+/-- The constant perturbation of the seed polynomial is also a design of the same caps.
+On the all-one inputs it gives a different answer in the second step. -/
+example :
+    let S : MLPoly (Fin 1) := fun _ y => y univ + 1
+    let F : MLPoly (Fin 1) := fun _ y => y univ
+    let Y : RecursionTable 1 1 := fun _ => 1
+    let g (x : Bits 1) : F2 := ∑ i : Fin 2, if twoRecords i = x then 1 else 0
+    let g' := answerRecursionStep F placeOnSelf Y (fun a => cubeCoeff g a.val)
+    IsDesign S ∧ S.HasQueryCap 1 ∧ S.HasAnswerCap 0 ∧
+      twoStepRecursionAnswer twoRecords F placeOnSelf placeOnSelf (fun _ => 1) (fun _ => Y) ≠
+        cubeCoeff (answerRecursionStep S placeOnSelf Y (fun a => cubeCoeff g' a.val)) ∅ := by
+  dsimp only
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · change diff (fun _ y => y univ + 1 : MLPoly (Fin 1)) = _
+    decide
+  · unfold MLPoly.HasQueryCap
+    decide
+  · unfold MLPoly.HasAnswerCap
+    decide
+  · decide
+
+private theorem recursion_coeff_add {X : Type} [DecidableEq X] (F G : MLPoly X)
+    (a : Finset X) (S : Finset (Finset X)) :
+    MLPoly.coeff (fun l y => F l y + G l y) a S = F.coeff a S + G.coeff a S := by
+  simp only [MLPoly.coeff, sum_add_distrib]
+
+/-- The perturbation `(1 + λ^u)y_u` adds two terms with the same table index. -/
+private def stagePerturbation {X : Type} (u : Finset X) : MLPoly X :=
+  fun l y => monomial ∅ {u} l y + monomial u {u} l y
+
+private theorem diff_stagePerturbation {X : Type} (u : Finset X) :
+    diff (stagePerturbation u) = 0 := by
+  funext l y
+  simp only [stagePerturbation, monomial, prod_empty, one_mul, prod_singleton,
+    diff, Pi.add_apply, Pi.zero_apply]
+  change (y u + shift l u + shift l u * (y u + shift l u)) +
+    (y u + shift l u * y u) = 0
+  rcases Lib.BooleanCube.bit_eq_zero_or_one (shift l u) with h | h <;>
+    simp [h, CharTwo.add_self_eq_zero]
+
+/-- The perturbation preserves the design identity and the two caps used by the generic
+recursion. It introduces the query set `u` of size `64(j+1)`, above the stage cap `1 + 64j`. -/
+private theorem stagePerturbation_separates {j : ℕ}
+    (F : MLPoly (Fin (2 ^ (j + 1) - 1))) (hF : IsStageDesign j F)
+    (u : Finset (Fin (2 ^ (j + 1) - 1))) (hu : u.card = 64 * (j + 1)) :
+    let G : MLPoly (Fin (2 ^ (j + 1) - 1)) := fun l y => F l y + stagePerturbation u l y
+    IsDesign G ∧ G.HasQueryCap (64 * (j + 1)) ∧ G.HasAnswerCap (64 * (j + 1)) ∧
+      ¬ IsStageDesign j G := by
+  let Position := Fin (2 ^ (j + 1) - 1)
+  let G : MLPoly Position := fun l y => F l y + stagePerturbation u l y
+  change IsDesign G ∧ G.HasQueryCap _ ∧ G.HasAnswerCap _ ∧ ¬ IsStageDesign j G
+  have hCap : 1 + 64 * j < u.card := by omega
+  have hu0 : u ≠ ∅ := by
+    intro h
+    rw [h, card_empty] at hCap
+    omega
+  have hCoeff (m : Finset Position × Finset (Finset Position)) :
+      G.coeff m.1 m.2 = F.coeff m.1 m.2 + (if m = (∅, {u}) then 1 else 0) +
+        (if m = (u, {u}) then 1 else 0) := by
+    dsimp only [G, stagePerturbation]
+    rw [recursion_coeff_add, recursion_coeff_add,
+      Lib.BooleanCube.coeff_monomial (∅, {u}) m, Lib.BooleanCube.coeff_monomial (u, {u}) m,
+      add_assoc]
+  have hSupport (m : Finset Position × Finset (Finset Position))
+      (hm : m ∈ G.terms) : m ∈ F.terms ∨ m = (∅, {u}) ∨ m = (u, {u}) := by
+    by_contra h
+    simp only [not_or] at h
+    have hZero : F.coeff m.1 m.2 = 0 := by simpa [MLPoly.terms] using h.1
+    simp [MLPoly.terms, hCoeff m, hZero, h.2.1, h.2.2] at hm
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · change diff G = _
+    suffices diff G = diff F from this.trans hF.1
+    funext l y
+    have hZero := congrFun (congrFun (diff_stagePerturbation u) l) y
+    change stagePerturbation u l (y + shift l) + stagePerturbation u l y = 0 at hZero
+    change F l (y + shift l) + stagePerturbation u l (y + shift l) +
+      (F l y + stagePerturbation u l y) = F l (y + shift l) + F l y
+    rw [add_add_add_comm, hZero, add_zero]
+  · intro v hv
+    obtain ⟨m, hm, hv⟩ := mem_biUnion.mp hv
+    rcases hSupport m hm with hOld | rfl | rfl
+    · exact (hF.2.1 v (mem_biUnion.mpr ⟨m, hOld, hv⟩)).trans (by omega)
+    · exact le_of_eq ((congrArg Finset.card (mem_singleton.mp hv)).trans hu)
+    · exact le_of_eq ((congrArg Finset.card (mem_singleton.mp hv)).trans hu)
+  · intro a ha
+    obtain ⟨m, hm, rfl⟩ := mem_image.mp ha
+    rcases hSupport m hm with hOld | rfl | rfl
+    · exact hF.2.2.1 _ (mem_image.mpr ⟨m, hOld, rfl⟩)
+    · exact Nat.zero_le _
+    · exact hu.le
+  · have hCoeffF : F.coeff ∅ {u} = 0 := by
+      by_contra h
+      have hTerm : (∅, {u}) ∈ F.terms := by simp [MLPoly.terms, h]
+      have hQuery : u ∈ F.querySets := mem_biUnion.mpr ⟨(∅, {u}), hTerm, by simp⟩
+      exact (not_le_of_gt hCap) (hF.2.1 u hQuery)
+    have hCoeffG : G.coeff ∅ {u} = 1 := by
+      simpa [hCoeffF, Ne.symm hu0] using hCoeff (∅, {u})
+    have hTerm : (∅, {u}) ∈ G.terms := by simp [MLPoly.terms, hCoeffG]
+    intro hG
+    have hQuery : u ∈ G.querySets := mem_biUnion.mpr ⟨(∅, {u}), hTerm, by simp⟩
+    exact (not_le_of_gt hCap) (hG.2.1 u hQuery)
+
+/-- Stage nine is the least adequate stage for `2^512` records. Its 1023 positions
+allow a set of size 640, so the cap separation has an actual witness. -/
+example : firstTreeStage (2 ^ 512) = 9 ∧ ∃ G : MLPoly (Fin (2 ^ (9 + 1) - 1)),
+    IsDesign G ∧ G.HasQueryCap 640 ∧ G.HasAnswerCap 640 ∧ ¬ IsStageDesign 9 G := by
+  constructor
+  · unfold firstTreeStage
+    rw [Nat.clog_pow 2 512 (by decide)]
+    decide
+  · obtain ⟨F, hF⟩ := (thm_stages 9).1
+    obtain ⟨u, -, hu⟩ := exists_subset_card_eq
+      (show 640 ≤ (univ : Finset (Fin (2 ^ (9 + 1) - 1))).card by
+        rw [card_univ, Fintype.card_fin]
+        decide)
+    exact ⟨_, stagePerturbation_separates F hF u hu⟩
 
 end DesignPIR.Sanity

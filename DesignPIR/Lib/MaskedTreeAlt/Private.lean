@@ -1,4 +1,5 @@
 import DesignPIR.Statements.DepirTree
+import DesignPIR.Lib.Legacy.Statements.DepirTree
 
 /-! Privacy of a masked tree by matching seeds that give the same coalition view. -/
 

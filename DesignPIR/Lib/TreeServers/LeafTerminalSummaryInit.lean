@@ -730,7 +730,7 @@ theorem leaf_terminal_summary_init_execBounded
     (hComponentBank : ∀ i, bank i ≠ banks.component)
     (hFoldNative : ∀ i k, native i ≠ banks.fold k) (hWorkNative : ∀ i k, native i ≠ banks.work k)
     (hComponentNative : ∀ i, native i ≠ banks.component)
-    (trunc : Statements.prop_truncation) (hStar : 1 ≤ jStar)
+    (trunc : Legacy.Statements.prop_truncation) (hStar : 1 ≤ jStar)
     (hx : LeafOccupiedFrame (W := W) (H := H) (span := span) (mode := mode) (input := input) (value := value)
       banks trunc hStar i origin x)
     (letter : Alphabet ≃ Fin (2 ^ m)) :

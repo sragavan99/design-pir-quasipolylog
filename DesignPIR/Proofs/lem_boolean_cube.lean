@@ -1,4 +1,5 @@
 import DesignPIR.Statements.Designs
+import DesignPIR.Lib.Legacy.Statements.Designs
 import DesignPIR.Lib.BooleanCube.Affine
 import DesignPIR.Lib.BooleanCube.Designs
 

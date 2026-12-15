@@ -28,7 +28,7 @@ theorem mul_rpow_le_max_zero {n : ℕ} (hn : 1 ≤ n) {a b K : ℝ} (hab : a ≤
 
 /-- The depth-one case of the timed theorem uses the same two-server scheme at
 `min 1 ε`, with the same client width constant. -/
-theorem thm_depir_t_one_of_thm_depir_two (htwo : thm_depir_two) :
+theorem thm_depir_t_one_of_thm_depir_two (htwo : Legacy.Statements.thm_depir_two) :
     ∀ ε : ℝ, 0 < ε →
     ∃ (α Ccomm Kstorage Kanswer Cclient Kserver Kprep : ℝ) (rQ rR rS rP rL : ℕ)
       (pQ : Program Basis.standard rQ) (pR : Program Basis.standard rR)

@@ -310,7 +310,7 @@ private theorem LeafPreparationHeaderAt.frame {r J jStar H span : ℕ} {header :
 /-- Accepted ancestors and the two modulus tables remain available to the
 selector and terminal callbacks. Unused padded slots leave the flag clear. -/
 structure LeafPreparedComponent {r : ℕ} (decoder : Fin 144 → Fin r) (headerBank : Fin 7 → Fin r)
-    (H J jStar count slot span : ℕ) (trunc : Statements.prop_truncation) (hStar : 1 ≤ jStar)
+    (H J jStar count slot span : ℕ) (trunc : Legacy.Statements.prop_truncation) (hStar : 1 ≤ jStar)
     (origin x : Data r) : Prop where
   ancestors : PrepComponentAncestorsResult H J jStar count slot count trunc hStar (origin.comap decoder) (x.comap decoder)
   header : LeafPreparationHeaderAt headerBank J jStar H span x
@@ -319,7 +319,7 @@ structure LeafPreparedComponent {r : ℕ} (decoder : Fin 144 → Fin r) (headerB
     EntryModuliAt (H + span) J x.mem
 
 private theorem leaf_prepared_component_frame_origin {r H J jStar count slot span : ℕ}
-    {decoder : Fin 144 → Fin r} {header : Fin 7 → Fin r} {trunc : Statements.prop_truncation} {hStar : 1 ≤ jStar}
+    {decoder : Fin 144 → Fin r} {header : Fin 7 → Fin r} {trunc : Legacy.Statements.prop_truncation} {hStar : 1 ≤ jStar}
     {x y z : Data r} (h : LeafPreparedComponent decoder header H J jStar count slot span trunc hStar y z)
     (hMem : ∀ a < H, y.mem a = x.mem a) :
     LeafPreparedComponent decoder header H J jStar count slot span trunc hStar x z := by
@@ -330,7 +330,7 @@ private theorem leaf_prepared_component_frame_origin {r H J jStar count slot spa
 /-- The entire prepared ancestor state persists when later calls keep its
 register bank and confine scratch writes to the modulus table or above. -/
 theorem PrepComponentAncestorsResult.frame_before_moduli {H J jStar count slot done : ℕ}
-    {trunc : Statements.prop_truncation} {hStar : 1 ≤ jStar} {origin x y : Data 144}
+    {trunc : Legacy.Statements.prop_truncation} {hStar : 1 ≤ jStar} {origin x y : Data 144}
     (h : PrepComponentAncestorsResult H J jStar count slot done trunc hStar origin x)
     (hRegs : ∀ i, y.regs i = x.regs i)
     (hMem : ∀ p < prepComponentModuliBase H J jStar count, y.mem p = x.mem p) :
@@ -378,7 +378,7 @@ def leafPreparationPrefixTime (J count ancestorTime : ℕ) : ℕ :=
 set_option maxHeartbeats 900000 in
 private theorem leaf_preparation_core_execBounded {W L J jStar count maxDepth slot n header words T : ℕ}
     {x : Data 166} (hx : LeafPreparationSeeds J slot n header words x)
-    (trunc : Statements.prop_truncation) (hStar : 1 ≤ jStar)
+    (trunc : Legacy.Statements.prop_truncation) (hStar : 1 ≤ jStar)
     (hStage : count * jStar < J) (hCount : 0 < count)
     (hJFit : Fits W J) (hSlot : slot < 2 ^ componentBits J jStar count)
     (hComponent : Fits W (2 ^ componentBits J jStar count))
@@ -481,7 +481,7 @@ set_option maxHeartbeats 650000 in
 /-- Starting from the registers of the split fold, prepare the component and
 field header while retaining the fold input, current answer, and remainder. -/
 theorem leaf_preparation_prefix_execBounded {r W L n jStar level maxDepth T : ℕ}
-    (banks : LeafPreparationBanks r) (trunc : Statements.prop_truncation) (hStar : 1 ≤ jStar)
+    (banks : LeafPreparationBanks r) (trunc : Legacy.Statements.prop_truncation) (hStar : 1 ≤ jStar)
     {mode : ServerSetupMode} {input : List ℕ} {value : ℕ → TwoServers.Contribution (answerLeafLength n jStar level)}
     {i : Fin (answerLeafComponents n jStar level * answerLeafLength n jStar level)} {x : Data r}
     (hx : LeafScalarFrame (W := W) banks.fold mode input value i x)
@@ -533,7 +533,7 @@ theorem leaf_preparation_prefix_execBounded {r W L n jStar level maxDepth T : �
 leaf layout, including for slots whose early ancestors are occupied. -/
 theorem LeafPreparedComponent.occupied_iff {r n J jStar level j H span : ℕ}
     {decoder : Fin 144 → Fin r} {header : Fin 7 → Fin r} {origin x : Data r}
-    (tower : Statements.lem_tower) (trunc : Statements.prop_truncation) (hStar : 1 ≤ jStar)
+    (tower : Legacy.Statements.lem_tower) (trunc : Legacy.Statements.prop_truncation) (hStar : 1 ≤ jStar)
     {u : TaskAt n J jStar level j} (hj : jStar < j)
     (hu : CanonicalTaskAncestry (configuration tower trunc hStar) u)
     (slot : Fin (2 ^ componentBits J jStar (level + 1)))

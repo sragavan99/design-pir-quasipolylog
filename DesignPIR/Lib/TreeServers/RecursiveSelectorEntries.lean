@@ -66,7 +66,7 @@ theorem selector_unit_path_generator_execBounded
     hBounds.modulus_below hBounds.descriptors_below hBounds.frames_below hBounds.stream_below hSpace
 
 /-- Every mask emitted for a matching term lies in the cutoff query dictionary. -/
-theorem terminal_term_factor_mem_query (tower : Statements.lem_tower)
+theorem terminal_term_factor_mem_query (tower : Legacy.Statements.lem_tower)
     {j : ℕ} {answer : Finset (Fin (lagrangeWidth j))} (term : SelectorMatchingTerm j answer)
     (i : Fin (2 ^ j)) :
     (terminalTermFactorEquiv tower term i).val ∈ lagrangeQueryDictionary j := by
@@ -119,7 +119,7 @@ theorem recursive_selector_linear_units_of_path
     (position : SelectorTarget X e j ≃ Fin N)
     {construction : TruncationConstruction labels} {data : TruncationData labels}
     {ψ : StageField j →ₗ[F2] F2} (hc : construction.Valid) (hd : construction.MatchesData data ψ)
-    (hs : IsSummaryLayout data S layout) (tower : Statements.lem_tower) (hjStar : 1 ≤ jStar)
+    (hs : IsSummaryLayout data S layout) (tower : Legacy.Statements.lem_tower) (hjStar : 1 ≤ jStar)
     (term : SelectorMatchingTerm jStar ((labels.path p.1).terminalAnswerSet ν))
     (regions : SelectorFactorRegions) (oracle : Code Basis.standard r) (slots : EntryOracleRegs r)
     (ordinal : Fin r) (ready : Data (r + 82) → Prop) (invariant : Fin N → Data r → Prop)

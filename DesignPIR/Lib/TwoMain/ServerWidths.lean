@@ -21,7 +21,7 @@ private theorem fits_add_two {W x y : ℕ} (hx : Fits W x) (hy : Fits W y) :
 
 /-- The two-server storage cutoff determines a width multiplier that fits the input lengths
 of all three server programs, including the headers and the database size itself. -/
-theorem eventually_canonical_input_widths (truncation : Statements.prop_truncation)
+theorem eventually_canonical_input_widths (truncation : Legacy.Statements.prop_truncation)
     (jStar : ℕ) (hjStar : 1 ≤ jStar) :
     let k := max 3 (TwoServers.storageStride jStar + 1) + 2
     ∃ n₀ : ℕ, 2 ≤ n₀ ∧ ∀ n ≥ n₀, ∀ {W : ℕ}, logWidth k n ≤ W →

@@ -349,7 +349,7 @@ private theorem canonical_summary_slot_relabel {A B : Type} [Fintype A] [Fintype
     Equiv.trans_apply, finCongr_apply, Fin.val_cast, ha, hb, hxy]
 
 private theorem canonical_factor_coefficient_relabel {A B : Type} [Fintype A] [Fintype B] {m j : ℕ}
-    (tower : Statements.lem_tower) (trunc : Statements.prop_truncation) (hj : 1 ≤ j)
+    (tower : Legacy.Statements.lem_tower) (trunc : Legacy.Statements.prop_truncation) (hj : 1 ≤ j)
     (a : A ≃ Fin (2 ^ m)) (b : B ≃ Fin (2 ^ m)) (key : ℕ) :
     terminalCoefficient ((TreeBuild.configuration tower trunc hj).summaryLayout a)
       (TreeBuild.childLetterCoord a) key =
@@ -400,7 +400,7 @@ private theorem canonical_factor_coefficient_relabel {A B : Type} [Fintype A] [F
 /-- The fixed terminal lookup depends on the alphabet code width. Relabeling symbols by their
 canonical codes preserves every compiled instruction. -/
 theorem terminalFactorCode_relabel {A B : Type} [Fintype A] [Fintype B] {j m : ℕ}
-    (tower : Statements.lem_tower) (trunc : Statements.prop_truncation) (hj : 1 ≤ j)
+    (tower : Legacy.Statements.lem_tower) (trunc : Legacy.Statements.prop_truncation) (hj : 1 ≤ j)
     (a : A ≃ Fin (2 ^ m)) (b : B ≃ Fin (2 ^ m)) :
     terminalFactorCode ((TreeBuild.configuration tower trunc hj).summaryLayout a) (TreeBuild.childLetterCoord a) =
     terminalFactorCode ((TreeBuild.configuration tower trunc hj).summaryLayout b) (TreeBuild.childLetterCoord b) := by

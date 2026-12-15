@@ -185,7 +185,7 @@ theorem online_leaf_probe_setup_execBounded {n jStar level j b W L r base : ℕ}
 /-- The prefix's validity flag identifies the occupied online component slot. -/
 theorem online_leaf_prefix_occupied_iff {n jStar level j r H span : ℕ}
     {decoder : Fin 144 → Fin r} {header : Fin 7 → Fin r} {origin x : Data r}
-    (tower : Statements.lem_tower) (trunc : Statements.prop_truncation) (hStar : 1 ≤ jStar)
+    (tower : Legacy.Statements.lem_tower) (trunc : Legacy.Statements.prop_truncation) (hStar : 1 ≤ jStar)
     {u : TaskAt n (firstTreeStage n) jStar level j} (hj : jStar < j)
     (hu : CanonicalTaskAncestry (configuration tower trunc hStar) u)
     (i : Fin (answerLeafComponents n jStar level * answerLeafLength n jStar level))

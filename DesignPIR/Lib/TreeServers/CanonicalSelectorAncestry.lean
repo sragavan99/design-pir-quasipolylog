@@ -13,7 +13,7 @@ set_option autoImplicit false
 
 /-- Normalized descriptors for the occupied pairs at the earlier stages of one leaf. -/
 def CanonicalSelectorDescriptorRowsAt {n J jStar level : ℕ}
-    (tower : Statements.lem_tower) (trunc : Statements.prop_truncation) (hStar : 1 ≤ jStar)
+    (tower : Legacy.Statements.lem_tower) (trunc : Legacy.Statements.prop_truncation) (hStar : 1 ≤ jStar)
     (H slot : ℕ) (mem : ℕ → ℕ) : Prop :=
   let cfg := configuration tower trunc hStar
   ∀ (i : Fin level) {j : ℕ} (v : TaskAt n J jStar i.val j) (hj : jStar < j)
@@ -25,7 +25,7 @@ def CanonicalSelectorDescriptorRowsAt {n J jStar level : ℕ}
 
 theorem CanonicalSelectorDescriptorRowsAt.of_component
     {n J jStar level H slot : ℕ} {origin x : Data 144}
-    (tower : Statements.lem_tower) (trunc : Statements.prop_truncation) (hStar : 1 ≤ jStar)
+    (tower : Legacy.Statements.lem_tower) (trunc : Legacy.Statements.prop_truncation) (hStar : 1 ≤ jStar)
     (h : PrepComponentResult H J jStar (level + 1) slot trunc hStar origin x)
     (hv : x.regs 94 = 1) :
     CanonicalSelectorDescriptorRowsAt (n := n) (J := J) (level := level)
@@ -43,8 +43,8 @@ private theorem canonical_selector_descriptor_end {H J jStar level : ℕ} (i : F
 /-- The normalized descriptors remain available when a later call preserves the
 component slice. -/
 theorem CanonicalSelectorDescriptorRowsAt.frame_slice
-    {n J jStar level H stride slot : ℕ} {tower : Statements.lem_tower}
-    {trunc : Statements.prop_truncation} {hStar : 1 ≤ jStar} {before after : ℕ → ℕ}
+    {n J jStar level H stride slot : ℕ} {tower : Legacy.Statements.lem_tower}
+    {trunc : Legacy.Statements.prop_truncation} {hStar : 1 ≤ jStar} {before after : ℕ → ℕ}
     (h : CanonicalSelectorDescriptorRowsAt (n := n) (J := J) (level := level) tower trunc hStar H slot before)
     (hRoom : prepComponentWorkspaceEnd H J jStar (level + 1) ≤ H + stride)
     (hMem : ∀ a, H ≤ a → a < H + stride → after a = before a) :
@@ -62,7 +62,7 @@ theorem CanonicalSelectorDescriptorRowsAt.frame_slice
 private theorem canonical_selector_retained_row
     {n J jStar level r H slot stride : ℕ}
     {decoder : Fin 144 → Fin r} {header : Fin 7 → Fin r} {origin x : Data r}
-    (tower : Statements.lem_tower) (trunc : Statements.prop_truncation) (hStar : 1 ≤ jStar)
+    (tower : Legacy.Statements.lem_tower) (trunc : Legacy.Statements.prop_truncation) (hStar : 1 ≤ jStar)
     (hp : LeafPreparedComponent decoder header H J jStar (level + 1) slot stride trunc hStar origin x)
     (hv : x.regs (decoder 94) = 1)
     (hDesc : CanonicalSelectorDescriptorRowsAt (n := n) (J := J) (level := level) tower trunc hStar H slot x.mem)
@@ -292,7 +292,7 @@ theorem canonical_selector_provider_of_retained_digits
     {n t jStar W L d j r slot : ℕ}
     {mode : ServerSetupMode} {b : Fin (t + 1)}
     {decoder : Fin 144 → Fin r} {header : Fin 7 → Fin r} {origin x : Data r}
-    (tower : Statements.lem_tower) (trunc : Statements.prop_truncation) (hStar : 1 ≤ jStar)
+    (tower : Legacy.Statements.lem_tower) (trunc : Legacy.Statements.prop_truncation) (hStar : 1 ≤ jStar)
     (u : TaskAt n (firstTreeStage n) jStar d j)
     (hu : CanonicalTaskAncestry (configuration tower trunc hStar) u)
     (κ : u.I) (hd : d ≤ serverLeafLevel t b)
@@ -385,7 +385,7 @@ theorem canonical_selector_provider_of_retained_ancestors
     {n t jStar W L j r slot : ℕ}
     {mode : ServerSetupMode} {b : Fin (t + 1)}
     {decoder : Fin 144 → Fin r} {header : Fin 7 → Fin r} {origin x : Data r}
-    (tower : Statements.lem_tower) (trunc : Statements.prop_truncation) (hStar : 1 ≤ jStar)
+    (tower : Legacy.Statements.lem_tower) (trunc : Legacy.Statements.prop_truncation) (hStar : 1 ≤ jStar)
     (u : TaskAt n (firstTreeStage n) jStar (serverLeafLevel t b) j) (hj : jStar < j)
     (hu : CanonicalTaskAncestry (configuration tower trunc hStar) u)
     (κ : u.I) (p : TabulationPair u.Alphabet ((configuration tower trunc hStar).stage j hj).labels)

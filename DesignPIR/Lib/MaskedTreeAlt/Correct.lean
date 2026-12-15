@@ -1,5 +1,7 @@
 import DesignPIR.Statements.DepirTree
+import DesignPIR.Lib.Legacy.Statements.DepirTree
 import DesignPIR.Statements.Tower
+import DesignPIR.Lib.Legacy.Statements.Tower
 import DesignPIR.Lib.TPrivate.PIR
 
 /-! Correctness of an execution following the masked tree. -/
@@ -12,7 +14,7 @@ open DesignPIR.Lib.TPrivate (extendDatabase product_task_extendDatabase)
 
 /-- The masked answer is uniquely determined, so the reconstruction identity of the
 two-server witness holds for any common answer of the specified form. -/
-theorem masked_decode (hMask : Statements.lem_joint_mask) (hTower : Statements.lem_tower)
+theorem masked_decode (hMask : Statements.lem_joint_mask) (hTower : Legacy.Statements.lem_tower)
     {DB Alphabet X I O : Type} [Finite DB] [Fintype Alphabet] [Fintype X] [DecidableEq X]
     [Fintype I] [Fintype O] {D j e : ℕ} (task : PolynomialSelectorTask DB Alphabet X I O D)
     (diamond : Alphabet) (hD : D ≤ lagrangeWidth j)
@@ -70,7 +72,7 @@ def executionScheme {DB X O : Type} {s : ℕ} {servers : Fin s → DepirStoredSe
 
 /-- Recursion on the tree proves correctness from the local correctness of each masked
 node and a leaf's direct return of its tabulated answer. -/
-theorem execution_correct (hMask : Statements.lem_joint_mask) (hTower : Statements.lem_tower)
+theorem execution_correct (hMask : Statements.lem_joint_mask) (hTower : Legacy.Statements.lem_tower)
     {DB : Type} [Finite DB] {jStar : ℕ} (stages : (j : ℕ) → Option (DepirStageData j jStar))
     (T : ServerTree) :
     ∀ {j e : ℕ} {Alphabet X I O : Type} [Fintype Alphabet] [Fintype X] [DecidableEq X]
@@ -157,7 +159,7 @@ theorem root_value {n w : ℕ} (record : Fin n ↪ Bits w)
     (product_task_extendDatabase task.arityPositive record db i)
 
 /-- Every prescribed masked tree computes PIR on the embedded records. -/
-theorem follows_correct (hMask : Statements.lem_joint_mask) (hTower : Statements.lem_tower)
+theorem follows_correct (hMask : Statements.lem_joint_mask) (hTower : Legacy.Statements.lem_tower)
     {n s J jStar : ℕ} {P : PreprocessedPIRScheme n s} {T : ServerTree}
     {leaves : Fin s ≃ Fin T.numLeaves} (h : P.followsMaskedTree T leaves J jStar) :
     P.toPIRScheme.Correct (pirTask n) := by

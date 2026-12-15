@@ -60,7 +60,7 @@ theorem depirTConclusion_of_leaf_bounds (hcounts : Statements.lem_depir_counts)
 /-- Apply the assembly to any concrete scheme following the masked tree, given the length bound
 on each leaf's stored string. This bound can be supplied by enumerating the entries of that
 leaf's tabulated string in its stored positions. -/
-theorem depirTConclusion_of_followsMaskedTree (htree : Statements.lem_depir_tree)
+theorem depirTConclusion_of_followsMaskedTree (htree : Legacy.Statements.lem_depir_tree)
     (hcounts : Statements.lem_depir_counts)
     {n t jStar : ℕ} {η ε : ℝ} (ht : 2 ≤ t) (hn : 4 ≤ n) (hj : 1 ≤ jStar)
     (hη : 0 ≤ η) (hη₁ : η ≤ 1) (hηε : η + η ≤ ε)

@@ -1,4 +1,5 @@
 import DesignPIR.Statements.BlockSummary
+import DesignPIR.Lib.Legacy.Statements.BlockSummary
 import DesignPIR.Lib.DepirTwo.XorCircuit
 
 /-! # Tabulated two-server schemes of the Lagrange tower -/
@@ -35,7 +36,7 @@ structure TabulatedSchemeLayout {n j jStar : ℕ} {labels : TruncationLabels j j
 /-- A scheme with this layout has the original Lagrange tower's queries, answers and client
 reconstruction. -/
 theorem TabulatedSchemeLayout.isLagrangePIRScheme
-    (tabulate : Statements.lem_tabulated_answer)
+    (tabulate : Legacy.Statements.lem_tabulated_answer)
     {n j jStar : ℕ} (hjStar : 1 ≤ jStar) (hj : jStar < j)
     {labels : TruncationLabels j jStar} {data : TruncationData labels}
     (hData : data.Valid (stageProjection j)) {S : BlockSummaryFamily F2 labels}

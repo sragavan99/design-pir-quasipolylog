@@ -1,4 +1,5 @@
 import DesignPIR.Defs.DepirTree
+import DesignPIR.Defs.MaskedTreeWithGenerators
 
 /-! # Statements for server subtrees and doubly-efficient privacy against t servers -/
 
@@ -101,12 +102,12 @@ def lem_joint_mask : Prop :=
               (answers 0 (answerCoord 0 (o, s)) + answers 1 (answerCoord 1 (o, s)))
 
 open Classical in
-/-- `lem:child-task`. The masked answer for `H_j` is a task on words of the terminal
-width, with one component per parent component and tabulation pair. Its component arrays
+/-- `lem:child-task`. For every choice of generators, the masked answer for `H_j` is a
+task on words of the terminal width, with one component per parent component and tabulation pair. Its component arrays
 are linear images of the parent arrays, its selectors have degree at most `2^jStar`,
 and its coefficients select the decoding weights for the associated answer coordinates. -/
 def lem_child_task : Prop :=
-  ∀ (DB Alphabet X I O : Type) [Finite DB] [Fintype Alphabet]
+  ∀ (choices : LagrangeFieldChoices) (DB Alphabet X I O : Type) [Finite DB] [Fintype Alphabet]
     [Fintype X] [DecidableEq X] [Fintype I] [Fintype O],
     2 ≤ Fintype.card Alphabet →
     ∀ e : ℕ, 1 ≤ Fintype.card X → 1 ≤ e → 1 ≤ Fintype.card O →
@@ -120,11 +121,11 @@ def lem_child_task : Prop :=
       let A := lagrangeAnswerDictionary j
       let d := truncationBlocks j jStar
       ∀ (answer : DB → (Query → F2) → (Output → F2)),
-        task.isMaskedAnswer (lagrangeTower j) hD diamond U A answer →
+        task.isMaskedAnswer (lagrangeTowerWith choices j) hD diamond U A answer →
         ∀ (labels : TruncationLabels j jStar) (data : TruncationData labels)
-          (hData : data.Valid (stageProjection j))
+          (hData : data.ValidWith choices (choices.stageProjection j))
           (summaries : BlockSummaryFamily Alphabet labels),
-          summaries.Valid data →
+          summaries.ValidWith choices data →
           let ChildAlphabet := Fin (lagrangeWidth jStar) → Alphabet
           let ChildComponent := I × TabulationPair Alphabet labels
           Fintype.card ChildComponent ≤ Fintype.card I *
@@ -133,12 +134,12 @@ def lem_child_task : Prop :=
             task.isMaskedChild hD diamond hData.labels_valid summaries answer child
 
 open Classical in
-/-- `lem:leaf-table`. The tabulated arrays realize the same masked answer from a
-preprocessed string. Each child component needs one read, and a fixed XOR circuit
+/-- `lem:leaf-table`. For every choice of generators, the tabulated arrays realize the same
+masked answer from a preprocessed string. Each child component needs one read, and a fixed XOR circuit
 uses at most the number of outputs times the number of components in gates. The reads use the
 block-summary addresses, and the circuit sums the input bits with the fixed decoding weights. -/
 def lem_leaf_table : Prop :=
-  ∀ (DB Alphabet X I O : Type) [Finite DB] [Fintype Alphabet]
+  ∀ (choices : LagrangeFieldChoices) (DB Alphabet X I O : Type) [Finite DB] [Fintype Alphabet]
     [Fintype X] [DecidableEq X] [Fintype I] [Fintype O],
     2 ≤ Fintype.card Alphabet →
     ∀ e : ℕ, 1 ≤ Fintype.card X → 1 ≤ e → 1 ≤ Fintype.card O →
@@ -151,10 +152,10 @@ def lem_leaf_table : Prop :=
       let U := lagrangeQueryDictionary j
       let A := lagrangeAnswerDictionary j
       ∀ (answer : DB → (Query → F2) → (Output → F2)),
-        task.isMaskedAnswer (lagrangeTower j) hD diamond U A answer →
+        task.isMaskedAnswer (lagrangeTowerWith choices j) hD diamond U A answer →
         ∀ (labels : TruncationLabels j jStar) (data : TruncationData labels)
-          (hData : data.Valid (stageProjection j))
-          (summaries : BlockSummaryFamily Alphabet labels), summaries.Valid data →
+          (hData : data.ValidWith choices (choices.stageProjection j))
+          (summaries : BlockSummaryFamily Alphabet labels), summaries.ValidWith choices data →
             ∃ (server : DepirStoredServer DB) (gates : ℕ)
               (queryCoord : Query ≃ Fin server.queryLength)
               (answerCoord : Output ≃ Fin server.answerLength),
@@ -166,50 +167,56 @@ def lem_leaf_table : Prop :=
                 (Fintype.card (I × TabulationPair Alphabet labels)) gates
 
 /-- `lem:depir-tree`. A binary tree with `t+1` leaves and depth at most `r` gives a
-correct, `t`-private PIR scheme with preprocessing. Each leaf has its depth's query,
-answer, storage, probe and XOR-gate bounds. The numerical bounds apply to every positive
-truncation stage with `J > r*jStar`. The scheme uses the root PIR task, the masked
-tree's independent node seeds and its child tasks and tabulated leaf algorithms.
+correct, `t`-private PIR scheme for every choice of generators, interpolation nodes,
+terminal-block orders, basis of `E_jStar` for the block summaries, numbering of the servers by
+the leaves, and padding letters, one for each internal node below the root (the root's task
+already has the full width and is not padded). The common stored string is the concatenation of
+the leaf tables. Each leaf has its depth's query, answer, block
+length, probe and XOR-gate bounds, and its probes are in that block. The numerical bounds apply
+to every positive truncation stage with `J > r*jStar`. The scheme uses the root PIR task, the
+masked tree's independent node seeds, and its child tasks and tabulated leaf algorithms.
 
-The second part says that this holds for every such scheme, whatever the choices made in
-the construction (record encoding, interpolation nodes, stage data, block summaries,
-coordinate and seed bijections, assignment of servers to leaves): every scheme that follows
-the masked tree is correct and `t`-private, and each leaf has its depth's query, answer,
-probe and XOR-gate bounds. The paper's proof establishes this for every choice, and the
-subsection "Running times" fixes computable ones. A scheme following the tree may pad its
-stored strings with zeros, so in the second part storage is bounded by the positions that can
-hold a nonzero bit: for each leaf, outside a set of at most the depth's storage bound of
-positions, every database's stored string is zero. -/
+The second part gives correctness, privacy and the same query, answer, probe and XOR-gate
+bounds for every scheme following the masked tree. It also bounds the number of positions
+in each block that can hold a nonzero bit by the depth's storage bound. All other positions
+in the block are zero for every database. -/
 def lem_depir_tree : Prop :=
-  ∀ (t n jStar : ℕ), 2 ≤ t → 2 ≤ n → 1 ≤ jStar →
+  ∀ (choices : LagrangeFieldChoices) (nodes : ℕ → NodeChoice)
+    (t n jStar : ℕ) (order : (j : ℕ) → TruncationBlockOrder j jStar)
+    (basis : Module.Basis (Fin (stageFieldDegree jStar)) F2 (StageField jStar)),
+    2 ≤ t → 2 ≤ n → 1 ≤ jStar →
     let r := Nat.clog 2 (t + 1)
     let J := firstTreeStage n
     r * jStar < J →
     ∀ T : ServerTree, T.numLeaves = t + 1 → T.height ≤ r →
-      (∃ (leaves : Fin (t + 1) ≃ Fin T.numLeaves) (P : PreprocessedPIRScheme n (t + 1)),
+      ∀ padding : MaskedTreeLetters.Below jStar T F2,
+      ((∀ j, (nodes j).Valid) →
+        ∀ leaves : Fin (t + 1) ≃ Fin T.numLeaves,
+        ∃ (P : CommonPreprocessedPIRScheme n (t + 1))
+          (L : LeafTableLayout n (t + 1)) (h : P.dlen = L.storageLength),
+          P.toPIRScheme.Correct (pirTask n) ∧ P.toPIRScheme.TPrivate t ∧
+          P.FollowsMaskedTreeWithLetters choices nodes T leaves J jStar order basis padding L h ∧
+          ∀ b : Fin (t + 1), ∃ ℓ : Fin r, T.leafDepth (leaves b) = ℓ.val + 1 ∧
+            let prev := depirLevelBounds J jStar ℓ.val
+            let next := depirLevelBounds J jStar (ℓ.val + 1)
+            let d := truncationBlocks (J - ℓ.val * jStar) jStar
+            P.qlen b ≤ next.targetLength ∧ P.alen b ≤ next.outputCount ∧
+            L.length b ≤ next.componentCount * 2 ^ (d * summaryLength jStar (2 ^ prev.alphabetLog)) ∧
+            ∃ p g : ℕ, p ≤ next.componentCount ∧ g ≤ next.outputCount * next.componentCount ∧
+              P.ReadsLeafWithXor L h b p g) ∧
+      ∀ (leaves : Fin (t + 1) ≃ Fin T.numLeaves) (P : CommonPreprocessedPIRScheme n (t + 1))
+        (L : LeafTableLayout n (t + 1)) (h : P.dlen = L.storageLength),
+        P.FollowsMaskedTreeWithLetters choices nodes T leaves J jStar order basis padding L h →
         P.toPIRScheme.Correct (pirTask n) ∧ P.toPIRScheme.TPrivate t ∧
-        P.followsMaskedTree T leaves J jStar ∧
         ∀ b : Fin (t + 1), ∃ ℓ : Fin r, T.leafDepth (leaves b) = ℓ.val + 1 ∧
           let prev := depirLevelBounds J jStar ℓ.val
           let next := depirLevelBounds J jStar (ℓ.val + 1)
           let d := truncationBlocks (J - ℓ.val * jStar) jStar
           P.qlen b ≤ next.targetLength ∧ P.alen b ≤ next.outputCount ∧
-          P.dlen b ≤ next.componentCount * 2 ^ (d * summaryLength jStar (2 ^ prev.alphabetLog)) ∧
+          P.LeafSupportBound L h b
+            (next.componentCount * 2 ^ (d * summaryLength jStar (2 ^ prev.alphabetLog))) ∧
           ∃ p g : ℕ, p ≤ next.componentCount ∧ g ≤ next.outputCount * next.componentCount ∧
-            ReadsWithXor (P.prep b) (P.toPIRScheme.answer b) p g) ∧
-      ∀ (leaves : Fin (t + 1) ≃ Fin T.numLeaves) (P : PreprocessedPIRScheme n (t + 1)),
-        P.followsMaskedTree T leaves J jStar →
-        P.toPIRScheme.Correct (pirTask n) ∧ P.toPIRScheme.TPrivate t ∧
-        ∀ b : Fin (t + 1), ∃ ℓ : Fin r, T.leafDepth (leaves b) = ℓ.val + 1 ∧
-          let prev := depirLevelBounds J jStar ℓ.val
-          let next := depirLevelBounds J jStar (ℓ.val + 1)
-          let d := truncationBlocks (J - ℓ.val * jStar) jStar
-          P.qlen b ≤ next.targetLength ∧ P.alen b ≤ next.outputCount ∧
-          (∃ S : Finset (Fin (P.dlen b)),
-            S.card ≤ next.componentCount * 2 ^ (d * summaryLength jStar (2 ^ prev.alphabetLog)) ∧
-            ∀ db i, i ∉ S → P.prep b db i = 0) ∧
-          ∃ p g : ℕ, p ≤ next.componentCount ∧ g ≤ next.outputCount * next.componentCount ∧
-            ReadsWithXor (P.prep b) (P.toPIRScheme.answer b) p g
+            P.ReadsLeafWithXor L h b p g
 
 /-- `lem:depir-counts`. In the range `J > r*jStar`, the base-two logarithms of
 `1+N_ℓ` and `R_ℓ` have the stated bounds at all levels through `r`, and the logarithm of

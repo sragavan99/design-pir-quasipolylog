@@ -1,4 +1,5 @@
 import DesignPIR.Statements.Codes
+import DesignPIR.Lib.Legacy.Statements.Codes
 import DesignPIR.Lib.CodeCors.DPF
 
 /-! Affine-plane query tuples and their code and DPF compilations. -/

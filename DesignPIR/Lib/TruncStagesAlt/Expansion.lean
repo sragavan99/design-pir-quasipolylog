@@ -28,7 +28,7 @@ theorem traceValue_succ {jStar d : ℕ} (stage : TruncationStage (jStar + d))
   simp only [terminalGeometry_left, terminalGeometry_right, terminalFactors_left,
     terminalFactors_right, Function.comp_apply]
 
-theorem sum_endingTrace (children : Statements.lem_two_children) {jStar : ℕ} (hs : 1 ≤ jStar) :
+theorem sum_endingTrace (children : Legacy.Statements.lem_two_children) {jStar : ℕ} (hs : 1 ≤ jStar) :
     ∀ (d : ℕ) (stages : TruncationStages jStar d), TruncationStages.Valid d stages →
       ∀ b (ψ : StageField (jStar + d) →ₗ[F2] F2) (y : StageEntries (jStar + d)),
         ψ ((lagrangeTower (jStar + d)).evalAnswerCoefficient b y) =

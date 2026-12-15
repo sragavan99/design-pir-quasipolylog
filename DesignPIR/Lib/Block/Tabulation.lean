@@ -1,4 +1,5 @@
 import DesignPIR.Statements.BlockSummary
+import DesignPIR.Lib.Legacy.Statements.BlockSummary
 
 /-! Regrouping the answer by shared words and counting the tabulation addresses. -/
 

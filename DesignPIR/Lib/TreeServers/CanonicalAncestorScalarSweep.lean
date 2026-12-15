@@ -29,7 +29,7 @@ private theorem canonical_ancestor_pair_exists {n J jStar level j : ℕ}
       exact ⟨v, h, p, he.trans (componentPairDigit_used_parent u cfg hj component.1 component.2 k).symm⟩
 
 private theorem canonical_pairs_same_label {n J jStar level j : ℕ}
-    (tower : Statements.lem_tower) (trunc : Statements.prop_truncation) (hStar : 1 ≤ jStar) (hj : jStar < j)
+    (tower : Legacy.Statements.lem_tower) (trunc : Legacy.Statements.prop_truncation) (hStar : 1 ≤ jStar) (hj : jStar < j)
     (u v : TaskAt n J jStar level j)
     (p : TabulationPair u.Alphabet ((configuration tower trunc hStar).stage j hj).labels)
     (q : TabulationPair v.Alphabet ((configuration tower trunc hStar).stage j hj).labels)
@@ -54,7 +54,7 @@ private theorem canonical_pairs_same_label {n J jStar level j : ℕ}
     (by simpa only [List.length_map] using hLen) (hDigits _) (hDigits _) hCode
 
 private theorem ancestor_scalar_prefix_frame {r H J jStar count slot span : ℕ}
-    {trunc : Statements.prop_truncation} {hStar : 1 ≤ jStar}
+    {trunc : Legacy.Statements.prop_truncation} {hStar : 1 ≤ jStar}
     {decoder : Fin 144 → Fin r} {header : Fin 7 → Fin r} {origin x y : Data r}
     (hx : LeafPreparedComponent decoder header H J jStar count slot span trunc hStar origin x)
     (hDecoder : ∀ i, y.regs (decoder i) = x.regs (decoder i))
@@ -79,7 +79,7 @@ private theorem ancestor_scalar_prefix_frame {r H J jStar count slot span : ℕ}
 /-- Exact numerical cutoff-field scalars at the addresses used by the recursive
 selector. The pair can be presented through any canonical task at that depth. -/
 def CanonicalAncestorScalarRowsAt {n J jStar level : ℕ}
-    (tower : Statements.lem_tower) (trunc : Statements.prop_truncation) (hStar : 1 ≤ jStar)
+    (tower : Legacy.Statements.lem_tower) (trunc : Legacy.Statements.prop_truncation) (hStar : 1 ≤ jStar)
     (H span slot : ℕ) (mem : ℕ → ℕ) : Prop :=
   let cfg := configuration tower trunc hStar
   ∀ (i : Fin level) {j : ℕ} (v : TaskAt n J jStar i.val j) (hj : jStar < j)
@@ -140,8 +140,8 @@ set_option maxHeartbeats 2300000 in
 /-- Fill the earlier ancestor rows of the occupied slot and retain the prefix. -/
 theorem canonical_ancestor_scalar_sweep_execBounded
     {n J jStar level j H span slot W L r T : ℕ} {origin x : Data r}
-    {u : TaskAt n J jStar level j} (tower : Statements.lem_tower)
-    (trunc : Statements.prop_truncation) (hStar : 1 ≤ jStar) (hj : jStar < j)
+    {u : TaskAt n J jStar level j} (tower : Legacy.Statements.lem_tower)
+    (trunc : Legacy.Statements.prop_truncation) (hStar : 1 ≤ jStar) (hj : jStar < j)
     (hu : CanonicalTaskAncestry (configuration tower trunc hStar) u)
     (κ : u.I) (p : TabulationPair u.Alphabet ((configuration tower trunc hStar).stage j hj).labels)
     (hSlot : (u.childComponentCoord (configuration tower trunc hStar) hj (κ, p)).val = slot)

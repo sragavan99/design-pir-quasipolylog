@@ -5,7 +5,7 @@ import DesignPIR.Lib.LiftedSqrt.CoveringWidth
 import DesignPIR.Lib.LiftedSqrt.Dictionary
 import DesignPIR.Proofs.cor_lifted_seed
 import DesignPIR.Proofs.lem_seed_design
-import DesignPIR.Proofs.thm_design_to_pir
+import DesignPIR.Lib.Legacy.Proofs.thm_design_to_pir
 
 /-! Proof of `prop:lifted-sqrt` (paper, “The seed design and the cycle lift”). -/
 
@@ -34,7 +34,7 @@ theorem prop_lifted_sqrt : Statements.prop_lifted_sqrt := by
     obtain ⟨hG, hq, ha, _⟩ := cor_lifted_seed k ℓ hk
     obtain ⟨hqcard, hacard⟩ := lifted_seed_dictionaries k ℓ hk
     obtain ⟨P, hcorrect, hprivate, _, _, hlen⟩ :=
-      thm_design_to_pir _ G hG G.querySets G.answerSets (Subset.refl _) (Subset.refl _) n hw
+      Legacy.thm_design_to_pir _ G hG G.querySets G.answerSets (Subset.refl _) (Subset.refl _) n hw
     refine ⟨k, ℓ, hk, hw, P, hcorrect, hprivate, hlen, ?_⟩
     exact (Nat.cast_le.mpr
       (comm_le_of_dictionary_bounds (ℓ := ℓ) (G := G) P hq ha hqcard hacard hlen)).trans hcost

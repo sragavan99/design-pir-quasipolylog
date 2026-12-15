@@ -1,4 +1,5 @@
 import DesignPIR.Statements.BlockSummary
+import DesignPIR.Lib.Legacy.Statements.BlockSummary
 
 /-! Linear summaries of the terminal entries, indexed by a supplied slot layout. -/
 

@@ -250,7 +250,7 @@ theorem directArrayPrepareCode_spec {n jStar W L time : ℕ}
 
 /-- Array preparation works at every admitted word width and keeps all addresses under
 one linear frontier. -/
-def CanonicalDirectArrays (truncation : Statements.prop_truncation)
+def CanonicalDirectArrays (truncation : Legacy.Statements.prop_truncation)
     (jStar : ℕ) (hjStar : 1 ≤ jStar) (prepare : Code Basis.standard 64)
     (cost : ℕ → ℕ) (k n₀ frontier : ℕ) : Prop :=
   ∀ n ≥ n₀, ∀ hJ : jStar < firstTreeStage n, ∀ W, logWidth k n ≤ W →
@@ -261,7 +261,7 @@ def CanonicalDirectArrays (truncation : Statements.prop_truncation)
         DirectPairArrayPrepareSpec W (frontier * n) (cost n) hjStar hJ T b db q prepare
 
 set_option maxHeartbeats 600000 in
-theorem canonicalDirectPrepare_of_arrays (truncation : Statements.prop_truncation)
+theorem canonicalDirectPrepare_of_arrays (truncation : Legacy.Statements.prop_truncation)
     {jStar : ℕ} (hjStar : 1 ≤ jStar) {prepare : Code Basis.standard 64}
     {cost : ℕ → ℕ} {k n₀ frontier : ℕ}
     (hprep : CanonicalDirectArrays truncation jStar hjStar prepare cost k n₀ frontier) :

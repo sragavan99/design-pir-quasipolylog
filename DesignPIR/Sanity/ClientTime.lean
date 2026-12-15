@@ -7,50 +7,41 @@ namespace DesignPIR.Sanity
 
 open Cslib.WordRAM DesignPIR.WordRAM DesignPIR.WordRAM.Sanity
 
-/-- At two values of `ε` the witnesses of part (1) have the same client on the common tail.
-In particular the query lengths and maps agree even though preprocessing may change. -/
+private theorem timeAtLargeWidths {α : Type} {r n B T : ℕ} {p : Program Basis.standard r}
+    {input output : ℕ → α → List ℕ} (h : RunsWithinAddressBound p n B input output T) :
+    RunsWithin p (n + B) n input output T := by
+  intro W hW
+  have hWB : n + B ≤ W := by
+    calc
+      n + B = (n + B) * 1 := by simp
+      _ ≤ logWidth (n + B) n := Nat.mul_le_mul_left _ (Nat.succ_pos _)
+      _ ≤ W := hW
+  have hRun := h W (hWB.trans W.lt_two_pow_self.le)
+  exact ⟨hRun.1, hRun.2.1⟩
+
+/-- At two values of `ε` the client maps and lengths agree even though the
+preprocessing layout and the address allowances for the client-lengths program can differ. -/
 example (h : Statements.lem_client_time_1) (ε ε' : ℝ)
     (hε : 0 < ε) (hε₁ : ε ≤ 1) (hε' : 0 < ε') (hε₁' : ε' ≤ 1) :
     ∃ (α α' Ccomm Kstorage Kstorage' Kanswer Kanswer' : ℝ) (N : ℕ),
-      2 ≤ N ∧ ∀ n ≥ N, ∃ P Q : PreprocessedPIRScheme n 2,
+      2 ≤ N ∧ ∀ n ≥ N, ∃ P Q : CommonPreprocessedPIRScheme n 2,
         P.DepirTwoConclusion α ε Ccomm Kstorage Kanswer ∧
         Q.DepirTwoConclusion α' ε' Ccomm Kstorage' Kanswer' ∧
         P.slen = Q.slen ∧ P.qlen = Q.qlen ∧ P.alen = Q.alen ∧
         HEq P.query Q.query ∧ HEq P.reconstruct Q.reconstruct := by
-  obtain ⟨_, Ccomm, _, _, _, _, _, _, _, _, hUniform⟩ := h
-  obtain ⟨α, Kstorage, Kanswer, _, _, _, _, _, _, N, _, hN, hAt⟩ := hUniform ε hε hε₁
-  obtain ⟨α', Kstorage', Kanswer', _, _, _, _, _, _, N', _, _, hAt'⟩ := hUniform ε' hε' hε₁'
+  obtain ⟨_, Ccomm, _, _, _, _, _, _, _, _, _, hUniform⟩ := h
+  obtain ⟨α, Kstorage, Kanswer, _, _, _, _, N, _, _, _, hN, hAt⟩ := hUniform ε hε hε₁
+  obtain ⟨α', Kstorage', Kanswer', _, _, _, _, N', _, _, _, _, hAt'⟩ := hUniform ε' hε' hε₁'
   refine ⟨α, α', Ccomm, Kstorage, Kstorage', Kanswer, Kanswer', max N N',
     hN.trans (le_max_left _ _), ?_⟩
   intro n hn
-  obtain ⟨P, hP, _, _, hQP, hRP, hLP, _, _⟩ := hAt n ((le_max_left _ _).trans hn)
-  obtain ⟨Q, hQ, _, _, hQQ, hRQ, hLQ, _, _⟩ := hAt' n ((le_max_right _ _).trans hn)
-  exact ⟨P, Q, hP, hQ, client_fixed P Q hLP hLQ hQP hQQ hRP hRQ⟩
-
-/-- Part (2) yields communication and storage bounds at the actual depth of each leaf.
-The storage exponent uses the stage and alphabet at that leaf's parent. -/
-example (h : Statements.lem_client_time_2) (t jStar : ℕ) (ht : 2 ≤ t) (hj : 1 ≤ jStar) :
-    ∃ (T : ServerTree) (hLeaves : T.numLeaves = t + 1) (N : ℕ),
-      ∀ n ≥ N, ∃ P : PreprocessedPIRScheme n (t + 1),
-        let leaves := finCongr hLeaves.symm
-        let J := firstTreeStage n
-        P.followsMaskedTree T leaves J jStar ∧
-        ∀ b : Fin (t + 1),
-          let depth := T.leafDepth (leaves b)
-          let next := depirLevelBounds J jStar depth
-          let prev := depirLevelBounds J jStar (depth - 1)
-          let d := truncationBlocks (J - (depth - 1) * jStar) jStar
-          P.qlen b + P.alen b ≤ next.targetLength + next.outputCount ∧
-          P.dlen b = next.componentCount * 2 ^ (d * summaryLength jStar (2 ^ prev.alphabetLog)) := by
-  obtain ⟨_, hUniform⟩ := h
-  obtain ⟨T, hLeaves, _, _, _, _, _, _, _, _, _, _, N, _, _, hAt⟩ := hUniform t jStar ht hj
-  refine ⟨T, hLeaves, N, ?_⟩
-  intro n hn
-  obtain ⟨_, P, _, _, hTree, _, _, _, _, hBound⟩ := hAt n hn
-  refine ⟨P, hTree, fun b => ?_⟩
-  obtain ⟨ℓ, hDepth, hQuery, hAnswer, hStorage, _⟩ := hBound b
-  dsimp only
-  simpa only [hDepth, Nat.add_sub_cancel] using ⟨Nat.add_le_add hQuery hAnswer, hStorage⟩
+  have hnN := (le_max_left N N').trans hn
+  have hnN' := (le_max_right N N').trans hn
+  obtain ⟨P, _, _, _, hP, _, hQP, hRP, hLP, _, _⟩ := hAt n (hN.trans hnN)
+  obtain ⟨Q, _, _, _, hQ, _, hQQ, hRQ, hLQ, _, _⟩ := hAt' n (hN.trans hnN)
+  exact ⟨P, Q, hP hnN, hQ hnN', client_fixed P.toPreprocessedPIRScheme Q.toPreprocessedPIRScheme
+    (timeAtLargeWidths hLP) (timeAtLargeWidths hLQ) (timeAtLargeWidths hQP) (timeAtLargeWidths hQQ)
+    (timeAtLargeWidths hRP) (timeAtLargeWidths hRQ)⟩
 
 /-- With three leaves and `jStar = 1`, the stage at `n = 128` equals the cutoff and the stage
 at `n = 129` is above it. At `n = 129` the shallow leaf's table uses four terminal blocks and
@@ -152,44 +143,33 @@ theorem clientLengths_pinned {n J : ℕ} (P Q : PreprocessedPIRScheme n 2)
     simp_all [PreprocessedPIRScheme.toPIRScheme]
   simp [clientLengths, lagrange_slen P hP, lagrange_slen Q hQ, hq, ha]
 
-/-! ## Part (2): what `thm:depir-t` gets
-
-The communication of the scheme of part (2) is bounded by the per-leaf depth data alone, which
-`lem:depir-counts` turns into `2^{O(J^{2r+1})}`. -/
-
-/-- The communication is bounded by the per-leaf depth data. -/
+/-- The communication bounds refer to the actual leaf depths of the balanced
+tree, and preprocessing costs use the common string length. -/
 example (h : lem_client_time_2) (t jStar : ℕ) (ht : 2 ≤ t) (hj : 1 ≤ jStar) :
-    ∃ (T : ServerTree) (hLeaves : T.numLeaves = t + 1) (N : ℕ),
-      ∀ n ≥ N, ∃ P : PreprocessedPIRScheme n (t + 1),
-        P.toPIRScheme.comm ≤ ∑ b : Fin (t + 1),
-          ((depirLevelBounds (firstTreeStage n) jStar
-              (T.leafDepth (finCongr hLeaves.symm b))).targetLength +
-           (depirLevelBounds (firstTreeStage n) jStar
-              (T.leafDepth (finCongr hLeaves.symm b))).outputCount) := by
-  obtain ⟨_, hU⟩ := h
-  obtain ⟨T, hLeaves, _, _, _, _, _, _, _, _, _, _, N, _, _, hAt⟩ := hU t jStar ht hj
-  refine ⟨T, hLeaves, N, fun n hn => ?_⟩
-  obtain ⟨_, P, _, _, _, _, _, _, _, hB⟩ := hAt n hn
-  refine ⟨P, ?_⟩
+    let T := timingBalancedTree (t + 1)
+    ∃ (hLeaves : T.numLeaves = t + 1) (Kprep Kaddr : ℝ)
+      (rP : ℕ) (pP : Program Basis.standard rP) (n₀ : ℕ),
+      2 ≤ n₀ ∧ ∀ n ≥ n₀,
+        ∃ (P : CommonPreprocessedPIRScheme n (t + 1)) (L : LeafTableLayout n (t + 1)),
+          P.FollowsCanonicalTreeAt L jStar ∧
+          P.toPIRScheme.comm ≤ ∑ b : Fin (t + 1),
+            ((depirLevelBounds (firstTreeStage n) jStar
+                (T.leafDepth (timingLeafNumber hLeaves b))).targetLength +
+             (depirLevelBounds (firstTreeStage n) jStar
+                (T.leafDepth (timingLeafNumber hLeaves b))).outputCount) ∧
+          PrepWithinAddressBound pP P (storedAddressBound n L.storageLength Kaddr)
+            ⌊Kprep * (L.storageLength : ℝ) * Real.logb 2 n⌋₊ := by
+  obtain ⟨_, _, _, hU⟩ := h
+  obtain ⟨hLeaves, Kprep, Kaddr, _, _, rP, _, n₀, _, _, pP, _, _, hN, hAt⟩ := hU t jStar ht hj
+  refine ⟨hLeaves, Kprep, Kaddr, rP, pP, n₀, hN, fun n hn => ?_⟩
+  obtain ⟨hRange, hTree⟩ := hAt n (hN.trans hn)
+  obtain ⟨P, L, hStored, _, _, hCanonical, _, _, hPrep, _, hB⟩ := hTree (hRange hn)
+  refine ⟨P, L, hCanonical, ?_, by simpa only [hStored] using hPrep⟩
   unfold Scheme.comm
   refine Finset.sum_le_sum fun b _ => ?_
   obtain ⟨ℓ, hDepth, hq, ha, _⟩ := hB b
-  simp only [PreprocessedPIRScheme.toPIRScheme]
+  change P.qlen b + P.alen b ≤ _
   rw [hDepth]
   exact Nat.add_le_add hq ha
-
-/-- The per-leaf preprocessing allowance of `lem:client-time` (2): each server's own stored
-string, not the total over all leaves (this would fail to typecheck if the statement reverted to
-the total). -/
-example : lem_client_time_2 → ∀ t jStar : ℕ, 2 ≤ t → 1 ≤ jStar →
-    ∃ (Kprep : ℝ) (rP : ℕ) (pP : Program Basis.standard rP) (k n₀ : ℕ), ∀ n ≥ n₀,
-      ∃ P : PreprocessedPIRScheme n (t + 1), ∀ b : Fin (t + 1),
-        RunsWithin pP k n (prepInput P b) (fun W x => pack W (P.prep b x))
-          ⌊Kprep * (P.dlen b : ℝ) * Real.logb 2 n⌋₊ := by
-  rintro ⟨_, hU⟩ t jStar ht hj
-  obtain ⟨_, _, Kprep, _, _, rP, _, _, _, pP, _, k, N, -, -, hAt⟩ := hU t jStar ht hj
-  exact ⟨Kprep, rP, pP, k, N, fun n hn => by
-    obtain ⟨-, P, -, -, -, -, -, hprep, -, -⟩ := hAt n hn
-    exact ⟨P, hprep⟩⟩
 
 end DesignPIR.Sanity

@@ -114,7 +114,7 @@ theorem canonical_selector_factor_call
     (position : SelectorTarget X e j ≃ Fin N)
     (construction : TruncationConstruction labels) (hValid : construction.Valid)
     {ψ : StageField j →ₗ[F2] F2} (hData : construction.MatchesData data ψ) (hLayout : IsSummaryLayout data S layout)
-    (tower : Statements.lem_tower) (hStar : 1 ≤ jStar) (hStage : jStar ≤ j)
+    (tower : Legacy.Statements.lem_tower) (hStar : 1 ≤ jStar) (hStage : jStar ≤ j)
     (memory : ℕ → ℕ) (provider : Code Basis.standard (recursiveSelectorRegisters 7 d))
     (ζ : Fin (truncationBlocks j jStar) → StageField jStar)
     (hζ : ∀ ν, data.functional p.1 ν = (stageProjection jStar).comp (LinearMap.mulLeft F2 (ζ ν)))

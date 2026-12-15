@@ -270,7 +270,7 @@ theorem clientSetupFits_of_comm_le {W n t jStar : ℕ} (cfg : Configuration jSta
 open DesignPIR.WordRAM Filter in
 /-- For every fixed tree and positive cutoff, all client metadata fit at the absolute
 word width throughout a sufficiently large range. -/
-theorem eventually_clientSetupFits (htree : Statements.lem_depir_tree) (hcounts : Statements.lem_depir_counts)
+theorem eventually_clientSetupFits (htree : Legacy.Statements.lem_depir_tree) (hcounts : Statements.lem_depir_counts)
     {t jStar : ℕ} (cfg : Configuration jStar) (ht : 2 ≤ t) :
     ∀ᶠ n : ℕ in atTop, ∀ (_hn : 2 ≤ n) (_hJ : Nat.clog 2 (t + 1) * jStar < firstTreeStage n)
       (W : ℕ), logWidth 3 n ≤ W →

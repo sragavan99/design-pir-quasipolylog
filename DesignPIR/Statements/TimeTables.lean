@@ -1,4 +1,5 @@
 import DesignPIR.Defs.TimeTables
+import DesignPIR.Defs.AddressBoundedRAM
 
 /-! # Tabulation and component arrays in “Running times” -/
 
@@ -7,17 +8,16 @@ namespace DesignPIR.Statements
 open Cslib.WordRAM
 
 /-- `lem:tabulate`. A single program tabulates the product-sum from the packed tables of
-`A` and `Φ` (packed as in `tabulateInput`, indexed as in `tabulateResult`), for every summary
-width `μ`, every alphabet size `1 ≤ q' ≤ 2^μ` and every `d ≥ 1`. The bound is `O(d q' 2^(μd))`
-steps, and the word-length constant `k` is absolute. The parameter `n` counts the input table
-bits and the output bits, `q'^d + d 2^μ q' + 2^(μd)`, so that, as in `def:word-ram`, the word
-length can address the output. A caller whose output is a region of a string of `poly(N)` bits
-still runs with words of `O(log N)` bits. -/
+`A` and `Φ` for every summary width `μ`, alphabet size `1 ≤ q' ≤ 2^μ` and `d ≥ 1`.
+It uses `O(n)` addresses for `n = q'^d + d 2^μ q' + 2^(μd)`, the total input and output bit
+count, and takes `O(d q' 2^(μd))` steps. The tabulation interface numbers its input and
+output entries as in `tabulateInput` and `tabulateResult`. -/
 def lem_tabulate : Prop :=
-  ∃ (K : ℝ) (k r : ℕ) (p : Program Basis.standard r),
+  ∃ (K Kaddr : ℝ) (r : ℕ) (p : Program Basis.standard r),
     ∀ (μ q d : ℕ), 1 ≤ q → q ≤ 2 ^ μ → 1 ≤ d →
       let n := q ^ d + d * (2 ^ μ * q) + 2 ^ (μ * d)
-      WordRAM.RunsWithin p k n (tabulateInput (d := d) (q := q) (μ := μ))
+      WordRAM.RunsWithinAddressBound p n ⌊Kaddr * (n : ℝ)⌋₊
+        (tabulateInput (d := d) (q := q) (μ := μ))
         (fun W tables => WordRAM.pack W (tabulateResult tables))
         ⌊K * ((d * q * 2 ^ (μ * d) : ℕ) : ℝ)⌋₊
 

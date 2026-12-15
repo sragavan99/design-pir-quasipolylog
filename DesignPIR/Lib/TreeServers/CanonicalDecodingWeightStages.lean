@@ -248,7 +248,7 @@ private theorem trace_answer_mask_word {jStar depth base : ℕ} {stages : Trunca
 /-- The accepted descriptor supplies the shared word and the preorder supplies the answer mask. -/
 theorem PrepComponentResult.decoding_weight_stage_source
     {r n J jStar count slot j H : ℕ} {decoder : Fin 144 → Fin r} {origin x : Data r}
-    (tower : Statements.lem_tower) (trunc : Statements.prop_truncation) (hStar : 1 ≤ jStar)
+    (tower : Legacy.Statements.lem_tower) (trunc : Legacy.Statements.prop_truncation) (hStar : 1 ≤ jStar)
     (i : Fin count) (u : TaskAt n J jStar i.val j) (hj : jStar < j)
     (p : TabulationPair u.Alphabet ((configuration tower trunc hStar).stage j hj).labels)
     (hPair : ((configuration tower trunc hStar).pairCoord hj u.letterCoord p).val =
@@ -574,7 +574,7 @@ open Classical in
 /-- The accepted ancestor entries and exact providers directly supply the framed decoding sweep. -/
 theorem canonical_decoding_weight_stages_of_providers
     {r W L n J jStar count H span slot T left initialFrontier rowBudget summaryBase summaryWords : ℕ}
-    (tower : Statements.lem_tower) (trunc : Statements.prop_truncation) (hStar : 1 ≤ jStar)
+    (tower : Legacy.Statements.lem_tower) (trunc : Legacy.Statements.prop_truncation) (hStar : 1 ≤ jStar)
     (entries : (i : Fin count) → DecodingWeightStageEntry n J jStar i.val (configuration tower trunc hStar))
     (decoder : Fin 144 → Fin r) (header : Fin 7 → Fin r) (loop : Fin 11 → Fin r) (hLoop : loop.Injective)
     (banks : (i : Fin count) → DecodingWeightStageBanks r i.val) (hBanks : ∀ i, (banks i).Separate)
